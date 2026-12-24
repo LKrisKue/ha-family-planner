@@ -23,11 +23,11 @@ export class FpSheet extends LitElement {
         padding: 0;
         border: var(--stroke) solid var(--border);
         border-bottom: 0;
-        border-radius: 28px 28px 0 0;
-        background: var(--bg);
+        border-radius: 24px 24px 0 0;
+        background: var(--surface);
         color: var(--ink);
       }
-      .sheet::backdrop { background: rgb(14 26 23 / 0.45); }
+      .sheet::backdrop { background: rgb(0 0 0 / 0.4); }
       .sheet[open] { animation: sheet-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.1); }
       .body {
         display: flex;
@@ -36,9 +36,9 @@ export class FpSheet extends LitElement {
         padding: var(--sp-5) var(--sp-4) calc(env(safe-area-inset-bottom) + var(--sp-5));
       }
       .head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
-      .head h2 { font-size: var(--fs-title); }
+      .head h2 { font-size: var(--fs-title); font-weight: 600; }
       @media (min-width: 600px) {
-        .sheet { margin: auto; border-bottom: var(--stroke) solid var(--border); border-radius: 28px; }
+        .sheet { margin: auto; border-bottom: var(--stroke) solid var(--border); border-radius: 24px; }
       }
     `,
   ];

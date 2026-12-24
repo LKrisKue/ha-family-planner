@@ -60,31 +60,35 @@ export class FamilyPlannerPanel extends LitElement {
         display: block;
         min-height: 100%;
         background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-text);
       }
+      /* Header like the other panels (and "Heizung"): card colour, hairline, title, section switch */
       .topbar {
         position: sticky;
         top: 0;
         z-index: 2;
         display: flex;
         align-items: center;
-        gap: var(--sp-3);
-        min-height: 64px;
-        padding: var(--sp-2) var(--sp-4);
-        padding-top: calc(env(safe-area-inset-top) + var(--sp-2));
-        background: color-mix(in srgb, var(--bg) 88%, transparent);
-        backdrop-filter: blur(12px);
+        gap: var(--sp-3) var(--sp-5);
+        min-height: 56px;
+        padding: var(--sp-2) var(--sp-5);
+        background: var(--app-header-background-color, var(--surface));
+        color: var(--app-header-text-color, var(--ink));
+        border-bottom: 1px solid var(--border);
       }
-      .topbar ha-menu-button { margin-left: calc(-1 * var(--sp-2)); color: var(--ink); }
+      .menu:has(:not(:defined)) { display: none; }
+      .menu { margin-left: calc(-1 * var(--sp-3)); }
       .topbar__family {
         flex: 1;
         min-width: 0;
+        margin: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-        font-family: var(--font-display);
-        font-weight: 600;
-        font-size: var(--fs-large);
-        color: var(--ink-soft);
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
       }
       .topbar__me {
         padding: 2px;
@@ -93,34 +97,33 @@ export class FamilyPlannerPanel extends LitElement {
         background: none;
         cursor: pointer;
       }
-      .topbar__me:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-      /* Wide: tabs as pills in the top bar */
-      .tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: var(--r-pill); background: var(--surface-2); }
+      /* Wide: section switch in the header */
+      .tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: 12px; background: var(--surface-2); }
       .tabs__btn {
         display: inline-flex;
         align-items: center;
         gap: var(--sp-2);
-        min-height: 44px;
+        min-height: 38px;
         padding: 0 var(--sp-4);
         border: 0;
-        border-radius: var(--r-pill);
+        border-radius: 9px;
         background: none;
         color: var(--ink-soft);
-        font-family: var(--font-display);
-        font-weight: 700;
+        font: inherit;
+        font-weight: 600;
         cursor: pointer;
       }
-      .tabs__btn svg { width: 22px; height: 22px; }
-      .tabs__btn[aria-current="page"] { background: var(--surface); color: var(--accent); box-shadow: var(--shadow-sm); }
-      .tabs__btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .tabs__btn svg { width: 20px; height: 20px; }
+      .tabs__btn[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+      .tabs__btn[aria-current="page"] svg { color: var(--accent); }
 
       .content {
         width: 100%;
-        max-width: 720px;
+        max-width: 760px;
         margin: 0 auto;
         padding: var(--sp-2) var(--sp-4) var(--sp-7);
-        min-height: calc(100vh - 64px - var(--tabbar-h));
+        min-height: calc(100vh - 56px - var(--tabbar-h));
       }
 
       /* Narrow: tab bar at the bottom, big targets for children */
@@ -133,7 +136,7 @@ export class FamilyPlannerPanel extends LitElement {
         min-height: var(--tabbar-h);
         padding: var(--sp-1) var(--sp-2) env(safe-area-inset-bottom);
         border-top: 1px solid var(--border);
-        background: var(--surface);
+        background: var(--app-header-background-color, var(--surface));
       }
       .tabbar__btn {
         display: flex;
@@ -144,8 +147,8 @@ export class FamilyPlannerPanel extends LitElement {
         border: 0;
         background: none;
         color: var(--ink-soft);
-        font-family: var(--font-display);
-        font-weight: 600;
+        font: inherit;
+        font-weight: 500;
         font-size: var(--fs-small);
         cursor: pointer;
       }
@@ -156,8 +159,9 @@ export class FamilyPlannerPanel extends LitElement {
         height: 32px;
         border-radius: var(--r-pill);
       }
-      .tabbar__icon svg { width: 26px; height: 26px; }
-      .tabbar__btn[aria-current="page"] { color: var(--accent); }
+      .tabbar__icon svg { width: 24px; height: 24px; }
+      .tabbar__btn[aria-current="page"] { color: var(--ink); font-weight: 600; }
+      .tabbar__btn[aria-current="page"] svg { color: var(--accent); }
       .tabbar__btn[aria-current="page"] .tabbar__icon { background: var(--accent-soft); }
 
       .loading {
@@ -196,7 +200,6 @@ export class FamilyPlannerPanel extends LitElement {
       if (!changed.get("hass") || (changed.get("hass") as HomeAssistant | undefined)?.language !== this.hass.language) {
         this.t = createTranslator(language);
       }
-      this.toggleAttribute("dark", !!this.hass.themes?.darkMode);
       this.store.connect(this.hass);
     }
     this.toggleAttribute("wide", this.wide);
@@ -314,7 +317,7 @@ export class FamilyPlannerPanel extends LitElement {
   render() {
     const t = this.t;
     const store = this.store;
-    const menu = html`<ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>`;
+    const menu = html`<span class="menu"><ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button></span>`;
 
     if (store.fatal) {
       return html`<div class="topbar">${menu}</div>
@@ -328,7 +331,7 @@ export class FamilyPlannerPanel extends LitElement {
         <div class="loading" role="status"><span aria-hidden="true">🦊</span>${t("common.loading")}</div>`;
     }
     if (!store.hasAdult) {
-      return html`<div class="topbar">${menu}<span class="topbar__family">${store.data.family.name}</span></div>
+      return html`<div class="topbar">${menu}<h1 class="topbar__family">${store.data.family.name}</h1></div>
         ${this.welcome()}`;
     }
 
@@ -336,7 +339,7 @@ export class FamilyPlannerPanel extends LitElement {
     return html`
       <div class="topbar">
         ${this.narrow ? menu : nothing}
-        <span class="topbar__family">${store.data.family.name}</span>
+        <h1 class="topbar__family">${store.data.family.name}</h1>
         ${this.wide ? html`<nav class="tabs" aria-label=${t("nav.label")}>${this.tabButtons("tabs")}</nav>` : nothing}
         <button
           type="button"

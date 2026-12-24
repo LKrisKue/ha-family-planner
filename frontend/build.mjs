@@ -1,26 +1,13 @@
 /* Builds the panel into custom_components/family_planner/frontend/.
  * The results belong in the repository: the Marketplace (HACS) downloads them unchanged.
  * The version comes from manifest.json. */
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const component = "../custom_components/family_planner";
 const { version } = JSON.parse(readFileSync(here(`${component}/manifest.json`), "utf8"));
-
-// Fonts (latin subset) next to the script, loaded relative to it
-const fonts = {
-  "manrope-600.woff2": "@fontsource/manrope/files/manrope-latin-600-normal.woff2",
-  "manrope-700.woff2": "@fontsource/manrope/files/manrope-latin-700-normal.woff2",
-  "manrope-800.woff2": "@fontsource/manrope/files/manrope-latin-800-normal.woff2",
-  "atkinson-400.woff2": "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2",
-  "atkinson-700.woff2": "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2",
-};
-mkdirSync(here(`${component}/frontend/fonts`), { recursive: true });
-for (const [target, source] of Object.entries(fonts)) {
-  copyFileSync(here(`node_modules/${source}`), here(`${component}/frontend/fonts/${target}`));
-}
 
 const options = {
   absWorkingDir: here("."),

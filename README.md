@@ -1,8 +1,9 @@
 # Familienplaner für Home Assistant
 
 Einkauf, Essen, Aufgaben und Kalender der Familie – lokal in Home Assistant, mit eigenem Menüpunkt
-**„Familie“** in der Seitenleiste. Gedacht für Eltern am Handy und Kinder am Wandtablet: große Flächen,
-Tiere statt Namenslisten, ruhiges Design.
+**„Familie“** in der Seitenleiste. Gedacht für Eltern am Handy und Kinder am Wandtablet: große Flächen und Tiere statt Namenslisten.
+Das Panel sieht aus wie der Rest von Home Assistant (und wie die Heizung) und folgt dem eingestellten
+Design, hell, dunkel oder eigenes Theme.
 
 ## Stand
 

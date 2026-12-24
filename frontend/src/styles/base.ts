@@ -404,6 +404,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tile--meals { --area: var(--area-meals); }
 .tile--shopping { --area: var(--area-shopping); }
   .icon-btn svg, .check svg { width: 1em; height: 1em; }
+  /* Home Assistant look: buttons with a hairline only, the main action dark like in "Heizung" */
+  .btn, .icon-btn { box-shadow: none; }
+  .btn { border-radius: var(--r-field); font-weight: 600; }
+  .btn--primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .btn--quiet, .btn--danger { border-color: transparent; }
+  .icon-btn--primary { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+  .icon-btn:hover:not(:disabled) { background: var(--surface-2); }
+  .icon-btn--primary:hover:not(:disabled) { background: var(--ink); }
+  .input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+  .chip { border-color: var(--border); background: var(--surface); font-weight: 500; }
+  .item + .item { border-top: 1px solid var(--border); }
+  .item__name { font-weight: 500; }
+  .member-row__text strong, .switcher-btn__name { font-weight: 600; }
   .tile--form { align-items: stretch; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
