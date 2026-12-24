@@ -11,7 +11,8 @@ Design, hell, dunkel oder eigenes Theme.
 |---|---|
 | Familie | fertig – Profile mit Tier und Farbe, Erwachsene mit Home-Assistant-Benutzer, Kinder ohne, Profilwechsel |
 | Einkauf | fertig – live auf allen Geräten, Mengen („2 l Milch“), Kategorien in Laufrichtung, Vorschläge lernen, „Im Wagen“, teilen |
-| Essen, Aufgaben, Kalender, Kita-Boxen | ziehen nach und nach aus der Web-App um |
+| Kalender | fertig – eure Home-Assistant-Kalender (iCloud, Google, Feiertage …) in Liste, Woche und Monat, Personen zugeordnet, eigene Familientermine mit Wiederholung |
+| Heute, Essen, Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
 
 ## Installation
 
@@ -32,6 +33,21 @@ Design, hell, dunkel oder eigenes Theme.
 - **Wandtablet**: eigener Home-Assistant-Benutzer ohne Administratorrechte und ohne verknüpftes Profil. Beim
   ersten Öffnen fragt der Planer „Wer bist du?“; das Gerät merkt sich das Profil, Wechsel über
   „Profil wechseln“. Mit einem Kinderprofil vorne sind die Verwaltungsknöpfe auch auf einem Elternkonto aus.
+
+## Kalender
+
+- Unter **Kalender → Kalender auswählen** (Symbol oben rechts, nur Erwachsene) legt ihr fest, welche
+  Kalender aus Home Assistant der Planer zeigt und wem sie gehören. Kalender, deren Name auf einen
+  Profilnamen endet („… Paul“), werden dabei schon passend vorgeschlagen; Feiertags- und Ferienkalender
+  werden rot hervorgehoben.
+- Der Filter mit den Tieren zeigt die Termine einer Person plus die der ganzen Familie.
+- **Neue Termine** landen im eigenen Kalender des Familienplaners („<Familie> Kalender“, z. B.
+  `calendar.familie_berger_kalender`). Er erscheint auch im Kalender von Home Assistant, in Karten und für
+  Automationen und lässt sich dort ebenfalls bearbeiten. Wiederholungen: täglich, wöchentlich, monatlich,
+  jährlich, optional bis zu einem Tag. Bei wiederkehrenden Terminen fragt der Editor, ob nur dieser, dieser
+  und alle folgenden oder alle gemeint sind.
+- Termine aus anderen Kalendern (z. B. iCloud über CalDAV) sind im Panel nur lesbar: Home Assistant bietet
+  für sie kein Ändern an. Ändern geht weiter in der jeweiligen App.
 
 ## Einkaufsliste in Home Assistant
 

@@ -21,15 +21,22 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 
+from homeassistant.helpers import entity_registry as er
+
 from .const import (
     CATEGORIES,
     COLORS,
     DOMAIN,
+    MAX_CALENDARS,
+    MAX_LOCATION,
     MAX_MEMBER_NAME,
     MAX_NAME,
+    MAX_NOTES,
     MAX_QUANTITY,
+    MAX_TITLE,
     ROLES,
 )
+from .logic.events import REPEATS
 from .store import PlannerError, PlannerStore, ShoppingEntry
 
 type Handler = Callable[[HomeAssistant, websocket_api.ActiveConnection, dict[str, Any], PlannerStore], Any]
@@ -119,11 +126,23 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_shopping_delete,
         ws_shopping_clear_checked,
         ws_shopping_forget,
+        ws_calendar_settings,
+        ws_event_save,
+        ws_event_delete,
     ):
         websocket_api.async_register_command(hass, command)
 
 
 # ─── Subscription ──────────────────────────────────────────────────────────
+
+
+def _own_calendar(hass: HomeAssistant) -> str | None:
+    """Entity id of the planner's own calendar (the user may have renamed it)."""
+    for entry in hass.config_entries.async_entries(DOMAIN):
+        entity_id = er.async_get(hass).async_get_entity_id("calendar", DOMAIN, f"{entry.entry_id}_calendar")
+        if entity_id:
+            return entity_id
+    return None
 
 
 def _session(connection: websocket_api.ActiveConnection, store: PlannerStore) -> dict[str, Any]:
@@ -160,7 +179,12 @@ def ws_subscribe(hass: HomeAssistant, connection: websocket_api.ActiveConnection
     connection.send_result(msg["id"])
     connection.send_message(
         websocket_api.event_message(
-            msg["id"], {"type": "snapshot", "data": store.snapshot(), "session": _session(connection, store)}
+            msg["id"],
+            {
+                "type": "snapshot",
+                "data": {**store.snapshot(), "own_calendar": _own_calendar(hass)},
+                "session": _session(connection, store),
+            },
         )
     )
 
@@ -317,3 +341,87 @@ def ws_shopping_clear_checked(hass, connection, msg, store):  # noqa: ANN001, AN
 @with_store
 def ws_shopping_forget(hass, connection, msg, store):  # noqa: ANN001, ANN201
     store.async_forget_suggestion(msg["key"])
+
+
+# ─── Calendar ──────────────────────────────────────────────────────────────
+
+DAY = vol.Match(r"^\d{4}-\d{2}-\d{2}$")
+MOMENT = vol.All(str, vol.Length(min=10, max=40))
+
+EVENT_FIELDS = {
+    vol.Required("title"): text(MAX_TITLE, 1),
+    vol.Required("start"): MOMENT,
+    vol.Required("end"): MOMENT,
+    vol.Optional("repeat", default="none"): vol.In(REPEATS),
+    vol.Optional("until"): vol.Any(None, DAY),
+    vol.Optional("member_ids", default=[]): vol.All([ID], vol.Length(max=20)),
+    vol.Optional("location"): vol.Any(None, text(MAX_LOCATION)),
+    vol.Optional("notes"): vol.Any(None, text(MAX_NOTES)),
+}
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/calendar/settings",
+        vol.Required("calendars"): vol.All(
+            [
+                {
+                    vol.Required("entity_id"): vol.All(str, vol.Match(r"^calendar\.[a-z0-9_]+$")),
+                    vol.Optional("member_id"): OPTIONAL_ID,
+                    vol.Optional("holidays", default=False): bool,
+                }
+            ],
+            vol.Length(max=MAX_CALENDARS),
+        ),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_calendar_settings(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Which Home Assistant calendars the panel shows, and whose they are."""
+    seen: set[str] = set()
+    calendars = []
+    for c in msg["calendars"]:
+        if c["entity_id"] not in seen:
+            seen.add(c["entity_id"])
+            calendars.append({"entity_id": c["entity_id"], "member_id": c.get("member_id"), "holidays": c["holidays"]})
+    store.async_set_calendars(calendars)
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/event/save",
+        vol.Optional("event_id"): ID,
+        # Change only one occurrence of a series, or it and all later ones
+        vol.Optional("occurrence"): MOMENT,
+        vol.Optional("scope", default="all"): vol.In(("one", "future", "all")),
+        **EVENT_FIELDS,
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_event_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    fields = {k: msg[k] for k in EVENT_FIELDS_KEYS if k in msg}
+    if msg.get("event_id") and msg.get("occurrence") and msg["scope"] != "all":
+        return store.async_save_occurrence(msg["event_id"], msg["occurrence"], msg["scope"], fields)
+    if msg.get("event_id"):
+        fields["id"] = msg["event_id"]
+    return store.async_save_event(fields)
+
+
+EVENT_FIELDS_KEYS = ("title", "start", "end", "repeat", "until", "member_ids", "location", "notes")
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/event/delete",
+        vol.Required("event_id"): ID,
+        vol.Optional("occurrence"): MOMENT,
+        vol.Optional("scope", default="all"): vol.In(("one", "future", "all")),
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_event_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_delete_event(msg["event_id"], msg.get("occurrence"), msg["scope"])

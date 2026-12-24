@@ -4,13 +4,28 @@
       "user": {
         "title": "Familienplaner einrichten",
         "description": "Mitglieder, Einkaufsliste und alles Weitere richtet ihr danach in der Seitenleiste unter „Familie“ ein.",
-        "data": { "name": "Name der Familie" }
+        "data": {
+          "name": "Name der Familie"
+        }
       }
     },
-    "error": { "invalid_name": "Bitte einen Namen mit höchstens 40 Zeichen eingeben." },
-    "abort": { "single_instance_allowed": "Der Familienplaner ist schon eingerichtet." }
+    "error": {
+      "invalid_name": "Bitte einen Namen mit höchstens 40 Zeichen eingeben."
+    },
+    "abort": {
+      "single_instance_allowed": "Der Familienplaner ist schon eingerichtet."
+    }
   },
   "entity": {
-    "todo": { "shopping_list": { "name": "Einkaufsliste" } }
+    "todo": {
+      "shopping_list": {
+        "name": "Einkaufsliste"
+      }
+    },
+    "calendar": {
+      "family_calendar": {
+        "name": "Kalender"
+      }
+    }
   }
 }

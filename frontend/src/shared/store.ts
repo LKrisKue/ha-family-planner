@@ -1,7 +1,10 @@
 import type { ReactiveElement } from "lit";
+import { toOccurrence, type HaCalendarEvent, type Occurrence } from "../lib/events.ts";
 import type {
+  CalendarSetting,
   Collection,
   Family,
+  FamilyEvent,
   HaUser,
   HomeAssistant,
   Member,
@@ -35,7 +38,42 @@ export const errorText = (e: unknown, fallback: string): string => {
   return fallback;
 };
 
-type Item = Member | ShoppingItem | Suggestion;
+type Item = Member | ShoppingItem | Suggestion | FamilyEvent;
+
+/** Events of all shown calendars for one time window */
+export interface CalendarWindow {
+  from: Date;
+  to: Date;
+  items: Occurrence[];
+  loading: boolean;
+  /** Calendars that could not be read */
+  failed: string[];
+  loadedAt: number;
+}
+
+export interface CalendarSource {
+  entityId: string;
+  name: string;
+  memberId: string | null;
+  holiday: boolean;
+  own: boolean;
+}
+
+const CALENDAR_REFRESH_MS = 5 * 60 * 1000;
+
+export interface EventFields {
+  title: string;
+  start: string;
+  end: string;
+  repeat: FamilyEvent["repeat"];
+  until: string | null;
+  member_ids: string[];
+  location: string | null;
+  notes: string | null;
+}
+
+export type Scope = "one" | "future" | "all";
+
 
 /**
  * All data of the family, kept live through family_planner/subscribe.
@@ -52,7 +90,10 @@ export class PlannerStore {
   /** Last failed change (shown as a notice, can be dismissed) */
   error?: string;
 
+  calendar?: CalendarWindow;
+
   private hosts = new Set<ReactiveElement>();
+  private calendarRequest = 0;
   private unsubscribe?: Promise<() => void>;
   private activeId: string | null = readActive();
 
@@ -103,6 +144,8 @@ export class PlannerStore {
       } else {
         this.data = { ...this.data, [event.collection]: this.apply(event.collection, event) };
       }
+      // Own events or the choice of calendars changed: read the window again
+      if (event.collection === "events" || event.collection === "family") this.reloadCalendar();
     }
     this.notify();
   }
@@ -257,5 +300,94 @@ export class PlannerStore {
 
   forgetSuggestion(key: string): Promise<unknown> {
     return this.call("shopping/forget_suggestion", { key });
+  }
+
+  // ─── Calendar ────────────────────────────────────────────────────────────
+
+  calendarSources(): CalendarSource[] {
+    const states = this.hass?.states;
+    const nameOf = (id: string) => String(states?.[id]?.attributes.friendly_name ?? id);
+    const sources: CalendarSource[] = [];
+    const own = this.data?.own_calendar;
+    if (own) sources.push({ entityId: own, name: nameOf(own), memberId: null, holiday: false, own: true });
+    for (const c of this.data?.family.calendars ?? []) {
+      // A calendar removed from Home Assistant is skipped instead of failing
+      if (c.entity_id === own || (states && !states[c.entity_id])) continue;
+      sources.push({ entityId: c.entity_id, name: nameOf(c.entity_id), memberId: c.member_id, holiday: c.holidays, own: false });
+    }
+    return sources;
+  }
+
+  event(id: string | null): FamilyEvent | undefined {
+    return id ? this.data?.events.find((e) => e.id === id) : undefined;
+  }
+
+  loadCalendar(from: Date, to: Date): void {
+    const current = this.calendar;
+    const same = current && current.from.getTime() === from.getTime() && current.to.getTime() === to.getTime();
+    if (same && (current.loading || Date.now() - current.loadedAt < CALENDAR_REFRESH_MS)) return;
+    const hass = this.hass;
+    if (!hass || !this.data) return;
+    const request = ++this.calendarRequest;
+    this.calendar = { from, to, items: same ? current.items : [], loading: true, failed: [], loadedAt: Date.now() };
+    this.notify();
+    const range = `start=${encodeURIComponent(from.toISOString())}&end=${encodeURIComponent(to.toISOString())}`;
+    const events = this.data.events;
+    const sources = this.calendarSources();
+    Promise.all(
+      sources.map(async (source) => {
+        try {
+          const list = await hass.callApi<HaCalendarEvent[]>("GET", `calendars/${source.entityId}?${range}`);
+          return list.map((e) =>
+            toOccurrence(source.entityId, e, {
+              own: source.own,
+              holiday: source.holiday,
+              // Own events name their people; a person's calendar belongs to that person
+              memberIds: source.own
+                ? events.find((x) => x.id === e.uid)?.member_ids ?? []
+                : source.memberId
+                  ? [source.memberId]
+                  : [],
+            })
+          );
+        } catch {
+          return source.entityId;
+        }
+      })
+    ).then((results) => {
+      if (request !== this.calendarRequest) return;
+      this.calendar = {
+        from,
+        to,
+        items: results.flatMap((r) => (typeof r === "string" ? [] : r)),
+        loading: false,
+        failed: results.filter((r): r is string => typeof r === "string"),
+        loadedAt: Date.now(),
+      };
+      this.notify();
+    });
+  }
+
+  reloadCalendar(): void {
+    const current = this.calendar;
+    if (!current) return;
+    this.calendar = { ...current, loadedAt: 0, loading: false };
+    this.loadCalendar(current.from, current.to);
+  }
+
+  saveEvent(fields: EventFields, target?: { id: string; occurrence?: string | null; scope?: Scope }): Promise<unknown> {
+    return this.call("event/save", {
+      ...fields,
+      ...(target ? { event_id: target.id, scope: target.scope ?? "all" } : {}),
+      ...(target?.occurrence ? { occurrence: target.occurrence } : {}),
+    });
+  }
+
+  deleteEvent(id: string, occurrence: string | null, scope: Scope): Promise<unknown> {
+    return this.call("event/delete", { event_id: id, scope, ...(occurrence ? { occurrence } : {}) });
+  }
+
+  saveCalendars(calendars: CalendarSetting[]): Promise<unknown> {
+    return this.call("calendar/settings", { calendars });
   }
 }

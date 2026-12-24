@@ -16,12 +16,13 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import CATEGORIES, DOMAIN, MAX_SHOPPING_ITEMS, MAX_SUGGESTIONS, STORAGE_VERSION
+from .const import CATEGORIES, DOMAIN, MAX_EVENTS, MAX_SHOPPING_ITEMS, MAX_SUGGESTIONS, STORAGE_VERSION
+from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
 from .logic.shopping import capitalize, guess_category, normalize
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
-COLLECTIONS = ("members", "shopping_items", "shopping_suggestions")
+COLLECTIONS = ("members", "shopping_items", "shopping_suggestions", "events")
 
 type Change = dict[str, Any]
 type Listener = Callable[[Change], None]
@@ -57,7 +58,8 @@ class PlannerStore:
         self.hass = hass
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
         self._listeners: set[Listener] = set()
-        self.family: dict[str, Any] = {"name": family_name}
+        # calendars: Home Assistant calendars shown in the panel, each optionally belonging to a member
+        self.family: dict[str, Any] = {"name": family_name, "calendars": []}
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
 
     # ─── Loading, saving, listening ────────────────────────────────────────
@@ -159,6 +161,17 @@ class PlannerStore:
         if member["role"] == "adult" and not self._other_adult(member_id):
             raise PlannerError("last_adult", "Mindestens ein Erwachsener muss bleiben")
         self._delete("members", member_id)
+
+    @callback
+    def async_set_calendars(self, calendars: list[dict[str, Any]]) -> None:
+        members = self.members
+        self.family = {
+            **self.family,
+            "calendars": [
+                {**c, "member_id": c.get("member_id") if c.get("member_id") in members else None} for c in calendars
+            ],
+        }
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     def known_member(self, member_id: str | None) -> str | None:
         """Ids sent by the panel (active profile) are only kept if the profile exists."""
@@ -314,3 +327,92 @@ class PlannerStore:
     @callback
     def async_forget_suggestion(self, key: str) -> None:
         self._delete("shopping_suggestions", key)
+
+    # ─── Own events ────────────────────────────────────────────────────────
+
+    @property
+    def events(self) -> dict[str, dict[str, Any]]:
+        return self.data["events"]
+
+    def _event(self, event_id: str) -> dict[str, Any]:
+        event = self.events.get(event_id)
+        if event is None:
+            raise PlannerError("not_found", "Termin nicht gefunden")
+        return event
+
+    def _check_event(self, event: dict[str, Any]) -> dict[str, Any]:
+        """Normalises and checks start, end and members of an event."""
+        tz = dt_util.get_default_time_zone()
+        start = parse_moment(event["start"], tz)
+        end = parse_moment(event["end"], tz)
+        if type(start) is not type(end):
+            raise PlannerError("invalid", "Beginn und Ende passen nicht zusammen")
+        if end < start:
+            raise PlannerError("invalid", "Das Ende liegt vor dem Beginn")
+        if event.get("until") and event["until"] < str(start)[:10]:
+            raise PlannerError("invalid", "Die Wiederholung endet vor dem ersten Termin")
+        return {
+            **event,
+            "start": start.isoformat(),
+            "end": end.isoformat(),
+            "member_ids": [m for m in event.get("member_ids", []) if m in self.members],
+            "until": event.get("until") if event.get("repeat", "none") != "none" else None,
+        }
+
+    @callback
+    def async_save_event(self, fields: dict[str, Any]) -> dict[str, Any]:
+        """Creates an event or changes a whole series."""
+        old = self.events.get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Termin nicht gefunden")
+        if old is None and len(self.events) >= MAX_EVENTS:
+            raise PlannerError("too_many", "Zu viele Termine")
+        event = self._check_event(
+            {
+                "id": old["id"] if old else _new_id(),
+                "title": fields["title"].strip(),
+                "start": fields["start"],
+                "end": fields["end"],
+                "repeat": fields.get("repeat", "none"),
+                "until": fields.get("until"),
+                # Removed occurrences stay removed as long as the rhythm is the same
+                "exdates": old["exdates"] if old and old["start"] == fields["start"] and old["repeat"] == fields.get("repeat", "none") else [],
+                "member_ids": fields.get("member_ids", []),
+                "location": (fields.get("location") or "").strip() or None,
+                "notes": (fields.get("notes") or "").strip() or None,
+                "created_at": old["created_at"] if old else _now(),
+            }
+        )
+        return self._upsert("events", event["id"], event)
+
+    @callback
+    def async_save_occurrence(
+        self, event_id: str, occurrence: str, scope: str, fields: dict[str, Any]
+    ) -> dict[str, Any]:
+        """Changes one occurrence ("one") or this and all later ones ("future") of a series.
+
+        Both split the series: the changed part becomes an event of its own.
+        """
+        series = self._event(event_id)
+        tz = dt_util.get_default_time_zone()
+        if scope == "one":
+            self._upsert("events", event_id, {**series, "exdates": [*series["exdates"], occurrence]})
+            return self.async_save_event({**fields, "repeat": "none", "until": None})
+        # future: the old series ends the day before, the new one starts here
+        if parse_moment(occurrence, tz) == parse_moment(series["start"], tz):
+            return self.async_save_event({**fields, "id": event_id})
+        self._upsert("events", event_id, {**series, "until": day_before(occurrence, tz)})
+        return self.async_save_event(fields)
+
+    @callback
+    def async_delete_event(self, event_id: str, occurrence: str | None = None, scope: str = "all") -> None:
+        series = self._event(event_id)
+        tz = dt_util.get_default_time_zone()
+        if scope == "all" or occurrence is None or series["repeat"] == "none":
+            self._delete("events", event_id)
+        elif scope == "one":
+            self._upsert("events", event_id, {**series, "exdates": [*series["exdates"], occurrence]})
+        elif parse_moment(occurrence, tz) == parse_moment(series["start"], tz):
+            self._delete("events", event_id)
+        else:
+            self._upsert("events", event_id, {**series, "until": day_before(occurrence, tz)})

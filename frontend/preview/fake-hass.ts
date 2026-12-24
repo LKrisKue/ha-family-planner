@@ -1,7 +1,8 @@
 /* A stand-in for Home Assistant in the preview: answers the family_planner WebSocket commands
  * from memory, so the panel can be looked at and tested in a plain browser. Not shipped. */
 import { mergeQuantities, parseShoppingInput } from "../src/lib/quantity.ts";
-import type { Member, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
+import { addDays, isoDate, localIso, startOfDay } from "../src/lib/dates.ts";
+import type { FamilyEvent, Member, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
 
 const params = new URLSearchParams(location.search);
 const now = () => new Date().toISOString();
@@ -17,8 +18,26 @@ const item = (name: string, category: string, extra: Partial<ShoppingItem> = {})
 const sug = (name: string, category: string, use_count: number): Suggestion => ({ key: name.toLowerCase(), name, category, use_count, last_used: ago(100) });
 
 const fresh = params.has("fresh");
+const today = startOfDay(new Date());
+const at = (days: number, h: number, m = 0) => { const d = addDays(today, days); d.setHours(h, m, 0, 0); return d; };
+const ev = (title: string, start: Date, end: Date, extra: Partial<FamilyEvent> = {}): FamilyEvent => ({
+  id: id(), title, start: localIso(start), end: localIso(end), repeat: "none", until: null, exdates: [], member_ids: [], location: null, notes: null, created_at: now(), ...extra,
+});
 const data: Snapshot = {
-  family: { name: "Familie Berger" },
+  own_calendar: "calendar.familie_berger_kalender",
+  events: fresh ? [] : [
+    ev("Schwimmkurs", at(0, 16), at(0, 17), { member_ids: ["m3"], location: "Stadtbad", repeat: "weekly" }),
+    ev("Elternabend Kita", at(2, 19, 30), at(2, 21), { member_ids: ["m1", "m2"] }),
+    ev("Oma kommt zum Kaffee", at(5, 15), at(5, 17)),
+  ],
+  family: {
+    name: "Familie Berger",
+    calendars: params.has("nocal") ? [] : [
+      { entity_id: "calendar.cloud_familie", member_id: null, holidays: false },
+      { entity_id: "calendar.cloud_paul", member_id: "m4", holidays: false },
+      { entity_id: "calendar.feiertage", member_id: null, holidays: true },
+    ],
+  },
   members: fresh ? [] : [
     member("m1", "Tom", "adult", "sky", "🐻", "u1"),
     member("m2", "Jana", "adult", "raspberry", "🦊", "u2"),
@@ -72,6 +91,18 @@ function add(name: string, quantity: string | null, category: string | null, mod
 
 type Msg = Record<string, any>;
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "calendar/settings": (m) => {
+    data.family = { ...data.family, calendars: m.calendars.map((c: Msg) => ({ member_id: null, holidays: false, ...c })) };
+    setTimeout(() => listener?.({ type: "change", collection: "family", op: "replace", item: data.family }), 30);
+  },
+  "event/save": (m) => {
+    const old = data.events.find((e) => e.id === m.event_id);
+    const row = { ...(old ?? ev(m.title, new Date(m.start), new Date(m.end))), title: m.title, start: m.start, end: m.end, repeat: m.repeat ?? "none", member_ids: m.member_ids ?? [], location: m.location ?? null, notes: m.notes ?? null };
+    if (!old) data.events.push(row); else data.events[data.events.indexOf(old)] = row;
+    emit("events", "upsert", row.id, row);
+    return row;
+  },
+  "event/delete": (m) => { data.events = data.events.filter((e) => e.id !== m.event_id); emit("events", "delete", m.event_id); },
   users: () => [{ id: "u1", name: "Tom" }, { id: "u2", name: "Jana" }, { id: "u9", name: "Küche" }],
   "family/save": (m) => { data.family = { name: m.name }; setTimeout(() => listener?.({ type: "change", collection: "family", op: "replace", item: data.family }), 30); },
   "member/save": (m) => {
@@ -100,7 +131,52 @@ const handlers: Record<string, (m: Msg) => unknown> = {
   "shopping/forget_suggestion": (m) => { data.shopping_suggestions = data.shopping_suggestions.filter((s) => s.key !== m.key); emit("shopping_suggestions", "delete", m.key); },
 };
 
+const external: Record<string, { summary: string; start: Date | string; end: Date | string; location?: string }[]> = {
+  "calendar.cloud_familie": [
+    { summary: "Weihnachten bei Oma", start: at(-2, 16), end: at(4, 12) },
+    { summary: "Zahnarzt", start: at(1, 8, 30), end: at(1, 9, 15), location: "Praxis Dr. Weiß" },
+  ],
+  "calendar.cloud_paul": [{ summary: "Laternenfest Kita", start: at(3, 15), end: at(3, 17) }],
+  "calendar.cloud_emma": [],
+  "calendar.feiertage": [
+    { summary: "1. Weihnachtstag", start: isoDate(addDays(today, 1)), end: isoDate(addDays(today, 2)) },
+    { summary: "2. Weihnachtstag", start: isoDate(addDays(today, 2)), end: isoDate(addDays(today, 3)) },
+  ],
+  "calendar.schulferien": [],
+};
+const states = Object.fromEntries(
+  [
+    ["calendar.familie_berger_kalender", "Familie Berger Kalender"],
+    ["calendar.cloud_familie", "familie@example.com Familie"],
+    ["calendar.cloud_paul", "familie@example.com Paul"],
+    ["calendar.cloud_emma", "familie@example.com Emma"],
+    ["calendar.feiertage", "Feiertage"],
+    ["calendar.schulferien", "Schulferien"],
+  ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } }])
+);
+const moment = (v: Date | string) => (typeof v === "string" ? { date: v } : { dateTime: v.toISOString() });
+
+/** Own events in the preview: single ones and weekly repetition are enough to look at */
+function ownEvents(from: Date, to: Date) {
+  return data.events.flatMap((e) => {
+    const start = new Date(e.start), end = new Date(e.end);
+    const steps = e.repeat === "weekly" ? 20 : 1;
+    return Array.from({ length: steps }, (_, i) => {
+      const s = addDays(start, 7 * i), en = addDays(end, 7 * i);
+      return { start: { dateTime: s.toISOString() }, end: { dateTime: en.toISOString() }, summary: e.title, location: e.location, description: e.notes, uid: e.id, recurrence_id: e.repeat === "none" ? null : localIso(s), s, en };
+    }).filter((o) => o.s < to && o.en > from);
+  });
+}
+
 export const fakeHass = {
+  states,
+  async callApi(_method: string, path: string) {
+    const [entity, query] = path.replace("calendars/", "").split("?");
+    const q = new URLSearchParams(query);
+    const from = new Date(q.get("start")!), to = new Date(q.get("end")!);
+    if (entity === data.own_calendar) return ownEvents(from, to);
+    return (external[entity] ?? []).map((e) => ({ summary: e.summary, start: moment(e.start), end: moment(e.end), location: e.location ?? null, uid: e.summary }));
+  },
   language: params.get("lang") ?? "de",
   themes: { darkMode: params.has("dark") },
   user: { id: userId, name: "Tom", is_admin: !tablet },

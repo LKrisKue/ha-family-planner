@@ -27,7 +27,7 @@ const TAB_ICONS: Record<(typeof TABS)[number], string> = {
 };
 
 /** Areas that are not ported yet; plural decides the German verb */
-const SOON_PLURAL: Partial<Record<Tab, boolean>> = { today: false, calendar: false, meals: false, chores: true };
+const SOON_PLURAL: Partial<Record<Tab, boolean>> = { today: false, meals: false, chores: true };
 
 const WIDE = 900;
 
@@ -124,7 +124,9 @@ export class FamilyPlannerPanel extends LitElement {
         margin: 0 auto;
         padding: var(--sp-2) var(--sp-4) var(--sp-7);
         min-height: calc(100vh - 56px - var(--tabbar-h));
+        container: planner / inline-size;
       }
+      .content--wide { max-width: 1400px; }
 
       /* Narrow: tab bar at the bottom, big targets for children */
       .tabbar {
@@ -245,6 +247,7 @@ export class FamilyPlannerPanel extends LitElement {
     const tab = this.tab;
     const props = { store: this.store, t: this.t };
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
+    if (tab === "calendar") return html`<fp-calendar-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-calendar-view>`;
     if (tab === "family")
       return html`<fp-family-view .store=${props.store} .t=${props.t} @switch-profile=${() => (this.switcherOpen = true)}></fp-family-view>`;
     const plural = SOON_PLURAL[tab] ?? false;
@@ -351,7 +354,7 @@ export class FamilyPlannerPanel extends LitElement {
           ${active ? html`<fp-avatar .member=${active} size="s" ?active=${this.tab === "family"}></fp-avatar>` : nothing}
         </button>
       </div>
-      <main class="content">${this.view()}</main>
+      <main class="content ${this.tab === "calendar" ? "content--wide" : ""}">${this.view()}</main>
       ${this.wide ? nothing : html`<nav class="tabbar" aria-label=${t("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
       ${this.switcher()}
     `;

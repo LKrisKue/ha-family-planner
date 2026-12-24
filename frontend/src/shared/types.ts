@@ -4,7 +4,9 @@ export interface HomeAssistant {
   locale?: { language: string };
   themes?: { darkMode?: boolean };
   user?: { id: string; name: string; is_admin: boolean };
+  states?: Record<string, { entity_id: string; state: string; attributes: Record<string, unknown> & { friendly_name?: string } }>;
   callWS<T>(msg: Record<string, unknown>): Promise<T>;
+  callApi<T>(method: "GET" | "POST", path: string, body?: Record<string, unknown>): Promise<T>;
   connection: {
     subscribeMessage<T>(callback: (msg: T) => void, msg: Record<string, unknown>): Promise<() => void>;
   };
@@ -51,8 +53,30 @@ export interface Suggestion {
   last_used: string;
 }
 
+export interface CalendarSetting {
+  entity_id: string;
+  member_id: string | null;
+  holidays: boolean;
+}
+
 export interface Family {
   name: string;
+  calendars: CalendarSetting[];
+}
+
+/** An own event as stored by the backend (a whole series) */
+export interface FamilyEvent {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  repeat: "none" | "daily" | "weekly" | "monthly" | "yearly";
+  until: string | null;
+  exdates: string[];
+  member_ids: string[];
+  location: string | null;
+  notes: string | null;
+  created_at: string;
 }
 
 export interface Snapshot {
@@ -60,6 +84,9 @@ export interface Snapshot {
   members: Member[];
   shopping_items: ShoppingItem[];
   shopping_suggestions: Suggestion[];
+  events: FamilyEvent[];
+  /** Entity id of the planner's own calendar */
+  own_calendar?: string | null;
 }
 
 export interface Session {
@@ -70,13 +97,13 @@ export interface Session {
   can_manage: boolean;
 }
 
-export type Collection = "members" | "shopping_items" | "shopping_suggestions";
+export type Collection = "members" | "shopping_items" | "shopping_suggestions" | "events";
 
 export type PlannerEvent =
   | { type: "snapshot"; data: Snapshot; session: Session }
   | { type: "session"; session: Session }
   | { type: "change"; collection: "family"; op: "replace"; item: Family }
-  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: Member | ShoppingItem | Suggestion }
+  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: Member | ShoppingItem | Suggestion | FamilyEvent }
   | { type: "change"; collection: Collection; op: "delete"; key: string };
 
 export interface HaUser {
