@@ -4,7 +4,8 @@ import { colorHex } from "../lib/constants.ts";
 import { addDays, isoDate, startOfDay } from "../lib/dates.ts";
 import { isNow, onDay, sortOccurrences, timeLabel, type Occurrence } from "../lib/events.ts";
 import { categoryEmoji } from "../lib/shopping.ts";
-import { icon, mdiCalendarMonth, mdiCart, mdiChevronRight } from "../shared/icons.ts";
+import { SLOTS } from "../lib/meals.ts";
+import { icon, mdiCalendarMonth, mdiCart, mdiChevronRight, mdiSilverwareForkKnife } from "../shared/icons.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
 import { homeStyles } from "../styles/home.ts";
@@ -104,7 +105,7 @@ export class TodayView extends StoreElement {
     this.ensureForecast(this.weatherEntity);
   }
 
-  private go(path: "kalender" | "einkauf"): void {
+  private go(path: "kalender" | "einkauf" | "essen"): void {
     this.dispatchEvent(new CustomEvent("navigate", { detail: path, bubbles: true, composed: true }));
   }
 
@@ -170,6 +171,11 @@ export class TodayView extends StoreElement {
     const tomorrows = sortOccurrences(all.filter((o) => onDay(o, tomorrow)));
     const open = store.shopping.filter((i) => !i.checked).sort((a, b) => a.created_at.localeCompare(b.created_at));
     const active = store.active;
+    const todayIso = isoDate(now);
+    const meals = SLOTS.flatMap((slot) => {
+      const entry = store.plan.find((e) => e.date === todayIso && e.slot === slot);
+      return entry ? [{ slot, entry, recipe: store.recipe(entry.recipe_id) }] : [];
+    });
 
     return html`<div class="home">
       <header class="home-head">
@@ -207,6 +213,28 @@ export class TodayView extends StoreElement {
                 ${this.agenda(tomorrows, tomorrow, t("home.nothing_tomorrow"))}`
             : nothing}
           <button type="button" class="panel__more" @click=${() => this.go("kalender")}>${t("home.to_calendar")} ${icon(mdiChevronRight)}</button>
+        </section>
+
+        <section class="panel">
+          <header class="panel__head">
+            <span class="panel__icon tile--meals" aria-hidden="true">${icon(mdiSilverwareForkKnife)}</span>
+            <h2>${t("home.meals")}</h2>
+          </header>
+          ${meals.length === 0
+            ? html`<p class="panel__empty">${t("home.no_meals")}</p>`
+            : html`<ul class="agenda">
+                ${meals.map(
+                  ({ slot, entry, recipe }) => html`<li class="agenda__item agenda__item--meal">
+                    <span class="agenda__when">${t(`plan.slot.${slot}`)}</span>
+                    <span class="agenda__what">
+                      <strong>${entry.title}</strong>
+                      ${recipe ? html`<span>${t("recipes.servings_count", { n: entry.servings ?? recipe.servings })}</span>` : nothing}
+                    </span>
+                    <span class="agenda__emoji" aria-hidden="true">${recipe?.emoji ?? "🍽️"}</span>
+                  </li>`
+                )}
+              </ul>`}
+          <button type="button" class="panel__more" @click=${() => this.go("essen")}>${t("home.to_meals")} ${icon(mdiChevronRight)}</button>
         </section>
 
         <section class="panel">

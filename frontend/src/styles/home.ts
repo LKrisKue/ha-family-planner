@@ -133,6 +133,7 @@ export const homeStyles = css`
 .agenda__item--holiday strong { color: var(--holiday); }
 .tile--calendar { --area: var(--area-calendar); }
 .tile--shopping { --area: var(--area-shopping); }
+.tile--meals { --area: var(--area-meals); }
 .panel__icon svg { width: 20px; height: 20px; }
 .panel__more svg { width: 18px; height: 18px; }
 .home-head__hello h1 { font-weight: 600; }

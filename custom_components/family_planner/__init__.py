@@ -17,7 +17,7 @@ from .const import DOMAIN, PANEL_PATH, PANEL_URL, STATIC_URL, VERSION
 from .store import PlannerStore
 from .websocket import async_register_websocket
 
-PLATFORMS = [Platform.CALENDAR, Platform.TODO]
+PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 

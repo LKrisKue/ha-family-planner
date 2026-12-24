@@ -12,13 +12,19 @@ export {
   mdiClose,
   mdiContentCopy,
   mdiDelete,
+  mdiHeart,
+  mdiHeartOutline,
   mdiHome,
+  mdiLink,
   mdiMapMarker,
+  mdiMinus,
+  mdiOpenInNew,
   mdiPencil,
   mdiPlus,
   mdiShareVariant,
   mdiSilverwareForkKnife,
   mdiTagRemove,
+  mdiTimerOutline,
 } from "@mdi/js";
 
 /** Material Design icon as inline SVG – works inside and outside Home Assistant. */

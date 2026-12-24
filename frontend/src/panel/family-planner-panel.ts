@@ -27,7 +27,7 @@ const TAB_ICONS: Record<(typeof TABS)[number], string> = {
 };
 
 /** Areas that are not ported yet; plural decides the German verb */
-const SOON_PLURAL: Partial<Record<Tab, boolean>> = { meals: false, chores: true };
+const SOON_PLURAL: Partial<Record<Tab, boolean>> = { chores: true };
 
 const WIDE = 900;
 
@@ -250,9 +250,10 @@ export class FamilyPlannerPanel extends LitElement {
       return html`<fp-today-view
         .store=${props.store}
         .t=${props.t}
-        @navigate=${(e: CustomEvent<string>) => this.go(e.detail === "kalender" ? "calendar" : "shopping")}
+        @navigate=${(e: CustomEvent<string>) => this.go(e.detail === "kalender" ? "calendar" : e.detail === "essen" ? "meals" : "shopping")}
       ></fp-today-view>`;
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
+    if (tab === "meals") return html`<fp-meals-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-meals-view>`;
     if (tab === "calendar") return html`<fp-calendar-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-calendar-view>`;
     if (tab === "family")
       return html`<fp-family-view .store=${props.store} .t=${props.t} @switch-profile=${() => (this.switcherOpen = true)}></fp-family-view>`;
@@ -360,7 +361,7 @@ export class FamilyPlannerPanel extends LitElement {
           ${active ? html`<fp-avatar .member=${active} size="s" ?active=${this.tab === "family"}></fp-avatar>` : nothing}
         </button>
       </div>
-      <main class="content ${this.tab === "calendar" || this.tab === "today" ? "content--wide" : ""}">${this.view()}</main>
+      <main class="content ${["calendar", "today", "meals"].includes(this.tab) ? "content--wide" : ""}">${this.view()}</main>
       ${this.wide ? nothing : html`<nav class="tabbar" aria-label=${t("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
       ${this.switcher()}
     `;

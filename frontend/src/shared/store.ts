@@ -5,6 +5,10 @@ import type {
   Collection,
   Family,
   FamilyEvent,
+  ImportedRecipe,
+  Ingredient,
+  PlanEntry,
+  Recipe,
   HaUser,
   HomeAssistant,
   Member,
@@ -38,7 +42,7 @@ export const errorText = (e: unknown, fallback: string): string => {
   return fallback;
 };
 
-type Item = Member | ShoppingItem | Suggestion | FamilyEvent;
+type Item = Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry;
 
 /** Events of all shown calendars for one time window */
 export interface CalendarWindow {
@@ -389,5 +393,67 @@ export class PlannerStore {
 
   saveCalendars(calendars: CalendarSetting[]): Promise<unknown> {
     return this.call("calendar/settings", { calendars });
+  }
+
+  // ─── Recipes and meal plan ───────────────────────────────────────────────
+
+  get recipes(): Recipe[] {
+    return this.data?.recipes ?? [];
+  }
+
+  recipe(id: string | null | undefined): Recipe | undefined {
+    return id ? this.recipes.find((r) => r.id === id) : undefined;
+  }
+
+  get plan(): PlanEntry[] {
+    return this.data?.meal_plan ?? [];
+  }
+
+  saveRecipe(fields: {
+    id?: string;
+    title: string;
+    emoji: string;
+    servings: number;
+    prep_minutes: number | null;
+    ingredients: Ingredient[];
+    instructions: string | null;
+    source_url: string | null;
+  }): Promise<Recipe | undefined> {
+    const { id, ...rest } = fields;
+    return this.call<Recipe>("recipe/save", { ...rest, ...(id ? { recipe_id: id } : {}), by: this.active?.id ?? null });
+  }
+
+  deleteRecipe(id: string): Promise<unknown> {
+    return this.call("recipe/delete", { recipe_id: id });
+  }
+
+  setFavorite(id: string, favorite: boolean): Promise<unknown> {
+    return this.call("recipe/favorite", { recipe_id: id, favorite });
+  }
+
+  /** Reads a recipe from a web page (nothing is saved). Errors come back with their code. */
+  importRecipe(url: string): Promise<ImportedRecipe> {
+    if (!this.hass) return Promise.reject(new Error("offline"));
+    return this.hass.callWS<ImportedRecipe>({ type: "family_planner/recipe/import", url });
+  }
+
+  setPlanEntry(date: string, slot: string, value: { recipeId?: string | null; title?: string | null; servings?: number | null }): Promise<unknown> {
+    return this.call("plan/set", {
+      date,
+      slot,
+      recipe_id: value.recipeId ?? null,
+      title: value.title ?? null,
+      servings: value.servings ?? null,
+      by: this.active?.id ?? null,
+    });
+  }
+
+  removePlanEntry(id: string): Promise<unknown> {
+    return this.call("plan/remove", { entry_id: id });
+  }
+
+  async copyWeek(fromMonday: string, toMonday: string): Promise<number> {
+    const result = await this.call<{ copied: number }>("plan/copy_week", { from_monday: fromMonday, to_monday: toMonday, by: this.active?.id ?? null });
+    return result?.copied ?? 0;
   }
 }

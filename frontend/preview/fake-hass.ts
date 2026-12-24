@@ -2,7 +2,8 @@
  * from memory, so the panel can be looked at and tested in a plain browser. Not shipped. */
 import { mergeQuantities, parseShoppingInput } from "../src/lib/quantity.ts";
 import { addDays, isoDate, localIso, startOfDay } from "../src/lib/dates.ts";
-import type { FamilyEvent, Member, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
+import { ingredientsFromText } from "../src/lib/meals.ts";
+import type { FamilyEvent, Member, PlanEntry, Recipe, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
 
 const params = new URLSearchParams(location.search);
 const now = () => new Date().toISOString();
@@ -23,7 +24,25 @@ const at = (days: number, h: number, m = 0) => { const d = addDays(today, days);
 const ev = (title: string, start: Date, end: Date, extra: Partial<FamilyEvent> = {}): FamilyEvent => ({
   id: id(), title, start: localIso(start), end: localIso(end), repeat: "none", until: null, exdates: [], member_ids: [], location: null, notes: null, created_at: now(), ...extra,
 });
+const recipe = (title: string, emoji: string, servings: number, ingredients: string, extra: Partial<Recipe> = {}): Recipe => ({
+  id: id(), title, emoji, servings, prep_minutes: 30, ingredients: ingredientsFromText(ingredients), instructions: "Alles vorbereiten.\nKochen.\nAbschmecken und servieren.",
+  source_url: null, is_favorite: false, last_planned_on: null, created_by: "m1", created_at: now(), ...extra,
+});
+const recipes = fresh ? [] : [
+  recipe("Spaghetti Bolognese", "🍝", 4, "500 g Spaghetti\n400 g Hackfleisch\n1 Dose Tomaten\n1 Zwiebel\n2 Zehen Knoblauch\n1 TL Salz", { is_favorite: true }),
+  recipe("Pfannkuchen", "🥞", 4, "250 g Mehl\n3 Eier\n500 ml Milch\n1 Prise Salz\nButter, zum Braten", { is_favorite: true, prep_minutes: 20 }),
+  recipe("Linsensuppe", "🍲", 4, "250 g Linsen\n2 Möhren\n1 Kartoffel\n1 l Gemüsebrühe"),
+  recipe("Ofengemüse mit Feta", "🥦", 3, "1 kg Gemüse\n200 g Feta\n3 EL Olivenöl"),
+];
+const plan = (days: number, slot: "lunch" | "dinner", r: Recipe | string, servings: number | null = null): PlanEntry => ({
+  id: id(), date: isoDate(addDays(today, days)), slot, recipe_id: typeof r === "string" ? null : r.id, title: typeof r === "string" ? r : r.title,
+  servings: typeof r === "string" ? null : servings ?? r.servings, created_by: "m1", created_at: now(),
+});
 const data: Snapshot = {
+  recipes,
+  meal_plan: fresh ? [] : [
+    plan(0, "dinner", recipes[1], 4), plan(1, "dinner", recipes[0], 4), plan(2, "lunch", "Reste"), plan(3, "dinner", recipes[2], 6), plan(-7, "dinner", recipes[3]), plan(-6, "dinner", "Pizza"),
+  ],
   own_calendar: "calendar.familie_berger_kalender",
   events: fresh ? [] : [
     ev("Schwimmkurs", at(0, 16), at(0, 17), { member_ids: ["m3"], location: "Stadtbad", repeat: "weekly" }),
@@ -90,7 +109,28 @@ function add(name: string, quantity: string | null, category: string | null, mod
 }
 
 type Msg = Record<string, any>;
+const upsertAny = (collection: "recipes" | "meal_plan", row: { id: string }) => {
+  const list = data[collection] as { id: string }[];
+  const i = list.findIndex((r) => r.id === row.id);
+  if (i === -1) list.push(row); else list[i] = row;
+  emit(collection, "upsert", row.id, row);
+  return row;
+};
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "recipe/save": (m) => {
+    const old = data.recipes.find((r) => r.id === m.recipe_id);
+    return upsertAny("recipes", { ...(old ?? recipe(m.title, m.emoji, m.servings, "")), title: m.title, emoji: m.emoji, servings: m.servings, prep_minutes: m.prep_minutes, ingredients: m.ingredients, instructions: m.instructions, source_url: m.source_url });
+  },
+  "recipe/delete": (m) => { data.recipes = data.recipes.filter((r) => r.id !== m.recipe_id); emit("recipes", "delete", m.recipe_id); },
+  "recipe/favorite": (m) => upsertAny("recipes", { ...data.recipes.find((r) => r.id === m.recipe_id)!, is_favorite: m.favorite }),
+  "recipe/import": () => ({ title: "Kartoffelsuppe", servings: 4, prep_minutes: 40, ingredients: ["1 kg Kartoffeln", "2 Möhren", "1 Stange Lauch", "1 l Brühe"], steps: ["Gemüse schälen.", "Kochen und pürieren."], source_url: "https://example.org/kartoffelsuppe" }),
+  "plan/set": (m) => {
+    const old = data.meal_plan.find((e) => e.date === m.date && e.slot === m.slot);
+    const r = data.recipes.find((x) => x.id === m.recipe_id);
+    return upsertAny("meal_plan", { ...(old ?? plan(0, m.slot, "x")), date: m.date, slot: m.slot, recipe_id: r?.id ?? null, title: r?.title ?? m.title, servings: r ? m.servings : null });
+  },
+  "plan/remove": (m) => { data.meal_plan = data.meal_plan.filter((e) => e.id !== m.entry_id); emit("meal_plan", "delete", m.entry_id); },
+  "plan/copy_week": () => ({ copied: 2 }),
   "calendar/settings": (m) => {
     data.family = { ...data.family, calendars: m.calendars.map((c: Msg) => ({ member_id: null, holidays: false, ...c })) };
     setTimeout(() => listener?.({ type: "change", collection: "family", op: "replace", item: data.family }), 30);

@@ -26,6 +26,11 @@
       "family_calendar": {
         "name": "Calendar"
       }
+    },
+    "sensor": {
+      "meals_today": {
+        "name": "Meals today"
+      }
     }
   }
 }

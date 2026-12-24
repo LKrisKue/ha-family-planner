@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import date, timedelta
 from typing import Any
 from uuid import uuid4
 
@@ -16,13 +17,23 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-from .const import CATEGORIES, DOMAIN, MAX_EVENTS, MAX_SHOPPING_ITEMS, MAX_SUGGESTIONS, STORAGE_VERSION
+from .const import (
+    CATEGORIES,
+    DOMAIN,
+    MAX_EVENTS,
+    MAX_RECIPES,
+    MAX_SHOPPING_ITEMS,
+    MAX_SUGGESTIONS,
+    PLAN_KEEP_DAYS,
+    SLOTS,
+    STORAGE_VERSION,
+)
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
 from .logic.shopping import capitalize, guess_category, normalize
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
-COLLECTIONS = ("members", "shopping_items", "shopping_suggestions", "events")
+COLLECTIONS = ("members", "shopping_items", "shopping_suggestions", "events", "recipes", "meal_plan")
 
 type Change = dict[str, Any]
 type Listener = Callable[[Change], None]
@@ -71,6 +82,9 @@ class PlannerStore:
         self.family = {**self.family, **stored.get("family", {})}
         for collection in COLLECTIONS:
             self.data[collection] = dict(stored.get(collection, {}))
+        # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
+        oldest = (dt_util.now().date() - timedelta(days=PLAN_KEEP_DAYS)).isoformat()
+        self.data["meal_plan"] = {k: e for k, e in self.data["meal_plan"].items() if e["date"] >= oldest}
 
     def _serialize(self) -> dict[str, Any]:
         return {"family": self.family, **self.data}
@@ -416,3 +430,132 @@ class PlannerStore:
             self._delete("events", event_id)
         else:
             self._upsert("events", event_id, {**series, "until": day_before(occurrence, tz)})
+
+    # ─── Recipes ───────────────────────────────────────────────────────────
+
+    @property
+    def recipes(self) -> dict[str, dict[str, Any]]:
+        return self.data["recipes"]
+
+    @property
+    def meal_plan(self) -> dict[str, dict[str, Any]]:
+        return self.data["meal_plan"]
+
+    def _recipe(self, recipe_id: str) -> dict[str, Any]:
+        recipe = self.recipes.get(recipe_id)
+        if recipe is None:
+            raise PlannerError("not_found", "Rezept nicht gefunden")
+        return recipe
+
+    @callback
+    def async_save_recipe(self, fields: dict[str, Any], by: str | None = None) -> dict[str, Any]:
+        old = self.recipes.get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Rezept nicht gefunden")
+        if old is None and len(self.recipes) >= MAX_RECIPES:
+            raise PlannerError("too_many", "Zu viele Rezepte")
+        recipe = {
+            "id": old["id"] if old else _new_id(),
+            "title": fields["title"].strip(),
+            "emoji": fields["emoji"],
+            "servings": fields["servings"],
+            "prep_minutes": fields.get("prep_minutes"),
+            "ingredients": [
+                {"amount": i.get("amount"), "unit": i.get("unit") or None, "name": i["name"].strip()}
+                for i in fields.get("ingredients", [])
+                if i["name"].strip()
+            ],
+            "instructions": (fields.get("instructions") or "").strip() or None,
+            "source_url": (fields.get("source_url") or "").strip() or None,
+            "is_favorite": old["is_favorite"] if old else False,
+            "last_planned_on": old["last_planned_on"] if old else None,
+            "created_by": old["created_by"] if old else self.known_member(by),
+            "created_at": old["created_at"] if old else _now(),
+        }
+        recipe = self._upsert("recipes", recipe["id"], recipe)
+        # Planned meals show the recipe's current title
+        for entry in [e for e in self.meal_plan.values() if e["recipe_id"] == recipe["id"] and e["title"] != recipe["title"]]:
+            self._upsert("meal_plan", entry["id"], {**entry, "title": recipe["title"]})
+        return recipe
+
+    @callback
+    def async_delete_recipe(self, recipe_id: str) -> None:
+        self._recipe(recipe_id)
+        # The plan keeps the title, so past and future days stay readable
+        for entry in [e for e in self.meal_plan.values() if e["recipe_id"] == recipe_id]:
+            self._upsert("meal_plan", entry["id"], {**entry, "recipe_id": None})
+        self._delete("recipes", recipe_id)
+
+    @callback
+    def async_set_favorite(self, recipe_id: str, favorite: bool) -> dict[str, Any]:
+        recipe = self._recipe(recipe_id)
+        return self._upsert("recipes", recipe_id, {**recipe, "is_favorite": favorite})
+
+    # ─── Meal plan ─────────────────────────────────────────────────────────
+
+    def _entry_at(self, day: str, slot: str) -> dict[str, Any] | None:
+        return next((e for e in self.meal_plan.values() if e["date"] == day and e["slot"] == slot), None)
+
+    @callback
+    def _touch_recipe(self, recipe_id: str | None) -> None:
+        """Remembers the latest day a recipe is planned for ("last time: 3 weeks ago")."""
+        if not recipe_id or recipe_id not in self.recipes:
+            return
+        days = [e["date"] for e in self.meal_plan.values() if e["recipe_id"] == recipe_id]
+        recipe = self.recipes[recipe_id]
+        latest = max(days) if days else None
+        if latest != recipe["last_planned_on"]:
+            self._upsert("recipes", recipe_id, {**recipe, "last_planned_on": latest})
+
+    @callback
+    def async_set_plan_entry(
+        self, day: str, slot: str, recipe_id: str | None, title: str | None, servings: int | None, by: str | None = None
+    ) -> dict[str, Any]:
+        """One meal per day and slot: replaces what was there."""
+        date.fromisoformat(day)
+        if slot not in SLOTS:
+            raise PlannerError("invalid", "Unbekannte Mahlzeit")
+        recipe = self._recipe(recipe_id) if recipe_id else None
+        name = recipe["title"] if recipe else (title or "").strip()
+        if not name:
+            raise PlannerError("invalid", "Was gibt es?")
+        old = self._entry_at(day, slot)
+        entry = {
+            "id": old["id"] if old else _new_id(),
+            "date": day,
+            "slot": slot,
+            "recipe_id": recipe["id"] if recipe else None,
+            "title": name,
+            "servings": servings if recipe else None,
+            "created_by": old["created_by"] if old else self.known_member(by),
+            "created_at": old["created_at"] if old else _now(),
+        }
+        entry = self._upsert("meal_plan", entry["id"], entry)
+        self._touch_recipe(entry["recipe_id"])
+        if old and old["recipe_id"] != entry["recipe_id"]:
+            self._touch_recipe(old["recipe_id"])
+        return entry
+
+    @callback
+    def async_remove_plan_entry(self, entry_id: str) -> None:
+        entry = self.meal_plan.get(entry_id)
+        if entry is None:
+            return
+        self._delete("meal_plan", entry_id)
+        self._touch_recipe(entry["recipe_id"])
+
+    @callback
+    def async_copy_week(self, from_monday: str, to_monday: str, by: str | None = None) -> int:
+        """Copies a week's meals to another week – only into empty slots, and not into the past."""
+        start = date.fromisoformat(from_monday)
+        shift = date.fromisoformat(to_monday) - start
+        today = dt_util.now().date().isoformat()
+        copied = 0
+        for entry in [e for e in list(self.meal_plan.values()) if start.isoformat() <= e["date"] < (start + timedelta(days=7)).isoformat()]:
+            target = (date.fromisoformat(entry["date"]) + shift).isoformat()
+            if target < today or self._entry_at(target, entry["slot"]):
+                continue
+            recipe_id = entry["recipe_id"] if entry["recipe_id"] in self.recipes else None
+            self.async_set_plan_entry(target, entry["slot"], recipe_id, entry["title"], entry["servings"], by)
+            copied += 1
+        return copied

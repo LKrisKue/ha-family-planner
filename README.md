@@ -13,7 +13,8 @@ Design, hell, dunkel oder eigenes Theme.
 | Einkauf | fertig – live auf allen Geräten, Mengen („2 l Milch“), Kategorien in Laufrichtung, Vorschläge lernen, „Im Wagen“, teilen |
 | Kalender | fertig – eure Home-Assistant-Kalender (iCloud, Google, Feiertage …) in Liste, Woche und Monat, Personen zugeordnet, eigene Familientermine mit Wiederholung |
 | Heute | fertig – Begrüßung, Uhr, Wetter (erste Wetter-Entität, z. B. DWD), Termine von heute (abends auch morgen), offene Einkäufe, Profilwechsel mit einem Tipp |
-| Essen, Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
+| Essen | fertig – Rezepte mit Zutaten (Portionen umrechnen), Import per Link, Lieblinge, Wochenplan Mittag/Abend, „Was fehlt noch“, Zutaten der Woche auf die Einkaufsliste, letzte Woche übernehmen |
+| Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
 
 ## Installation
 
@@ -49,6 +50,20 @@ Design, hell, dunkel oder eigenes Theme.
   und alle folgenden oder alle gemeint sind.
 - Termine aus anderen Kalendern (z. B. iCloud über CalDAV) sind im Panel nur lesbar: Home Assistant bietet
   für sie kein Ändern an. Ändern geht weiter in der jeweiligen App.
+
+## Essen
+
+- **Rezept per Link übernehmen**: Home Assistant liest die Seite (schema.org-Rezept, z. B. Chefkoch) und füllt
+  das Formular; gespeichert wird erst nach dem Prüfen. Abgerufen werden nur öffentliche Seiten im Internet
+  (keine Adressen im Heimnetz, höchstens 3 Weiterleitungen, 10 Sekunden, 3 MB).
+- **Wochenplan**: pro Tag Mittag und Abend, mit Rezept (und Portionen) oder einfach Text („Reste“). Bei geplanten
+  Rezepten steht, wie viele Zutaten noch nicht auf der Liste sind; Salz, Öl & Co. zählen nicht.
+- **Auf die Einkaufsliste**: aus einem Rezept, einem geplanten Essen oder der ganzen Woche (ab heute).
+  Mengen werden zusammengezählt, Stückzahlen aufgerundet; was schon auf der Liste steht oder zum Vorrat gehört,
+  ist vorher abgehakt.
+- **Sensor „<Familie> Essen heute“** (z. B. `sensor.familie_berger_essen_heute`): Zustand ist das Abendessen
+  (sonst das Mittagessen), Attribute `lunch`, `dinner`, `tomorrow_lunch`, `tomorrow_dinner` – etwa für eine
+  Ansage am Morgen oder eine Dashboard-Karte.
 
 ## Einkaufsliste in Home Assistant
 

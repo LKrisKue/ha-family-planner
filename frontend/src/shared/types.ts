@@ -53,6 +53,48 @@ export interface Suggestion {
   last_used: string;
 }
 
+export interface Ingredient {
+  amount: number | null;
+  unit: string | null;
+  name: string;
+}
+
+export interface Recipe {
+  id: string;
+  title: string;
+  emoji: string;
+  servings: number;
+  prep_minutes: number | null;
+  ingredients: Ingredient[];
+  instructions: string | null;
+  source_url: string | null;
+  is_favorite: boolean;
+  last_planned_on: string | null;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface PlanEntry {
+  id: string;
+  date: string;
+  slot: "lunch" | "dinner";
+  recipe_id: string | null;
+  title: string;
+  servings: number | null;
+  created_by: string | null;
+  created_at: string;
+}
+
+/** What the recipe import found on a web page */
+export interface ImportedRecipe {
+  title: string;
+  servings: number | null;
+  prep_minutes: number | null;
+  ingredients: string[];
+  steps: string[];
+  source_url: string;
+}
+
 export interface CalendarSetting {
   entity_id: string;
   member_id: string | null;
@@ -85,6 +127,8 @@ export interface Snapshot {
   shopping_items: ShoppingItem[];
   shopping_suggestions: Suggestion[];
   events: FamilyEvent[];
+  recipes: Recipe[];
+  meal_plan: PlanEntry[];
   /** Entity id of the planner's own calendar */
   own_calendar?: string | null;
 }
@@ -97,13 +141,13 @@ export interface Session {
   can_manage: boolean;
 }
 
-export type Collection = "members" | "shopping_items" | "shopping_suggestions" | "events";
+export type Collection = "members" | "shopping_items" | "shopping_suggestions" | "events" | "recipes" | "meal_plan";
 
 export type PlannerEvent =
   | { type: "snapshot"; data: Snapshot; session: Session }
   | { type: "session"; session: Session }
   | { type: "change"; collection: "family"; op: "replace"; item: Family }
-  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: Member | ShoppingItem | Suggestion | FamilyEvent }
+  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry }
   | { type: "change"; collection: Collection; op: "delete"; key: string };
 
 export interface HaUser {

@@ -28,6 +28,7 @@ from .const import (
     COLORS,
     DOMAIN,
     MAX_CALENDARS,
+    MAX_INGREDIENTS,
     MAX_LOCATION,
     MAX_MEMBER_NAME,
     MAX_NAME,
@@ -35,7 +36,10 @@ from .const import (
     MAX_QUANTITY,
     MAX_TITLE,
     ROLES,
+    SLOTS,
 )
+from .net import FetchError, fetch_public_text
+from .logic.recipe_parser import parse_recipe_html
 from .logic.events import REPEATS
 from .store import PlannerError, PlannerStore, ShoppingEntry
 
@@ -129,6 +133,13 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_calendar_settings,
         ws_event_save,
         ws_event_delete,
+        ws_recipe_save,
+        ws_recipe_delete,
+        ws_recipe_favorite,
+        ws_recipe_import,
+        ws_plan_set,
+        ws_plan_remove,
+        ws_plan_copy_week,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -425,3 +436,110 @@ EVENT_FIELDS_KEYS = ("title", "start", "end", "repeat", "until", "member_ids", "
 @with_store
 def ws_event_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
     store.async_delete_event(msg["event_id"], msg.get("occurrence"), msg["scope"])
+
+
+# ─── Recipes and meal plan ─────────────────────────────────────────────────
+
+INGREDIENT = vol.Schema(
+    {
+        vol.Optional("amount"): vol.Any(None, vol.All(vol.Coerce(float), vol.Range(min=0, min_included=False, max=100000))),
+        vol.Optional("unit"): vol.Any(None, text(20)),
+        vol.Required("name"): text(80, 1),
+    }
+)
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/recipe/save",
+        vol.Optional("recipe_id"): ID,
+        vol.Required("title"): text(100, 1),
+        vol.Required("emoji"): text(16, 1),
+        vol.Required("servings"): vol.All(int, vol.Range(min=1, max=50)),
+        vol.Optional("prep_minutes"): vol.Any(None, vol.All(int, vol.Range(min=1, max=1440))),
+        vol.Optional("ingredients", default=[]): vol.All([INGREDIENT], vol.Length(max=MAX_INGREDIENTS)),
+        vol.Optional("instructions"): vol.Any(None, vol.All(str, vol.Length(max=10000))),
+        vol.Optional("source_url"): vol.Any(None, vol.All(str, vol.Length(max=500), vol.Match(r"^(https?://.*)?$"))),
+        vol.Optional("by"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_recipe_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    fields = {k: msg[k] for k in ("title", "emoji", "servings", "prep_minutes", "ingredients", "instructions", "source_url") if k in msg}
+    if msg.get("recipe_id"):
+        fields["id"] = msg["recipe_id"]
+    return store.async_save_recipe(fields, msg.get("by"))
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/recipe/delete", vol.Required("recipe_id"): ID})
+@websocket_api.async_response
+@with_store
+def ws_recipe_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_delete_recipe(msg["recipe_id"])
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/recipe/favorite", vol.Required("recipe_id"): ID, vol.Required("favorite"): bool}
+)
+@websocket_api.async_response
+@with_store
+def ws_recipe_favorite(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_set_favorite(msg["recipe_id"], msg["favorite"])
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/recipe/import", vol.Required("url"): vol.All(str, vol.Strip, vol.Length(min=8, max=500))}
+)
+@websocket_api.async_response
+@with_store
+async def ws_recipe_import(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Reads a recipe from a public web page; nothing is saved – the panel fills its editor."""
+    try:
+        url, page = await fetch_public_text(hass, msg["url"])
+    except FetchError as err:
+        raise PlannerError(err.code, "Die Seite konnte nicht geladen werden") from err
+    recipe = parse_recipe_html(page, url)
+    if not recipe or not recipe["title"]:
+        raise PlannerError("no_recipe", "Auf dieser Seite wurde kein Rezept gefunden")
+    return recipe
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/plan/set",
+        vol.Required("date"): DAY,
+        vol.Required("slot"): vol.In(SLOTS),
+        vol.Optional("recipe_id"): OPTIONAL_ID,
+        vol.Optional("title"): vol.Any(None, text(100)),
+        vol.Optional("servings"): vol.Any(None, vol.All(int, vol.Range(min=1, max=50))),
+        vol.Optional("by"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_plan_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    return store.async_set_plan_entry(
+        msg["date"], msg["slot"], msg.get("recipe_id"), msg.get("title"), msg.get("servings"), msg.get("by")
+    )
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/plan/remove", vol.Required("entry_id"): ID})
+@websocket_api.async_response
+@with_store
+def ws_plan_remove(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_remove_plan_entry(msg["entry_id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/plan/copy_week",
+        vol.Required("from_monday"): DAY,
+        vol.Required("to_monday"): DAY,
+        vol.Optional("by"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_plan_copy_week(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    return {"copied": store.async_copy_week(msg["from_monday"], msg["to_monday"], msg.get("by"))}
