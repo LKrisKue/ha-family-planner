@@ -13,6 +13,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install pytest-homeassistant-custom-component
+      # The panel needs the frontend integration, which needs the matching frontend package
+      - name: Frontend-Paket passend zu Home Assistant
+        run: |
+          pip install "$(python -c 'import json, importlib.resources as r; print(json.loads((r.files("homeassistant.components.frontend") / "manifest.json").read_text())["requirements"][0])')"
       - run: python -m pytest -q tests
 
   frontend:
