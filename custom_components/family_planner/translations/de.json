@@ -20,6 +20,9 @@
     "todo": {
       "shopping_list": {
         "name": "Einkaufsliste"
+      },
+      "chores_today": {
+        "name": "Aufgaben heute"
       }
     },
     "calendar": {

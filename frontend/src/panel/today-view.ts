@@ -5,13 +5,26 @@ import { addDays, isoDate, startOfDay } from "../lib/dates.ts";
 import { isNow, onDay, sortOccurrences, timeLabel, type Occurrence } from "../lib/events.ts";
 import { categoryEmoji } from "../lib/shopping.ts";
 import { SLOTS } from "../lib/meals.ts";
-import { icon, mdiCalendarMonth, mdiCart, mdiChevronRight, mdiSilverwareForkKnife } from "../shared/icons.ts";
+import { occurrencesOn } from "../lib/chores.ts";
+import { boxesOn, itemParts, mergeRows, packingDay, planFor } from "../lib/lunchbox.ts";
+import {
+  icon,
+  mdiBroom,
+  mdiCalendarMonth,
+  mdiCart,
+  mdiCheck,
+  mdiChevronRight,
+  mdiFoodApple,
+  mdiSilverwareForkKnife,
+} from "../shared/icons.ts";
+import type { Member } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
 import { homeStyles } from "../styles/home.ts";
 import { StoreElement } from "./store-element.ts";
 
 const MAX_ITEMS = 10;
+const MAX_CHORES = 8;
 
 /** Home Assistant's weather conditions → a picture a child understands */
 const WEATHER_EMOJI: Record<string, string> = {
@@ -105,7 +118,7 @@ export class TodayView extends StoreElement {
     this.ensureForecast(this.weatherEntity);
   }
 
-  private go(path: "kalender" | "einkauf" | "essen"): void {
+  private go(path: "kalender" | "einkauf" | "essen" | "aufgaben"): void {
     this.dispatchEvent(new CustomEvent("navigate", { detail: path, bubbles: true, composed: true }));
   }
 
@@ -237,6 +250,8 @@ export class TodayView extends StoreElement {
           <button type="button" class="panel__more" @click=${() => this.go("essen")}>${t("home.to_meals")} ${icon(mdiChevronRight)}</button>
         </section>
 
+        ${this.choresPanel(isoDate(today))} ${this.boxesPanel(now)}
+
         <section class="panel">
           <header class="panel__head">
             <span class="panel__icon tile--shopping" aria-hidden="true">${icon(mdiCart)}</span>
@@ -253,5 +268,100 @@ export class TodayView extends StoreElement {
         </section>
       </div>
     </div>`;
+  }
+
+  /** The whole family's chores of today – the wall shows everyone's */
+  private choresPanel(today: string) {
+    const t = this.t;
+    const store = this.store;
+    const list = occurrencesOn(today, store.chores, store.completions, new Set(store.members.map((m) => m.id)), true);
+    const done = list.filter((o) => o.completion).length;
+    return html`<section class="panel">
+      <header class="panel__head">
+        <span class="panel__icon tile--chores" aria-hidden="true">${icon(mdiBroom)}</span>
+        <h2>${t("home.chores")}</h2>
+        ${list.length ? html`<span class="count-chip">${done}/${list.length}</span>` : nothing}
+      </header>
+      ${list.length === 0
+        ? html`<p class="panel__empty">${t("home.no_chores")}</p>`
+        : html`<ul class="checklist">
+            ${list.slice(0, MAX_CHORES).map((o) => {
+              const who = store.member(o.completion?.completed_by ?? o.assigneeId);
+              const isDone = !!o.completion;
+              return html`<li>
+                <button
+                  type="button"
+                  class="checklist__row ${isDone ? "checklist__row--done" : ""}"
+                  aria-pressed=${isDone ? "true" : "false"}
+                  aria-label=${t(isDone ? "chores.uncheck" : "chores.check", { title: o.chore.title })}
+                  @click=${() => store.setDone(o.chore, o.date, !isDone, o.assigneeId).catch(() => {})}
+                >
+                  <span class="checklist__box" aria-hidden="true">${icon(mdiCheck)}</span>
+                  <span class="checklist__emoji" aria-hidden="true">${o.chore.emoji}</span>
+                  <span class="checklist__title">${o.chore.title}</span>
+                  ${who ? html`<fp-avatar .member=${who} size="xs"></fp-avatar>` : html`<span class="checklist__anyone">${t("chores.anyone")}</span>`}
+                </button>
+              </li>`;
+            })}
+          </ul>`}
+      <button type="button" class="panel__more" @click=${() => this.go("aufgaben")}>
+        ${list.length > MAX_CHORES ? t("home.chores_more", { n: list.length }) : t("home.to_chores")} ${icon(mdiChevronRight)}
+      </button>
+    </section>`;
+  }
+
+  /** Kita boxes for the next packing day (in the afternoon: tomorrow) */
+  private boxesPanel(now: Date) {
+    const t = this.t;
+    const store = this.store;
+    const day = packingDay(now);
+    const boxes = boxesOn(planFor(store.lunchboxPlans, day), store.lunchboxItems, day);
+    if (!boxes.length) return nothing;
+    const today = startOfDay(now);
+    const label =
+      isoDate(day) === isoDate(today)
+        ? t("boxes.today")
+        : isoDate(day) === isoDate(addDays(today, 1))
+          ? t("boxes.tomorrow")
+          : new Intl.DateTimeFormat(store.hass?.language ?? "de", { weekday: "long" }).format(day);
+    return html`<section class="panel">
+      <header class="panel__head">
+        <span class="panel__icon tile--meals" aria-hidden="true">${icon(mdiFoodApple)}</span>
+        <h2>${t("home.boxes")}</h2>
+        <span class="count-chip">${t("home.boxes_for", { day: label })}</span>
+      </header>
+      <ul class="mini-boxes">
+        ${boxes.map(
+          ({ box, rows }) => html`<li>
+            <strong>${box}</strong>
+            ${mergeRows(rows).map(
+              (g) => html`<span class="mini-boxes__row">
+                <span class="mini-boxes__who">
+                  ${g.rows
+                    .map((r) => store.member(r.member_id))
+                    .filter((m): m is Member => !!m)
+                    .map((m) => html`<fp-avatar .member=${m} size="xs"></fp-avatar>`)}
+                </span>
+                <span>${g.items.map((i) => itemParts(i).text).join(", ")}</span>
+              </span>`
+            )}
+          </li>`
+        )}
+      </ul>
+      <button
+        type="button"
+        class="panel__more"
+        @click=${() => {
+          try {
+            localStorage.setItem("family_planner.meals_view", "boxes");
+          } catch {
+            // Opens the week plan instead
+          }
+          this.go("essen");
+        }}
+      >
+        ${t("home.to_boxes")} ${icon(mdiChevronRight)}
+      </button>
+    </section>`;
   }
 }

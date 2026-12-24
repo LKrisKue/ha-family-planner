@@ -20,7 +20,7 @@ import { calendarStyles } from "../styles/calendar.ts";
 import { mealsStyles } from "../styles/meals.ts";
 import { StoreElement } from "./store-element.ts";
 
-type View = "plan" | "recipes";
+type View = "plan" | "recipes" | "boxes";
 const VIEW_KEY = "family_planner.meals_view";
 
 /** One sheet at a time */
@@ -32,7 +32,8 @@ export type MealSheet =
 
 const readView = (): View => {
   try {
-    return localStorage.getItem(VIEW_KEY) === "recipes" ? "recipes" : "plan";
+    const v = localStorage.getItem(VIEW_KEY);
+    return v === "recipes" || v === "boxes" ? v : "plan";
   } catch {
     return "plan";
   }
@@ -262,7 +263,7 @@ export class MealsView extends StoreElement {
     return html`<div class="stack stack--wide">
         <header class="page-head"><h1>${t("meals.title")}</h1></header>
         <div class="segments" role="radiogroup" aria-label=${t("meals.title")}>
-          ${(["plan", "recipes"] as const).map(
+          ${(["plan", "recipes", "boxes"] as const).map(
             (v) => html`<label class="segment">
               <input type="radio" name="meals-view" .checked=${this.view === v} @change=${() => this.setView(v)} />
               <span>${t(`meals.view.${v}`)}</span>
@@ -276,7 +277,17 @@ export class MealsView extends StoreElement {
               <button type="button" class="btn btn--small" @click=${() => store.dismissError()}>${t("common.ok")}</button>
             </div>`
           : nothing}
-        ${this.view === "plan" ? this.planView() : this.recipesView()}
+        ${this.view === "plan"
+          ? this.planView()
+          : this.view === "recipes"
+            ? this.recipesView()
+            : html`<fp-lunchbox-view
+                .store=${store}
+                .t=${t}
+                ?wide=${this.wide}
+                @open-sheet=${(e: CustomEvent<MealSheet>) => (this.sheet = e.detail)}
+                @message=${(e: CustomEvent<string>) => this.say(e.detail)}
+              ></fp-lunchbox-view>`}
       </div>
       ${this.sheetElement()}`;
   }

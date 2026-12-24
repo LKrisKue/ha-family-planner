@@ -40,6 +40,8 @@ from .const import (
 )
 from .net import FetchError, fetch_public_text
 from .logic.recipe_parser import parse_recipe_html
+from .logic.chores import REPEATS as CHORE_REPEATS
+from .logic.chores import TIMES_OF_DAY
 from .logic.events import REPEATS
 from .store import PlannerError, PlannerStore, ShoppingEntry
 
@@ -140,6 +142,15 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_set,
         ws_plan_remove,
         ws_plan_copy_week,
+        ws_chore_save,
+        ws_chore_delete,
+        ws_chore_done,
+        ws_reward_save,
+        ws_reward_delete,
+        ws_reward_redeem,
+        ws_lunchbox_import,
+        ws_lunchbox_cell,
+        ws_lunchbox_cycle,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -543,3 +554,171 @@ def ws_plan_remove(hass, connection, msg, store):  # noqa: ANN001, ANN201
 @with_store
 def ws_plan_copy_week(hass, connection, msg, store):  # noqa: ANN001, ANN201
     return {"copied": store.async_copy_week(msg["from_monday"], msg["to_monday"], msg.get("by"))}
+
+
+# ─── Chores and rewards ────────────────────────────────────────────────────
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/chore/save",
+        vol.Optional("chore_id"): ID,
+        vol.Required("title"): text(80, 1),
+        vol.Required("emoji"): text(16, 1),
+        vol.Required("repeat"): vol.In(CHORE_REPEATS),
+        vol.Optional("weekdays", default=[]): vol.All([vol.All(int, vol.Range(min=1, max=7))], vol.Length(max=7)),
+        vol.Required("start_date"): DAY,
+        vol.Optional("time_of_day"): vol.Any(None, vol.In(TIMES_OF_DAY)),
+        vol.Optional("assignee_id"): OPTIONAL_ID,
+        vol.Optional("rotation", default=[]): vol.All([ID], vol.Length(max=20)),
+        vol.Required("stars"): vol.All(int, vol.Range(min=1, max=5)),
+        vol.Optional("by"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_chore_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    keys = ("title", "emoji", "repeat", "weekdays", "start_date", "time_of_day", "assignee_id", "rotation", "stars")
+    fields = {k: msg[k] for k in keys if k in msg}
+    if msg.get("chore_id"):
+        fields["id"] = msg["chore_id"]
+    return store.async_save_chore(fields, msg.get("by"))
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/chore/delete", vol.Required("chore_id"): ID})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_chore_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_delete_chore(msg["chore_id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/chore/done",
+        vol.Required("chore_id"): ID,
+        vol.Required("due_date"): DAY,
+        vol.Required("done"): bool,
+        vol.Optional("by"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+def ws_chore_done(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Ticking off is for everyone – also children on the wall tablet."""
+    return store.async_set_done(msg["chore_id"], msg["due_date"], msg["done"], msg.get("by"))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/reward/save",
+        vol.Optional("reward_id"): ID,
+        vol.Required("title"): text(80, 1),
+        vol.Required("emoji"): text(16, 1),
+        vol.Required("member_id"): ID,
+        vol.Required("cost"): vol.All(int, vol.Range(min=1, max=1000)),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_reward_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    fields = {k: msg[k] for k in ("title", "emoji", "member_id", "cost")}
+    if msg.get("reward_id"):
+        fields["id"] = msg["reward_id"]
+    return store.async_save_reward(fields)
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/reward/delete", vol.Required("reward_id"): ID})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_reward_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_delete_reward(msg["reward_id"])
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/reward/redeem", vol.Required("reward_id"): ID, vol.Optional("by"): OPTIONAL_ID}
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_reward_redeem(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Redeeming is for adults: the backend checks that enough stars are saved up."""
+    return store.async_redeem_reward(msg["reward_id"], msg.get("by"))
+
+
+# ─── Lunchboxes ────────────────────────────────────────────────────────────
+
+LUNCHBOX_ITEM = vol.Schema(
+    {
+        vol.Required("week"): vol.All(int, vol.Range(min=1, max=8)),
+        vol.Required("weekday"): vol.All(int, vol.Range(min=1, max=7)),
+        vol.Required("box"): text(60, 1),
+        vol.Required("box_order"): vol.All(int, vol.Range(min=0, max=50)),
+        vol.Optional("member_id"): OPTIONAL_ID,
+        vol.Required("items"): vol.All([text(120)], vol.Length(max=20)),
+    }
+)
+MONTH = vol.Any(None, vol.All(int, vol.Range(min=1, max=12)))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/lunchbox/import",
+        vol.Required("plans"): vol.All(
+            [
+                {
+                    vol.Required("name"): text(80, 1),
+                    vol.Optional("from_month"): MONTH,
+                    vol.Optional("to_month"): MONTH,
+                    vol.Required("cycle_weeks"): vol.All(int, vol.Range(min=1, max=8)),
+                    vol.Required("cycle_start"): DAY,
+                    vol.Optional("notes"): vol.Any(None, vol.All(str, vol.Length(max=10000))),
+                    vol.Required("items"): vol.All([LUNCHBOX_ITEM], vol.Length(max=1000)),
+                }
+            ],
+            vol.Length(min=1, max=10),
+        ),
+        vol.Optional("notes", default=""): vol.All(str, vol.Length(max=20000)),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_lunchbox_import(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_import_lunchboxes(msg["plans"], msg["notes"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/lunchbox/cell",
+        vol.Optional("item_id"): ID,
+        vol.Optional("plan_id"): ID,
+        vol.Optional("week"): vol.All(int, vol.Range(min=1, max=8)),
+        vol.Optional("weekday"): vol.All(int, vol.Range(min=1, max=7)),
+        vol.Optional("box"): text(60, 1),
+        vol.Optional("box_order"): vol.All(int, vol.Range(min=0, max=50)),
+        vol.Optional("member_id"): OPTIONAL_ID,
+        vol.Required("items"): vol.All([text(120)], vol.Length(max=20)),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_lunchbox_cell(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    if not msg.get("item_id") and not all(k in msg for k in ("plan_id", "week", "weekday", "box", "box_order")):
+        raise PlannerError("invalid", "Unvollständiges Feld")
+    fields = {k: msg[k] for k in ("plan_id", "week", "weekday", "box", "box_order", "member_id", "items") if k in msg}
+    if msg.get("item_id"):
+        fields["id"] = msg["item_id"]
+    return store.async_save_lunchbox_cell(fields)
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/lunchbox/cycle", vol.Required("cycle_start"): DAY})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_lunchbox_cycle(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_set_lunchbox_cycle(msg["cycle_start"])

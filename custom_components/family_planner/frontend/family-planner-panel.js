@@ -1,7 +1,7 @@
 /* Automatisch gebaut aus frontend/src – nicht von Hand ändern. */
-var Y5=Object.defineProperty;var J5=Object.getOwnPropertyDescriptor;var A=(e,H,C,V)=>{for(var L=V>1?void 0:V?J5(H,C):H,r=e.length-1,M;r>=0;r--)(M=e[r])&&(L=(V?M(H,C,L):M(L))||L);return V&&L&&Y5(H,C,L),L};var I1=globalThis,N1=I1.ShadowRoot&&(I1.ShadyCSS===void 0||I1.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,p2=Symbol(),Y2=new WeakMap,f1=class{constructor(H,C,V){if(this._$cssResult$=!0,V!==p2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=H,this.t=C}get styleSheet(){let H=this.o,C=this.t;if(N1&&H===void 0){let V=C!==void 0&&C.length===1;V&&(H=Y2.get(C)),H===void 0&&((this.o=H=new CSSStyleSheet).replaceSync(this.cssText),V&&Y2.set(C,H))}return H}toString(){return this.cssText}},J2=e=>new f1(typeof e=="string"?e:e+"",void 0,p2),Z=(e,...H)=>{let C=e.length===1?e[0]:H.reduce((V,L,r)=>V+(M=>{if(M._$cssResult$===!0)return M.cssText;if(typeof M=="number")return M;throw Error("Value passed to 'css' function must be a 'css' function result: "+M+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(L)+e[r+1],e[0]);return new f1(C,e,p2)},C5=(e,H)=>{if(N1)e.adoptedStyleSheets=H.map(C=>C instanceof CSSStyleSheet?C:C.styleSheet);else for(let C of H){let V=document.createElement("style"),L=I1.litNonce;L!==void 0&&V.setAttribute("nonce",L),V.textContent=C.cssText,e.appendChild(V)}},l2=N1?e=>e:e=>e instanceof CSSStyleSheet?(H=>{let C="";for(let V of H.cssRules)C+=V.cssText;return J2(C)})(e):e;var{is:C3,defineProperty:H3,getOwnPropertyDescriptor:V3,getOwnPropertyNames:L3,getOwnPropertySymbols:e3,getPrototypeOf:r3}=Object,W1=globalThis,H5=W1.trustedTypes,M3=H5?H5.emptyScript:"",t3=W1.reactiveElementPolyfillSupport,O1=(e,H)=>e,b1={toAttribute(e,H){switch(H){case Boolean:e=e?M3:null;break;case Object:case Array:e=e==null?e:JSON.stringify(e)}return e},fromAttribute(e,H){let C=e;switch(H){case Boolean:C=e!==null;break;case Number:C=e===null?null:Number(e);break;case Object:case Array:try{C=JSON.parse(e)}catch{C=null}}return C}},z1=(e,H)=>!C3(e,H),V5={attribute:!0,type:String,converter:b1,reflect:!1,useDefault:!1,hasChanged:z1};Symbol.metadata??=Symbol("metadata"),W1.litPropertyMetadata??=new WeakMap;var Q=class extends HTMLElement{static addInitializer(H){this._$Ei(),(this.l??=[]).push(H)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(H,C=V5){if(C.state&&(C.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(H)&&((C=Object.create(C)).wrapped=!0),this.elementProperties.set(H,C),!C.noAccessor){let V=Symbol(),L=this.getPropertyDescriptor(H,V,C);L!==void 0&&H3(this.prototype,H,L)}}static getPropertyDescriptor(H,C,V){let{get:L,set:r}=V3(this.prototype,H)??{get(){return this[C]},set(M){this[C]=M}};return{get:L,set(M){let i=L?.call(this);r?.call(this,M),this.requestUpdate(H,i,V)},configurable:!0,enumerable:!0}}static getPropertyOptions(H){return this.elementProperties.get(H)??V5}static _$Ei(){if(this.hasOwnProperty(O1("elementProperties")))return;let H=r3(this);H.finalize(),H.l!==void 0&&(this.l=[...H.l]),this.elementProperties=new Map(H.elementProperties)}static finalize(){if(this.hasOwnProperty(O1("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(O1("properties"))){let C=this.properties,V=[...L3(C),...e3(C)];for(let L of V)this.createProperty(L,C[L])}let H=this[Symbol.metadata];if(H!==null){let C=litPropertyMetadata.get(H);if(C!==void 0)for(let[V,L]of C)this.elementProperties.set(V,L)}this._$Eh=new Map;for(let[C,V]of this.elementProperties){let L=this._$Eu(C,V);L!==void 0&&this._$Eh.set(L,C)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(H){let C=[];if(Array.isArray(H)){let V=new Set(H.flat(1/0).reverse());for(let L of V)C.unshift(l2(L))}else H!==void 0&&C.push(l2(H));return C}static _$Eu(H,C){let V=C.attribute;return V===!1?void 0:typeof V=="string"?V:typeof H=="string"?H.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(H=>this.enableUpdating=H),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(H=>H(this))}addController(H){(this._$EO??=new Set).add(H),this.renderRoot!==void 0&&this.isConnected&&H.hostConnected?.()}removeController(H){this._$EO?.delete(H)}_$E_(){let H=new Map,C=this.constructor.elementProperties;for(let V of C.keys())this.hasOwnProperty(V)&&(H.set(V,this[V]),delete this[V]);H.size>0&&(this._$Ep=H)}createRenderRoot(){let H=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return C5(H,this.constructor.elementStyles),H}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(H=>H.hostConnected?.())}enableUpdating(H){}disconnectedCallback(){this._$EO?.forEach(H=>H.hostDisconnected?.())}attributeChangedCallback(H,C,V){this._$AK(H,V)}_$ET(H,C){let V=this.constructor.elementProperties.get(H),L=this.constructor._$Eu(H,V);if(L!==void 0&&V.reflect===!0){let r=(V.converter?.toAttribute!==void 0?V.converter:b1).toAttribute(C,V.type);this._$Em=H,r==null?this.removeAttribute(L):this.setAttribute(L,r),this._$Em=null}}_$AK(H,C){let V=this.constructor,L=V._$Eh.get(H);if(L!==void 0&&this._$Em!==L){let r=V.getPropertyOptions(L),M=typeof r.converter=="function"?{fromAttribute:r.converter}:r.converter?.fromAttribute!==void 0?r.converter:b1;this._$Em=L;let i=M.fromAttribute(C,r.type);this[L]=i??this._$Ej?.get(L)??i,this._$Em=null}}requestUpdate(H,C,V,L=!1,r){if(H!==void 0){let M=this.constructor;if(L===!1&&(r=this[H]),V??=M.getPropertyOptions(H),!((V.hasChanged??z1)(r,C)||V.useDefault&&V.reflect&&r===this._$Ej?.get(H)&&!this.hasAttribute(M._$Eu(H,V))))return;this.C(H,C,V)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(H,C,{useDefault:V,reflect:L,wrapped:r},M){V&&!(this._$Ej??=new Map).has(H)&&(this._$Ej.set(H,M??C??this[H]),r!==!0||M!==void 0)||(this._$AL.has(H)||(this.hasUpdated||V||(C=void 0),this._$AL.set(H,C)),L===!0&&this._$Em!==H&&(this._$Eq??=new Set).add(H))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(C){Promise.reject(C)}let H=this.scheduleUpdate();return H!=null&&await H,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[L,r]of this._$Ep)this[L]=r;this._$Ep=void 0}let V=this.constructor.elementProperties;if(V.size>0)for(let[L,r]of V){let{wrapped:M}=r,i=this[L];M!==!0||this._$AL.has(L)||i===void 0||this.C(L,void 0,r,i)}}let H=!1,C=this._$AL;try{H=this.shouldUpdate(C),H?(this.willUpdate(C),this._$EO?.forEach(V=>V.hostUpdate?.()),this.update(C)):this._$EM()}catch(V){throw H=!1,this._$EM(),V}H&&this._$AE(C)}willUpdate(H){}_$AE(H){this._$EO?.forEach(C=>C.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(H)),this.updated(H)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(H){return!0}update(H){this._$Eq&&=this._$Eq.forEach(C=>this._$ET(C,this[C])),this._$EM()}updated(H){}firstUpdated(H){}};Q.elementStyles=[],Q.shadowRootOptions={mode:"open"},Q[O1("elementProperties")]=new Map,Q[O1("finalized")]=new Map,t3?.({ReactiveElement:Q}),(W1.reactiveElementVersions??=[]).push("2.1.2");var s2=globalThis,L5=e=>e,U1=s2.trustedTypes,e5=U1?U1.createPolicy("lit-html",{createHTML:e=>e}):void 0,v2="$lit$",q=`lit$${Math.random().toFixed(9).slice(2)}$`,x2="?"+q,i3=`<${x2}>`,M1=document,k1=()=>M1.createComment(""),w1=e=>e===null||typeof e!="object"&&typeof e!="function",c2=Array.isArray,o5=e=>c2(e)||typeof e?.[Symbol.iterator]=="function",m2=`[ 	
-\f\r]`,y1=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,r5=/-->/g,M5=/>/g,e1=RegExp(`>|${m2}(?:([^\\s"'>=/]+)(${m2}*=${m2}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`,"g"),t5=/'/g,i5=/"/g,A5=/^(?:script|style|textarea|title)$/i,u2=e=>(H,...C)=>({_$litType$:e,strings:H,values:C}),t=u2(1),n5=u2(2),N3=u2(3),K=Symbol.for("lit-noChange"),a=Symbol.for("lit-nothing"),a5=new WeakMap,r1=M1.createTreeWalker(M1,129);function d5(e,H){if(!c2(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return e5!==void 0?e5.createHTML(H):H}var p5=(e,H)=>{let C=e.length-1,V=[],L,r=H===2?"<svg>":H===3?"<math>":"",M=y1;for(let i=0;i<C;i++){let o=e[i],d,n,p=-1,m=0;for(;m<o.length&&(M.lastIndex=m,n=M.exec(o),n!==null);)m=M.lastIndex,M===y1?n[1]==="!--"?M=r5:n[1]!==void 0?M=M5:n[2]!==void 0?(A5.test(n[2])&&(L=RegExp("</"+n[2],"g")),M=e1):n[3]!==void 0&&(M=e1):M===e1?n[0]===">"?(M=L??y1,p=-1):n[1]===void 0?p=-2:(p=M.lastIndex-n[2].length,d=n[1],M=n[3]===void 0?e1:n[3]==='"'?i5:t5):M===i5||M===t5?M=e1:M===r5||M===M5?M=y1:(M=e1,L=void 0);let x=M===e1&&e[i+1].startsWith("/>")?" ":"";r+=M===y1?o+i3:p>=0?(V.push(d),o.slice(0,p)+v2+o.slice(p)+q+x):o+q+(p===-2?i:x)}return[d5(e,r+(e[C]||"<?>")+(H===2?"</svg>":H===3?"</math>":"")),V]},B1=class e{constructor({strings:H,_$litType$:C},V){let L;this.parts=[];let r=0,M=0,i=H.length-1,o=this.parts,[d,n]=p5(H,C);if(this.el=e.createElement(d,V),r1.currentNode=this.el.content,C===2||C===3){let p=this.el.content.firstChild;p.replaceWith(...p.childNodes)}for(;(L=r1.nextNode())!==null&&o.length<i;){if(L.nodeType===1){if(L.hasAttributes())for(let p of L.getAttributeNames())if(p.endsWith(v2)){let m=n[M++],x=L.getAttribute(p).split(q),h=/([.?@])?(.*)/.exec(m);o.push({type:1,index:r,name:h[2],strings:x,ctor:h[1]==="."?Q1:h[1]==="?"?q1:h[1]==="@"?K1:i1}),L.removeAttribute(p)}else p.startsWith(q)&&(o.push({type:6,index:r}),L.removeAttribute(p));if(A5.test(L.tagName)){let p=L.textContent.split(q),m=p.length-1;if(m>0){L.textContent=U1?U1.emptyScript:"";for(let x=0;x<m;x++)L.append(p[x],k1()),r1.nextNode(),o.push({type:2,index:++r});L.append(p[m],k1())}}}else if(L.nodeType===8)if(L.data===x2)o.push({type:2,index:r});else{let p=-1;for(;(p=L.data.indexOf(q,p+1))!==-1;)o.push({type:7,index:r}),p+=q.length-1}r++}}static createElement(H,C){let V=M1.createElement("template");return V.innerHTML=H,V}};function t1(e,H,C=e,V){if(H===K)return H;let L=V!==void 0?C._$Co?.[V]:C._$Cl,r=w1(H)?void 0:H._$litDirective$;return L?.constructor!==r&&(L?._$AO?.(!1),r===void 0?L=void 0:(L=new r(e),L._$AT(e,C,V)),V!==void 0?(C._$Co??=[])[V]=L:C._$Cl=L),L!==void 0&&(H=t1(e,L._$AS(e,H.values),L,V)),H}var G1=class{constructor(H,C){this._$AV=[],this._$AN=void 0,this._$AD=H,this._$AM=C}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(H){let{el:{content:C},parts:V}=this._$AD,L=(H?.creationScope??M1).importNode(C,!0);r1.currentNode=L;let r=r1.nextNode(),M=0,i=0,o=V[0];for(;o!==void 0;){if(M===o.index){let d;o.type===2?d=new s1(r,r.nextSibling,this,H):o.type===1?d=new o.ctor(r,o.name,o.strings,this,H):o.type===6&&(d=new j1(r,this,H)),this._$AV.push(d),o=V[++i]}M!==o?.index&&(r=r1.nextNode(),M++)}return r1.currentNode=M1,L}p(H){let C=0;for(let V of this._$AV)V!==void 0&&(V.strings!==void 0?(V._$AI(H,V,C),C+=V.strings.length-2):V._$AI(H[C])),C++}},s1=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(H,C,V,L){this.type=2,this._$AH=a,this._$AN=void 0,this._$AA=H,this._$AB=C,this._$AM=V,this.options=L,this._$Cv=L?.isConnected??!0}get parentNode(){let H=this._$AA.parentNode,C=this._$AM;return C!==void 0&&H?.nodeType===11&&(H=C.parentNode),H}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(H,C=this){H=t1(this,H,C),w1(H)?H===a||H==null||H===""?(this._$AH!==a&&this._$AR(),this._$AH=a):H!==this._$AH&&H!==K&&this._(H):H._$litType$!==void 0?this.$(H):H.nodeType!==void 0?this.T(H):o5(H)?this.k(H):this._(H)}O(H){return this._$AA.parentNode.insertBefore(H,this._$AB)}T(H){this._$AH!==H&&(this._$AR(),this._$AH=this.O(H))}_(H){this._$AH!==a&&w1(this._$AH)?this._$AA.nextSibling.data=H:this.T(M1.createTextNode(H)),this._$AH=H}$(H){let{values:C,_$litType$:V}=H,L=typeof V=="number"?this._$AC(H):(V.el===void 0&&(V.el=B1.createElement(d5(V.h,V.h[0]),this.options)),V);if(this._$AH?._$AD===L)this._$AH.p(C);else{let r=new G1(L,this),M=r.u(this.options);r.p(C),this.T(M),this._$AH=r}}_$AC(H){let C=a5.get(H.strings);return C===void 0&&a5.set(H.strings,C=new B1(H)),C}k(H){c2(this._$AH)||(this._$AH=[],this._$AR());let C=this._$AH,V,L=0;for(let r of H)L===C.length?C.push(V=new e(this.O(k1()),this.O(k1()),this,this.options)):V=C[L],V._$AI(r),L++;L<C.length&&(this._$AR(V&&V._$AB.nextSibling,L),C.length=L)}_$AR(H=this._$AA.nextSibling,C){for(this._$AP?.(!1,!0,C);H!==this._$AB;){let V=L5(H).nextSibling;L5(H).remove(),H=V}}setConnected(H){this._$AM===void 0&&(this._$Cv=H,this._$AP?.(H))}},i1=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(H,C,V,L,r){this.type=1,this._$AH=a,this._$AN=void 0,this.element=H,this.name=C,this._$AM=L,this.options=r,V.length>2||V[0]!==""||V[1]!==""?(this._$AH=Array(V.length-1).fill(new String),this.strings=V):this._$AH=a}_$AI(H,C=this,V,L){let r=this.strings,M=!1;if(r===void 0)H=t1(this,H,C,0),M=!w1(H)||H!==this._$AH&&H!==K,M&&(this._$AH=H);else{let i=H,o,d;for(H=r[0],o=0;o<r.length-1;o++)d=t1(this,i[V+o],C,o),d===K&&(d=this._$AH[o]),M||=!w1(d)||d!==this._$AH[o],d===a?H=a:H!==a&&(H+=(d??"")+r[o+1]),this._$AH[o]=d}M&&!L&&this.j(H)}j(H){H===a?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,H??"")}},Q1=class extends i1{constructor(){super(...arguments),this.type=3}j(H){this.element[this.name]=H===a?void 0:H}},q1=class extends i1{constructor(){super(...arguments),this.type=4}j(H){this.element.toggleAttribute(this.name,!!H&&H!==a)}},K1=class extends i1{constructor(H,C,V,L,r){super(H,C,V,L,r),this.type=5}_$AI(H,C=this){if((H=t1(this,H,C,0)??a)===K)return;let V=this._$AH,L=H===a&&V!==a||H.capture!==V.capture||H.once!==V.once||H.passive!==V.passive,r=H!==a&&(V===a||L);L&&this.element.removeEventListener(this.name,this,V),r&&this.element.addEventListener(this.name,this,H),this._$AH=H}handleEvent(H){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,H):this._$AH.handleEvent(H)}},j1=class{constructor(H,C,V){this.element=H,this.type=6,this._$AN=void 0,this._$AM=C,this.options=V}get _$AU(){return this._$AM._$AU}_$AI(H){t1(this,H)}},l5={M:v2,P:q,A:x2,C:1,L:p5,R:G1,D:o5,V:t1,I:s1,H:i1,N:q1,U:K1,B:Q1,F:j1},a3=s2.litHtmlPolyfillSupport;a3?.(B1,s1),(s2.litHtmlVersions??=[]).push("3.3.3");var m5=(e,H,C)=>{let V=C?.renderBefore??H,L=V._$litPart$;if(L===void 0){let r=C?.renderBefore??null;V._$litPart$=L=new s1(H.insertBefore(k1(),r),r,void 0,C??{})}return L._$AI(e),L};var Z2=globalThis,T=class extends Q{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let H=super.createRenderRoot();return this.renderOptions.renderBefore??=H.firstChild,H}update(H){let C=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(H),this._$Do=m5(C,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return K}};T._$litElement$=!0,T.finalized=!0,Z2.litElementHydrateSupport?.({LitElement:T});var o3=Z2.litElementPolyfillSupport;o3?.({LitElement:T});(Z2.litElementVersions??=[]).push("4.2.2");var A3={attribute:!0,type:String,converter:b1,reflect:!1,hasChanged:z1},n3=(e=A3,H,C)=>{let{kind:V,metadata:L}=C,r=globalThis.litPropertyMetadata.get(L);if(r===void 0&&globalThis.litPropertyMetadata.set(L,r=new Map),V==="setter"&&((e=Object.create(e)).wrapped=!0),r.set(C.name,e),V==="accessor"){let{name:M}=C;return{set(i){let o=H.get.call(this);H.set.call(this,i),this.requestUpdate(M,o,e,!0,i)},init(i){return i!==void 0&&this.C(M,void 0,e,i),i}}}if(V==="setter"){let{name:M}=C;return function(i){let o=this[M];H.call(this,i),this.requestUpdate(M,o,e,!0,i)}}throw Error("Unsupported decorator location: "+V)};function S(e){return(H,C)=>typeof C=="object"?n3(e,H,C):((V,L,r)=>{let M=L.hasOwnProperty(r);return L.constructor.createProperty(r,V),M?Object.getOwnPropertyDescriptor(L,r):void 0})(e,H,C)}function l(e){return S({...e,state:!0,attribute:!1})}var a1=(e,H,C)=>(C.configurable=!0,C.enumerable=!0,Reflect.decorate&&typeof H!="object"&&Object.defineProperty(e,H,C),C);function s5(e,H){return(C,V,L)=>{let r=M=>M.renderRoot?.querySelector(e)??null;if(H){let{get:M,set:i}=typeof V=="object"?C:L??(()=>{let o=Symbol();return{get(){return this[o]},set(d){this[o]=d}}})();return a1(C,V,{get(){let o=M.call(this);return o===void 0&&(o=r(this),(o!==null||this.hasUpdated)&&i.call(this,o)),o}})}return a1(C,V,{get(){return r(this)}})}}var X1=[{id:"sun",hex:"#EFCB78"},{id:"tangerine",hex:"#EDA779"},{id:"raspberry",hex:"#E9A0B4"},{id:"lilac",hex:"#BCAEE3"},{id:"sky",hex:"#97C3E6"},{id:"mint",hex:"#8DCDBE"},{id:"kiwi",hex:"#B4D38F"},{id:"sand",hex:"#DCC6A6"}],o1=e=>(X1.find(H=>H.id===e)??X1[0]).hex,v5=["🦊","🐻","🐼","🐸","🦁","🐰","🐧","🦉","🐯","🐨","🦄","🐢","🐙","🦖","🐝","🐳"],x5=["today","calendar","meals","shopping","chores"],S2={today:"heute",calendar:"kalender",meals:"essen",shopping:"einkauf",chores:"aufgaben",family:"familie"};var Y=class extends T{constructor(){super(...arguments);this.size="m";this.active=!1}render(){return this.member?(this.style.setProperty("--member",o1(this.member.color)),t`<span aria-hidden="true">${this.member.avatar}</span>`):a}};Y.styles=Z`
+var Y3=Object.defineProperty;var X3=Object.getOwnPropertyDescriptor;var d=(e,V,C,H)=>{for(var L=H>1?void 0:H?X3(V,C):V,r=e.length-1,t;r>=0;r--)(t=e[r])&&(L=(H?t(V,C,L):t(L))||L);return H&&L&&Y3(V,C,L),L};var d2=globalThis,p2=d2.ShadowRoot&&(d2.ShadyCSS===void 0||d2.ShadyCSS.nativeShadow)&&"adoptedStyleSheets"in Document.prototype&&"replace"in CSSStyleSheet.prototype,W2=Symbol(),_5=new WeakMap,z1=class{constructor(V,C,H){if(this._$cssResult$=!0,H!==W2)throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");this.cssText=V,this.t=C}get styleSheet(){let V=this.o,C=this.t;if(p2&&V===void 0){let H=C!==void 0&&C.length===1;H&&(V=_5.get(C)),V===void 0&&((this.o=V=new CSSStyleSheet).replaceSync(this.cssText),H&&_5.set(C,V))}return V}toString(){return this.cssText}},$5=e=>new z1(typeof e=="string"?e:e+"",void 0,W2),S=(e,...V)=>{let C=e.length===1?e[0]:V.reduce((H,L,r)=>H+(t=>{if(t._$cssResult$===!0)return t.cssText;if(typeof t=="number")return t;throw Error("Value passed to 'css' function must be a 'css' function result: "+t+". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.")})(L)+e[r+1],e[0]);return new z1(C,e,W2)},P5=(e,V)=>{if(p2)e.adoptedStyleSheets=V.map(C=>C instanceof CSSStyleSheet?C:C.styleSheet);else for(let C of V){let H=document.createElement("style"),L=d2.litNonce;L!==void 0&&H.setAttribute("nonce",L),H.textContent=C.cssText,e.appendChild(H)}},z2=p2?e=>e:e=>e instanceof CSSStyleSheet?(V=>{let C="";for(let H of V.cssRules)C+=H.cssText;return $5(C)})(e):e;var{is:J3,defineProperty:C0,getOwnPropertyDescriptor:H0,getOwnPropertyNames:V0,getOwnPropertySymbols:L0,getPrototypeOf:e0}=Object,l2=globalThis,B5=l2.trustedTypes,r0=B5?B5.emptyScript:"",t0=l2.reactiveElementPolyfillSupport,U1=(e,V)=>e,G1={toAttribute(e,V){switch(V){case Boolean:e=e?r0:null;break;case Object:case Array:e=e==null?e:JSON.stringify(e)}return e},fromAttribute(e,V){let C=e;switch(V){case Boolean:C=e!==null;break;case Number:C=e===null?null:Number(e);break;case Object:case Array:try{C=JSON.parse(e)}catch{C=null}}return C}},s2=(e,V)=>!J3(e,V),T5={attribute:!0,type:String,converter:G1,reflect:!1,useDefault:!1,hasChanged:s2};Symbol.metadata??=Symbol("metadata"),l2.litPropertyMetadata??=new WeakMap;var L1=class extends HTMLElement{static addInitializer(V){this._$Ei(),(this.l??=[]).push(V)}static get observedAttributes(){return this.finalize(),this._$Eh&&[...this._$Eh.keys()]}static createProperty(V,C=T5){if(C.state&&(C.attribute=!1),this._$Ei(),this.prototype.hasOwnProperty(V)&&((C=Object.create(C)).wrapped=!0),this.elementProperties.set(V,C),!C.noAccessor){let H=Symbol(),L=this.getPropertyDescriptor(V,H,C);L!==void 0&&C0(this.prototype,V,L)}}static getPropertyDescriptor(V,C,H){let{get:L,set:r}=H0(this.prototype,V)??{get(){return this[C]},set(t){this[C]=t}};return{get:L,set(t){let i=L?.call(this);r?.call(this,t),this.requestUpdate(V,i,H)},configurable:!0,enumerable:!0}}static getPropertyOptions(V){return this.elementProperties.get(V)??T5}static _$Ei(){if(this.hasOwnProperty(U1("elementProperties")))return;let V=e0(this);V.finalize(),V.l!==void 0&&(this.l=[...V.l]),this.elementProperties=new Map(V.elementProperties)}static finalize(){if(this.hasOwnProperty(U1("finalized")))return;if(this.finalized=!0,this._$Ei(),this.hasOwnProperty(U1("properties"))){let C=this.properties,H=[...V0(C),...L0(C)];for(let L of H)this.createProperty(L,C[L])}let V=this[Symbol.metadata];if(V!==null){let C=litPropertyMetadata.get(V);if(C!==void 0)for(let[H,L]of C)this.elementProperties.set(H,L)}this._$Eh=new Map;for(let[C,H]of this.elementProperties){let L=this._$Eu(C,H);L!==void 0&&this._$Eh.set(L,C)}this.elementStyles=this.finalizeStyles(this.styles)}static finalizeStyles(V){let C=[];if(Array.isArray(V)){let H=new Set(V.flat(1/0).reverse());for(let L of H)C.unshift(z2(L))}else V!==void 0&&C.push(z2(V));return C}static _$Eu(V,C){let H=C.attribute;return H===!1?void 0:typeof H=="string"?H:typeof V=="string"?V.toLowerCase():void 0}constructor(){super(),this._$Ep=void 0,this.isUpdatePending=!1,this.hasUpdated=!1,this._$Em=null,this._$Ev()}_$Ev(){this._$ES=new Promise(V=>this.enableUpdating=V),this._$AL=new Map,this._$E_(),this.requestUpdate(),this.constructor.l?.forEach(V=>V(this))}addController(V){(this._$EO??=new Set).add(V),this.renderRoot!==void 0&&this.isConnected&&V.hostConnected?.()}removeController(V){this._$EO?.delete(V)}_$E_(){let V=new Map,C=this.constructor.elementProperties;for(let H of C.keys())this.hasOwnProperty(H)&&(V.set(H,this[H]),delete this[H]);V.size>0&&(this._$Ep=V)}createRenderRoot(){let V=this.shadowRoot??this.attachShadow(this.constructor.shadowRootOptions);return P5(V,this.constructor.elementStyles),V}connectedCallback(){this.renderRoot??=this.createRenderRoot(),this.enableUpdating(!0),this._$EO?.forEach(V=>V.hostConnected?.())}enableUpdating(V){}disconnectedCallback(){this._$EO?.forEach(V=>V.hostDisconnected?.())}attributeChangedCallback(V,C,H){this._$AK(V,H)}_$ET(V,C){let H=this.constructor.elementProperties.get(V),L=this.constructor._$Eu(V,H);if(L!==void 0&&H.reflect===!0){let r=(H.converter?.toAttribute!==void 0?H.converter:G1).toAttribute(C,H.type);this._$Em=V,r==null?this.removeAttribute(L):this.setAttribute(L,r),this._$Em=null}}_$AK(V,C){let H=this.constructor,L=H._$Eh.get(V);if(L!==void 0&&this._$Em!==L){let r=H.getPropertyOptions(L),t=typeof r.converter=="function"?{fromAttribute:r.converter}:r.converter?.fromAttribute!==void 0?r.converter:G1;this._$Em=L;let i=t.fromAttribute(C,r.type);this[L]=i??this._$Ej?.get(L)??i,this._$Em=null}}requestUpdate(V,C,H,L=!1,r){if(V!==void 0){let t=this.constructor;if(L===!1&&(r=this[V]),H??=t.getPropertyOptions(V),!((H.hasChanged??s2)(r,C)||H.useDefault&&H.reflect&&r===this._$Ej?.get(V)&&!this.hasAttribute(t._$Eu(V,H))))return;this.C(V,C,H)}this.isUpdatePending===!1&&(this._$ES=this._$EP())}C(V,C,{useDefault:H,reflect:L,wrapped:r},t){H&&!(this._$Ej??=new Map).has(V)&&(this._$Ej.set(V,t??C??this[V]),r!==!0||t!==void 0)||(this._$AL.has(V)||(this.hasUpdated||H||(C=void 0),this._$AL.set(V,C)),L===!0&&this._$Em!==V&&(this._$Eq??=new Set).add(V))}async _$EP(){this.isUpdatePending=!0;try{await this._$ES}catch(C){Promise.reject(C)}let V=this.scheduleUpdate();return V!=null&&await V,!this.isUpdatePending}scheduleUpdate(){return this.performUpdate()}performUpdate(){if(!this.isUpdatePending)return;if(!this.hasUpdated){if(this.renderRoot??=this.createRenderRoot(),this._$Ep){for(let[L,r]of this._$Ep)this[L]=r;this._$Ep=void 0}let H=this.constructor.elementProperties;if(H.size>0)for(let[L,r]of H){let{wrapped:t}=r,i=this[L];t!==!0||this._$AL.has(L)||i===void 0||this.C(L,void 0,r,i)}}let V=!1,C=this._$AL;try{V=this.shouldUpdate(C),V?(this.willUpdate(C),this._$EO?.forEach(H=>H.hostUpdate?.()),this.update(C)):this._$EM()}catch(H){throw V=!1,this._$EM(),H}V&&this._$AE(C)}willUpdate(V){}_$AE(V){this._$EO?.forEach(C=>C.hostUpdated?.()),this.hasUpdated||(this.hasUpdated=!0,this.firstUpdated(V)),this.updated(V)}_$EM(){this._$AL=new Map,this.isUpdatePending=!1}get updateComplete(){return this.getUpdateComplete()}getUpdateComplete(){return this._$ES}shouldUpdate(V){return!0}update(V){this._$Eq&&=this._$Eq.forEach(C=>this._$ET(C,this[C])),this._$EM()}updated(V){}firstUpdated(V){}};L1.elementStyles=[],L1.shadowRootOptions={mode:"open"},L1[U1("elementProperties")]=new Map,L1[U1("finalized")]=new Map,t0?.({ReactiveElement:L1}),(l2.reactiveElementVersions??=[]).push("2.1.2");var G2=globalThis,F5=e=>e,m2=G2.trustedTypes,R5=m2?m2.createPolicy("lit-html",{createHTML:e=>e}):void 0,Q2="$lit$",e1=`lit$${Math.random().toFixed(9).slice(2)}$`,j2="?"+e1,M0=`<${j2}>`,u1=document,j1=()=>u1.createComment(""),K1=e=>e===null||typeof e!="object"&&typeof e!="function",K2=Array.isArray,z5=e=>K2(e)||typeof e?.[Symbol.iterator]=="function",U2=`[ 	
+\f\r]`,Q1=/<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g,D5=/-->/g,E5=/>/g,c1=RegExp(`>|${U2}(?:([^\\s"'>=/]+)(${U2}*=${U2}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`,"g"),I5=/'/g,N5=/"/g,U5=/^(?:script|style|textarea|title)$/i,q2=e=>(V,...C)=>({_$litType$:e,strings:V,values:C}),M=q2(1),G5=q2(2),H7=q2(3),r1=Symbol.for("lit-noChange"),n=Symbol.for("lit-nothing"),W5=new WeakMap,x1=u1.createTreeWalker(u1,129);function Q5(e,V){if(!K2(e)||!e.hasOwnProperty("raw"))throw Error("invalid template strings array");return R5!==void 0?R5.createHTML(V):V}var j5=(e,V)=>{let C=e.length-1,H=[],L,r=V===2?"<svg>":V===3?"<math>":"",t=Q1;for(let i=0;i<C;i++){let a=e[i],p,o,A=-1,l=0;for(;l<a.length&&(t.lastIndex=l,o=t.exec(a),o!==null);)l=t.lastIndex,t===Q1?o[1]==="!--"?t=D5:o[1]!==void 0?t=E5:o[2]!==void 0?(U5.test(o[2])&&(L=RegExp("</"+o[2],"g")),t=c1):o[3]!==void 0&&(t=c1):t===c1?o[0]===">"?(t=L??Q1,A=-1):o[1]===void 0?A=-2:(A=t.lastIndex-o[2].length,p=o[1],t=o[3]===void 0?c1:o[3]==='"'?N5:I5):t===N5||t===I5?t=c1:t===D5||t===E5?t=Q1:(t=c1,L=void 0);let v=t===c1&&e[i+1].startsWith("/>")?" ":"";r+=t===Q1?a+M0:A>=0?(H.push(p),a.slice(0,A)+Q2+a.slice(A)+e1+v):a+e1+(A===-2?i:v)}return[Q5(e,r+(e[C]||"<?>")+(V===2?"</svg>":V===3?"</math>":"")),H]},q1=class e{constructor({strings:V,_$litType$:C},H){let L;this.parts=[];let r=0,t=0,i=V.length-1,a=this.parts,[p,o]=j5(V,C);if(this.el=e.createElement(p,H),x1.currentNode=this.el.content,C===2||C===3){let A=this.el.content.firstChild;A.replaceWith(...A.childNodes)}for(;(L=x1.nextNode())!==null&&a.length<i;){if(L.nodeType===1){if(L.hasAttributes())for(let A of L.getAttributeNames())if(A.endsWith(Q2)){let l=o[t++],v=L.getAttribute(A).split(e1),f=/([.?@])?(.*)/.exec(l);a.push({type:1,index:r,name:f[2],strings:v,ctor:f[1]==="."?c2:f[1]==="?"?x2:f[1]==="@"?u2:h1}),L.removeAttribute(A)}else A.startsWith(e1)&&(a.push({type:6,index:r}),L.removeAttribute(A));if(U5.test(L.tagName)){let A=L.textContent.split(e1),l=A.length-1;if(l>0){L.textContent=m2?m2.emptyScript:"";for(let v=0;v<l;v++)L.append(A[v],j1()),x1.nextNode(),a.push({type:2,index:++r});L.append(A[l],j1())}}}else if(L.nodeType===8)if(L.data===j2)a.push({type:2,index:r});else{let A=-1;for(;(A=L.data.indexOf(e1,A+1))!==-1;)a.push({type:7,index:r}),A+=e1.length-1}r++}}static createElement(V,C){let H=u1.createElement("template");return H.innerHTML=V,H}};function Z1(e,V,C=e,H){if(V===r1)return V;let L=H!==void 0?C._$Co?.[H]:C._$Cl,r=K1(V)?void 0:V._$litDirective$;return L?.constructor!==r&&(L?._$AO?.(!1),r===void 0?L=void 0:(L=new r(e),L._$AT(e,C,H)),H!==void 0?(C._$Co??=[])[H]=L:C._$Cl=L),L!==void 0&&(V=Z1(e,L._$AS(e,V.values),L,H)),V}var v2=class{constructor(V,C){this._$AV=[],this._$AN=void 0,this._$AD=V,this._$AM=C}get parentNode(){return this._$AM.parentNode}get _$AU(){return this._$AM._$AU}u(V){let{el:{content:C},parts:H}=this._$AD,L=(V?.creationScope??u1).importNode(C,!0);x1.currentNode=L;let r=x1.nextNode(),t=0,i=0,a=H[0];for(;a!==void 0;){if(t===a.index){let p;a.type===2?p=new $1(r,r.nextSibling,this,V):a.type===1?p=new a.ctor(r,a.name,a.strings,this,V):a.type===6&&(p=new Z2(r,this,V)),this._$AV.push(p),a=H[++i]}t!==a?.index&&(r=x1.nextNode(),t++)}return x1.currentNode=u1,L}p(V){let C=0;for(let H of this._$AV)H!==void 0&&(H.strings!==void 0?(H._$AI(V,H,C),C+=H.strings.length-2):H._$AI(V[C])),C++}},$1=class e{get _$AU(){return this._$AM?._$AU??this._$Cv}constructor(V,C,H,L){this.type=2,this._$AH=n,this._$AN=void 0,this._$AA=V,this._$AB=C,this._$AM=H,this.options=L,this._$Cv=L?.isConnected??!0}get parentNode(){let V=this._$AA.parentNode,C=this._$AM;return C!==void 0&&V?.nodeType===11&&(V=C.parentNode),V}get startNode(){return this._$AA}get endNode(){return this._$AB}_$AI(V,C=this){V=Z1(this,V,C),K1(V)?V===n||V==null||V===""?(this._$AH!==n&&this._$AR(),this._$AH=n):V!==this._$AH&&V!==r1&&this._(V):V._$litType$!==void 0?this.$(V):V.nodeType!==void 0?this.T(V):z5(V)?this.k(V):this._(V)}O(V){return this._$AA.parentNode.insertBefore(V,this._$AB)}T(V){this._$AH!==V&&(this._$AR(),this._$AH=this.O(V))}_(V){this._$AH!==n&&K1(this._$AH)?this._$AA.nextSibling.data=V:this.T(u1.createTextNode(V)),this._$AH=V}$(V){let{values:C,_$litType$:H}=V,L=typeof H=="number"?this._$AC(V):(H.el===void 0&&(H.el=q1.createElement(Q5(H.h,H.h[0]),this.options)),H);if(this._$AH?._$AD===L)this._$AH.p(C);else{let r=new v2(L,this),t=r.u(this.options);r.p(C),this.T(t),this._$AH=r}}_$AC(V){let C=W5.get(V.strings);return C===void 0&&W5.set(V.strings,C=new q1(V)),C}k(V){K2(this._$AH)||(this._$AH=[],this._$AR());let C=this._$AH,H,L=0;for(let r of V)L===C.length?C.push(H=new e(this.O(j1()),this.O(j1()),this,this.options)):H=C[L],H._$AI(r),L++;L<C.length&&(this._$AR(H&&H._$AB.nextSibling,L),C.length=L)}_$AR(V=this._$AA.nextSibling,C){for(this._$AP?.(!1,!0,C);V!==this._$AB;){let H=F5(V).nextSibling;F5(V).remove(),V=H}}setConnected(V){this._$AM===void 0&&(this._$Cv=V,this._$AP?.(V))}},h1=class{get tagName(){return this.element.tagName}get _$AU(){return this._$AM._$AU}constructor(V,C,H,L,r){this.type=1,this._$AH=n,this._$AN=void 0,this.element=V,this.name=C,this._$AM=L,this.options=r,H.length>2||H[0]!==""||H[1]!==""?(this._$AH=Array(H.length-1).fill(new String),this.strings=H):this._$AH=n}_$AI(V,C=this,H,L){let r=this.strings,t=!1;if(r===void 0)V=Z1(this,V,C,0),t=!K1(V)||V!==this._$AH&&V!==r1,t&&(this._$AH=V);else{let i=V,a,p;for(V=r[0],a=0;a<r.length-1;a++)p=Z1(this,i[H+a],C,a),p===r1&&(p=this._$AH[a]),t||=!K1(p)||p!==this._$AH[a],p===n?V=n:V!==n&&(V+=(p??"")+r[a+1]),this._$AH[a]=p}t&&!L&&this.j(V)}j(V){V===n?this.element.removeAttribute(this.name):this.element.setAttribute(this.name,V??"")}},c2=class extends h1{constructor(){super(...arguments),this.type=3}j(V){this.element[this.name]=V===n?void 0:V}},x2=class extends h1{constructor(){super(...arguments),this.type=4}j(V){this.element.toggleAttribute(this.name,!!V&&V!==n)}},u2=class extends h1{constructor(V,C,H,L,r){super(V,C,H,L,r),this.type=5}_$AI(V,C=this){if((V=Z1(this,V,C,0)??n)===r1)return;let H=this._$AH,L=V===n&&H!==n||V.capture!==H.capture||V.once!==H.once||V.passive!==H.passive,r=V!==n&&(H===n||L);L&&this.element.removeEventListener(this.name,this,H),r&&this.element.addEventListener(this.name,this,V),this._$AH=V}handleEvent(V){typeof this._$AH=="function"?this._$AH.call(this.options?.host??this.element,V):this._$AH.handleEvent(V)}},Z2=class{constructor(V,C,H){this.element=V,this.type=6,this._$AN=void 0,this._$AM=C,this.options=H}get _$AU(){return this._$AM._$AU}_$AI(V){Z1(this,V)}},K5={M:Q2,P:e1,A:j2,C:1,L:j5,R:v2,D:z5,V:Z1,I:$1,H:h1,N:x2,U:u2,B:c2,F:Z2},i0=G2.litHtmlPolyfillSupport;i0?.(q1,$1),(G2.litHtmlVersions??=[]).push("3.3.3");var q5=(e,V,C)=>{let H=C?.renderBefore??V,L=H._$litPart$;if(L===void 0){let r=C?.renderBefore??null;H._$litPart$=L=new $1(V.insertBefore(j1(),r),r,void 0,C??{})}return L._$AI(e),L};var Y2=globalThis,W=class extends L1{constructor(){super(...arguments),this.renderOptions={host:this},this._$Do=void 0}createRenderRoot(){let V=super.createRenderRoot();return this.renderOptions.renderBefore??=V.firstChild,V}update(V){let C=this.render();this.hasUpdated||(this.renderOptions.isConnected=this.isConnected),super.update(V),this._$Do=q5(C,this.renderRoot,this.renderOptions)}connectedCallback(){super.connectedCallback(),this._$Do?.setConnected(!0)}disconnectedCallback(){super.disconnectedCallback(),this._$Do?.setConnected(!1)}render(){return r1}};W._$litElement$=!0,W.finalized=!0,Y2.litElementHydrateSupport?.({LitElement:W});var a0=Y2.litElementPolyfillSupport;a0?.({LitElement:W});(Y2.litElementVersions??=[]).push("4.2.2");var o0={attribute:!0,type:String,converter:G1,reflect:!1,hasChanged:s2},n0=(e=o0,V,C)=>{let{kind:H,metadata:L}=C,r=globalThis.litPropertyMetadata.get(L);if(r===void 0&&globalThis.litPropertyMetadata.set(L,r=new Map),H==="setter"&&((e=Object.create(e)).wrapped=!0),r.set(C.name,e),H==="accessor"){let{name:t}=C;return{set(i){let a=V.get.call(this);V.set.call(this,i),this.requestUpdate(t,a,e,!0,i)},init(i){return i!==void 0&&this.C(t,void 0,e,i),i}}}if(H==="setter"){let{name:t}=C;return function(i){let a=this[t];V.call(this,i),this.requestUpdate(t,a,e,!0,i)}}throw Error("Unsupported decorator location: "+H)};function h(e){return(V,C)=>typeof C=="object"?n0(e,V,C):((H,L,r)=>{let t=L.hasOwnProperty(r);return L.constructor.createProperty(r,H),t?Object.getOwnPropertyDescriptor(L,r):void 0})(e,V,C)}function s(e){return h({...e,state:!0,attribute:!1})}var S1=(e,V,C)=>(C.configurable=!0,C.enumerable=!0,Reflect.decorate&&typeof V!="object"&&Object.defineProperty(e,V,C),C);function Y5(e,V){return(C,H,L)=>{let r=t=>t.renderRoot?.querySelector(e)??null;if(V){let{get:t,set:i}=typeof H=="object"?C:L??(()=>{let a=Symbol();return{get(){return this[a]},set(p){this[a]=p}}})();return S1(C,H,{get(){let a=t.call(this);return a===void 0&&(a=r(this),(a!==null||this.hasUpdated)&&i.call(this,a)),a}})}return S1(C,H,{get(){return r(this)}})}}var h2=[{id:"sun",hex:"#EFCB78"},{id:"tangerine",hex:"#EDA779"},{id:"raspberry",hex:"#E9A0B4"},{id:"lilac",hex:"#BCAEE3"},{id:"sky",hex:"#97C3E6"},{id:"mint",hex:"#8DCDBE"},{id:"kiwi",hex:"#B4D38F"},{id:"sand",hex:"#DCC6A6"}],C1=e=>(h2.find(V=>V.id===e)??h2[0]).hex,X5=["🦊","🐻","🐼","🐸","🦁","🐰","🐧","🦉","🐯","🐨","🦄","🐢","🐙","🦖","🐝","🐳"],X2=["today","calendar","meals","shopping","chores"],S2={today:"heute",calendar:"kalender",meals:"essen",shopping:"einkauf",chores:"aufgaben",family:"familie"};var o1=class extends W{constructor(){super(...arguments);this.size="m";this.active=!1}render(){return this.member?(this.style.setProperty("--member",C1(this.member.color)),M`<span aria-hidden="true">${this.member.avatar}</span>`):n}};o1.styles=S`
     :host {
       --size: 52px;
       display: inline-grid;
@@ -19,7 +19,7 @@ var Y5=Object.defineProperty;var J5=Object.getOwnPropertyDescriptor;var A=(e,H,C
     :host([size="xl"]) { --size: 108px; }
     :host([active]) { outline: 3px solid var(--accent); outline-offset: 3px; }
     span { font-size: calc(var(--size) * 0.56); line-height: 1; }
-  `,A([S({attribute:!1})],Y.prototype,"member",2),A([S({reflect:!0})],Y.prototype,"size",2),A([S({type:Boolean,reflect:!0})],Y.prototype,"active",2);var b=Z`
+  `,d([h({attribute:!1})],o1.prototype,"member",2),d([h({reflect:!0})],o1.prototype,"size",2),d([h({type:Boolean,reflect:!0})],o1.prototype,"active",2);var k=S`
   :host { font: 400 var(--fs-body)/1.5 var(--font-text); color: var(--ink); -webkit-font-smoothing: antialiased; }
   *, *::before, *::after { box-sizing: border-box; }
   p { margin: 0; }
@@ -444,19 +444,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
-`;var h2="M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z";var g2="M16 9C22 9 22 13 22 13V15H16V13C16 13 16 11.31 14.85 9.8C14.68 9.57 14.47 9.35 14.25 9.14C14.77 9.06 15.34 9 16 9M2 13C2 13 2 9 8 9S14 13 14 13V15H2V13M9 17V19H15V17L18 20L15 23V21H9V23L6 20L9 17M8 1C6.34 1 5 2.34 5 4S6.34 7 8 7 11 5.66 11 4 9.66 1 8 1M16 1C14.34 1 13 2.34 13 4S14.34 7 16 7 19 5.66 19 4 17.66 1 16 1Z";var f2="M19.36,2.72L20.78,4.14L15.06,9.85C16.13,11.39 16.28,13.24 15.38,14.44L9.06,8.12C10.26,7.22 12.11,7.37 13.65,8.44L19.36,2.72M5.93,17.57C3.92,15.56 2.69,13.16 2.35,10.92L7.23,8.83L14.67,16.27L12.58,21.15C10.34,20.81 7.94,19.58 5.93,17.57Z";var Y1="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z";var _1="M9,10V12H7V10H9M13,10V12H11V10H13M17,10V12H15V10H17M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H6V1H8V3H16V1H18V3H19M19,19V8H5V19H19M9,14V16H7V14H9M13,14V16H11V14H13M17,14V16H15V14H17Z";var z="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z";var J="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z";var P1="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z";var j="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";var O2="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z";var b2="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z";var U="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";var y2="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z";var k2="M12.1,18.55L12,18.65L11.89,18.55C7.14,14.24 4,11.39 4,8.5C4,6.5 5.5,5 7.5,5C9.04,5 10.54,6 11.07,7.36H12.93C13.46,6 14.96,5 16.5,5C18.5,5 20,6.5 20,8.5C20,11.39 16.86,14.24 12.1,18.55M16.5,3C14.76,3 13.09,3.81 12,5.08C10.91,3.81 9.24,3 7.5,3C4.42,3 2,5.41 2,8.5C2,12.27 5.4,15.36 10.55,20.03L12,21.35L13.45,20.03C18.6,15.36 22,12.27 22,8.5C22,5.41 19.58,3 16.5,3Z";var w2="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z";var B2="M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z";var J1="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z";var _2="M19,13H5V11H19V13Z";var P2="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z";var v1="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z";var B="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";var T2="M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L15.96,7.19C16.5,7.69 17.21,8 18,8A3,3 0 0,0 21,5A3,3 0 0,0 18,2A3,3 0 0,0 15,5C15,5.24 15.04,5.47 15.09,5.7L8.04,9.81C7.5,9.31 6.79,9 6,9A3,3 0 0,0 3,12A3,3 0 0,0 6,15C6.79,15 7.5,14.69 8.04,14.19L15.16,18.34C15.11,18.55 15.08,18.77 15.08,19C15.08,20.61 16.39,21.91 18,21.91C19.61,21.91 20.92,20.61 20.92,19A2.92,2.92 0 0,0 18,16.08Z";var T1="M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2C18.24,2 16,4.24 16,6Z";var $2="M21.41,11.58L12.41,2.58C12.04,2.21 11.53,2 11,2H4A2,2 0 0,0 2,4V11C2,11.53 2.21,12.04 2.59,12.41L3,12.81C3.9,12.27 4.94,12 6,12A6,6 0 0,1 12,18C12,19.06 11.72,20.09 11.18,21L11.58,21.4C11.95,21.78 12.47,22 13,22C13.53,22 14.04,21.79 14.41,21.41L21.41,14.41C21.79,14.04 22,13.53 22,13C22,12.47 21.79,11.96 21.41,11.58M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M8.12,21.54L6,19.41L3.88,21.54L2.46,20.12L4.59,18L2.46,15.88L3.87,14.47L6,16.59L8.12,14.47L9.53,15.88L7.41,18L9.53,20.12L8.12,21.54Z";var $1="M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20M19.03,7.39L20.45,5.97C20,5.46 19.55,5 19.04,4.56L17.62,6C16.07,4.74 14.12,4 12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22C17,22 21,17.97 21,13C21,10.88 20.26,8.93 19.03,7.39M11,14H13V8H11M15,1H9V3H15V1Z";var s=e=>n5`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d=${e}></path></svg>`;var C1=class extends T{constructor(){super(...arguments);this.heading="";this.closeLabel="Schließen";this.onClose=()=>this.dispatchEvent(new CustomEvent("closed",{bubbles:!0,composed:!0}));this.onClick=C=>{C.target===this.dialog&&this.close()}}firstUpdated(){this.dialog.showModal()}close(){this.dialog.open&&this.dialog.close()}render(){return t`
+`;var n1="M12,5.5A3.5,3.5 0 0,1 15.5,9A3.5,3.5 0 0,1 12,12.5A3.5,3.5 0 0,1 8.5,9A3.5,3.5 0 0,1 12,5.5M5,8C5.56,8 6.08,8.15 6.53,8.42C6.38,9.85 6.8,11.27 7.66,12.38C7.16,13.34 6.16,14 5,14A3,3 0 0,1 2,11A3,3 0 0,1 5,8M19,8A3,3 0 0,1 22,11A3,3 0 0,1 19,14C17.84,14 16.84,13.34 16.34,12.38C17.2,11.27 17.62,9.85 17.47,8.42C17.92,8.15 18.44,8 19,8M5.5,18.25C5.5,16.18 8.41,14.5 12,14.5C15.59,14.5 18.5,16.18 18.5,18.25V20H5.5V18.25M0,20V18.5C0,17.11 1.89,15.94 4.45,15.6C3.86,16.28 3.5,17.22 3.5,18.25V20H0M24,20H20.5V18.25C20.5,17.22 20.14,16.28 19.55,15.6C22.11,15.94 24,17.11 24,18.5V20Z";var J2="M16 9C22 9 22 13 22 13V15H16V13C16 13 16 11.31 14.85 9.8C14.68 9.57 14.47 9.35 14.25 9.14C14.77 9.06 15.34 9 16 9M2 13C2 13 2 9 8 9S14 13 14 13V15H2V13M9 17V19H15V17L18 20L15 23V21H9V23L6 20L9 17M8 1C6.34 1 5 2.34 5 4S6.34 7 8 7 11 5.66 11 4 9.66 1 8 1M16 1C14.34 1 13 2.34 13 4S14.34 7 16 7 19 5.66 19 4 17.66 1 16 1Z";var Y1="M19.36,2.72L20.78,4.14L15.06,9.85C16.13,11.39 16.28,13.24 15.38,14.44L9.06,8.12C10.26,7.22 12.11,7.37 13.65,8.44L19.36,2.72M5.93,17.57C3.92,15.56 2.69,13.16 2.35,10.92L7.23,8.83L14.67,16.27L12.58,21.15C10.34,20.81 7.94,19.58 5.93,17.57Z";var f2="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z";var X1="M9,10V12H7V10H9M13,10V12H11V10H13M17,10V12H15V10H17M19,3A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5C3.89,21 3,20.1 3,19V5A2,2 0 0,1 5,3H6V1H8V3H16V1H18V3H19M19,19V8H5V19H19M9,14V16H7V14H9M13,14V16H11V14H13M17,14V16H15V14H17Z";var j="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z";var U="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z";var t1="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z";var E="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";var C5="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z";var H5="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z";var G="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z";var J1="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M15.8,20H14L12,16.6L10,20H8.2L11.1,15.5L8.2,11H10L12,14.4L14,11H15.8L12.9,15.5L15.8,20M13,9V3.5L18.5,9H13Z";var V5="M20,10C22,13 17,22 15,22C13,22 13,21 12,21C11,21 11,22 9,22C7,22 2,13 4,10C6,7 9,7 11,8V5C5.38,8.07 4.11,3.78 4.11,3.78C4.11,3.78 6.77,0.19 11,5V3H13V8C15,7 18,7 20,10Z";var L5="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z";var e5="M12.1,18.55L12,18.65L11.89,18.55C7.14,14.24 4,11.39 4,8.5C4,6.5 5.5,5 7.5,5C9.04,5 10.54,6 11.07,7.36H12.93C13.46,6 14.96,5 16.5,5C18.5,5 20,6.5 20,8.5C20,11.39 16.86,14.24 12.1,18.55M16.5,3C14.76,3 13.09,3.81 12,5.08C10.91,3.81 9.24,3 7.5,3C4.42,3 2,5.41 2,8.5C2,12.27 5.4,15.36 10.55,20.03L12,21.35L13.45,20.03C18.6,15.36 22,12.27 22,8.5C22,5.41 19.58,3 16.5,3Z";var r5="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z";var t5="M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7Z";var g2="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z";var C2="M19,13H5V11H19V13Z";var M5="M14,3V5H17.59L7.76,14.83L9.17,16.24L19,6.41V10H21V3M19,19H5V5H12V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V12H19V19Z";var P1="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z";var $="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z";var i5="M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L15.96,7.19C16.5,7.69 17.21,8 18,8A3,3 0 0,0 21,5A3,3 0 0,0 18,2A3,3 0 0,0 15,5C15,5.24 15.04,5.47 15.09,5.7L8.04,9.81C7.5,9.31 6.79,9 6,9A3,3 0 0,0 3,12A3,3 0 0,0 6,15C6.79,15 7.5,14.69 8.04,14.19L15.16,18.34C15.11,18.55 15.08,18.77 15.08,19C15.08,20.61 16.39,21.91 18,21.91C19.61,21.91 20.92,20.61 20.92,19A2.92,2.92 0 0,0 18,16.08Z";var H2="M11,9H9V2H7V9H5V2H3V9C3,11.12 4.66,12.84 6.75,12.97V22H9.25V12.97C11.34,12.84 13,11.12 13,9V2H11V9M16,6V14H18.5V22H21V2C18.24,2 16,4.24 16,6Z";var a5="M21.41,11.58L12.41,2.58C12.04,2.21 11.53,2 11,2H4A2,2 0 0,0 2,4V11C2,11.53 2.21,12.04 2.59,12.41L3,12.81C3.9,12.27 4.94,12 6,12A6,6 0 0,1 12,18C12,19.06 11.72,20.09 11.18,21L11.58,21.4C11.95,21.78 12.47,22 13,22C13.53,22 14.04,21.79 14.41,21.41L21.41,14.41C21.79,14.04 22,13.53 22,13C22,12.47 21.79,11.96 21.41,11.58M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M8.12,21.54L6,19.41L3.88,21.54L2.46,20.12L4.59,18L2.46,15.88L3.87,14.47L6,16.59L8.12,14.47L9.53,15.88L7.41,18L9.53,20.12L8.12,21.54Z";var V2="M12,20A7,7 0 0,1 5,13A7,7 0 0,1 12,6A7,7 0 0,1 19,13A7,7 0 0,1 12,20M19.03,7.39L20.45,5.97C20,5.46 19.55,5 19.04,4.56L17.62,6C16.07,4.74 14.12,4 12,4A9,9 0 0,0 3,13A9,9 0 0,0 12,22C17,22 21,17.97 21,13C21,10.88 20.26,8.93 19.03,7.39M11,14H13V8H11M15,1H9V3H15V1Z";var m=e=>G5`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d=${e}></path></svg>`;var A1=class extends W{constructor(){super(...arguments);this.heading="";this.closeLabel="Schließen";this.onClose=()=>this.dispatchEvent(new CustomEvent("closed",{bubbles:!0,composed:!0}));this.onClick=C=>{C.target===this.dialog&&this.close()}}firstUpdated(){this.dialog.showModal()}close(){this.dialog.open&&this.dialog.close()}render(){return M`
       <dialog class="sheet" aria-label=${this.heading} @close=${this.onClose} @click=${this.onClick}>
         <div class="body">
           <div class="head">
             <h2>${this.heading}</h2>
             <button type="button" class="icon-btn" @click=${()=>this.close()} aria-label=${this.closeLabel}>
-              ${s(O2)}
+              ${m(C5)}
             </button>
           </div>
           <slot></slot>
         </div>
       </dialog>
-    `}};C1.styles=[b,Z`
+    `}};A1.styles=[k,S`
       .sheet {
         width: min(100%, 560px);
         max-width: 100%;
@@ -482,7 +482,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
       @media (min-width: 600px) {
         .sheet { margin: auto; border-bottom: var(--stroke) solid var(--border); border-radius: 24px; }
       }
-    `],A([S()],C1.prototype,"heading",2),A([S({attribute:"close-label"})],C1.prototype,"closeLabel",2),A([s5("dialog")],C1.prototype,"dialog",2);var _=(e,H)=>{customElements.get(e)||customElements.define(e,H)},c5=e=>console.info(`%c ${e} %c 0.4.0 `,"background:#2A6B60;color:#fff","background:#333;color:#fff");var D=Z`
+    `],d([h()],A1.prototype,"heading",2),d([h({attribute:"close-label"})],A1.prototype,"closeLabel",2),d([Y5("dialog")],A1.prototype,"dialog",2);var P=(e,V)=>{customElements.get(e)||customElements.define(e,V)},J5=e=>console.info(`%c ${e} %c 0.5.0 `,"background:#2A6B60;color:#fff","background:#333;color:#fff");var F=S`
 .family-row {
   display: flex;
   gap: var(--sp-4);
@@ -721,629 +721,444 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .detail__line { display: flex; gap: var(--sp-2); align-items: flex-start; color: var(--ink-soft); }
 .detail__line svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .detail__text { white-space: pre-line; overflow-wrap: anywhere; }
-`;var y=class extends T{connectedCallback(){super.connectedCallback(),this.store.attach(this),this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),this.store.detach(this)}};A([S({attribute:!1})],y.prototype,"store",2),A([S({attribute:!1})],y.prototype,"t",2);var d3=["feiertag","holiday","ferien"],A1=class extends y{constructor(){super(...arguments);this.rows=[];this.busy=!1}connectedCallback(){super.connectedCallback();let C=this.store,V=new Map((C.data?.family.calendars??[]).map(i=>[i.entity_id,i])),L=C.data?.own_calendar,r=C.hass?.states??{},M=i=>i.toLowerCase();this.rows=Object.values(r).filter(i=>i.entity_id.startsWith("calendar.")&&i.entity_id!==L).map(i=>{let o=String(i.attributes.friendly_name??i.entity_id),d=V.get(i.entity_id),n=M(o).split(/[\s_.@-]+/).filter(Boolean).pop()??"",p=C.members.find(x=>M(x.name)===n),m=d3.some(x=>M(o).includes(x));return{entity_id:i.entity_id,name:o,shown:!!d,member_id:d?d.member_id:m?null:p?.id??null,holidays:d?d.holidays:m}}).sort((i,o)=>Number(o.shown)-Number(i.shown)||i.name.localeCompare(o.name))}update_(C,V){this.rows=this.rows.map(L=>L.entity_id===C?{...L,...V}:L)}async save(C){C.preventDefault(),this.busy=!0;try{await this.store.saveCalendars(this.rows.filter(V=>V.shown).map(V=>({entity_id:V.entity_id,member_id:V.member_id,holidays:V.holidays}))),this.renderRoot.querySelector("fp-sheet")?.close()}catch{}finally{this.busy=!1}}render(){let C=this.t;return t`<fp-sheet .heading=${C("calendar.calendars")} .closeLabel=${C("common.close")}>
+`;var w=class extends W{connectedCallback(){super.connectedCallback(),this.store.attach(this),this.requestUpdate()}disconnectedCallback(){super.disconnectedCallback(),this.store.detach(this)}};d([h({attribute:!1})],w.prototype,"store",2),d([h({attribute:!1})],w.prototype,"t",2);var A0=["feiertag","holiday","ferien"],f1=class extends w{constructor(){super(...arguments);this.rows=[];this.busy=!1}connectedCallback(){super.connectedCallback();let C=this.store,H=new Map((C.data?.family.calendars??[]).map(i=>[i.entity_id,i])),L=C.data?.own_calendar,r=C.hass?.states??{},t=i=>i.toLowerCase();this.rows=Object.values(r).filter(i=>i.entity_id.startsWith("calendar.")&&i.entity_id!==L).map(i=>{let a=String(i.attributes.friendly_name??i.entity_id),p=H.get(i.entity_id),o=t(a).split(/[\s_.@-]+/).filter(Boolean).pop()??"",A=C.members.find(v=>t(v.name)===o),l=A0.some(v=>t(a).includes(v));return{entity_id:i.entity_id,name:a,shown:!!p,member_id:p?p.member_id:l?null:A?.id??null,holidays:p?p.holidays:l}}).sort((i,a)=>Number(a.shown)-Number(i.shown)||i.name.localeCompare(a.name))}update_(C,H){this.rows=this.rows.map(L=>L.entity_id===C?{...L,...H}:L)}async save(C){C.preventDefault(),this.busy=!0;try{await this.store.saveCalendars(this.rows.filter(H=>H.shown).map(H=>({entity_id:H.entity_id,member_id:H.member_id,holidays:H.holidays}))),this.renderRoot.querySelector("fp-sheet")?.close()}catch{}finally{this.busy=!1}}render(){let C=this.t;return M`<fp-sheet .heading=${C("calendar.calendars")} .closeLabel=${C("common.close")}>
       <form class="stack" @submit=${this.save}>
         <p class="help-text">${C("calendar.calendars_text")}</p>
-        ${this.rows.length===0?t`<p class="notice">${C("calendar.calendars_none")}</p>`:t`<div>
-              ${this.rows.map(V=>t`<div class="calendar-row">
+        ${this.rows.length===0?M`<p class="notice">${C("calendar.calendars_none")}</p>`:M`<div>
+              ${this.rows.map(H=>M`<div class="calendar-row">
                   <input
                     type="checkbox"
-                    id=${`show-${V.entity_id}`}
-                    .checked=${V.shown}
-                    @change=${L=>this.update_(V.entity_id,{shown:L.target.checked})}
+                    id=${`show-${H.entity_id}`}
+                    .checked=${H.shown}
+                    @change=${L=>this.update_(H.entity_id,{shown:L.target.checked})}
                   />
-                  <label class="calendar-row__name" for=${`show-${V.entity_id}`}>${V.name}</label>
-                  ${V.shown?t`<div class="calendar-row__opts">
+                  <label class="calendar-row__name" for=${`show-${H.entity_id}`}>${H.name}</label>
+                  ${H.shown?M`<div class="calendar-row__opts">
                         <label class="check-row">
                           <input
                             type="checkbox"
-                            .checked=${V.holidays}
-                            @change=${L=>this.update_(V.entity_id,{holidays:L.target.checked})}
+                            .checked=${H.holidays}
+                            @change=${L=>this.update_(H.entity_id,{holidays:L.target.checked})}
                           />
                           ${C("calendar.calendar_holidays")}
                         </label>
-                        ${V.holidays?a:t`<select
+                        ${H.holidays?n:M`<select
                               class="input"
-                              aria-label=${`${C("calendar.calendar_person")}: ${V.name}`}
-                              @change=${L=>this.update_(V.entity_id,{member_id:L.target.value||null})}
+                              aria-label=${`${C("calendar.calendar_person")}: ${H.name}`}
+                              @change=${L=>this.update_(H.entity_id,{member_id:L.target.value||null})}
                             >
-                              <option value="" ?selected=${!V.member_id}>${C("calendar.calendar_family")}</option>
-                              ${this.store.members.map(L=>t`<option value=${L.id} ?selected=${V.member_id===L.id}>${L.name}</option>`)}
+                              <option value="" ?selected=${!H.member_id}>${C("calendar.calendar_family")}</option>
+                              ${this.store.members.map(L=>M`<option value=${L.id} ?selected=${H.member_id===L.id}>${L.name}</option>`)}
                             </select>`}
-                      </div>`:a}
+                      </div>`:n}
                 </div>`)}
             </div>`}
-        ${this.store.error?t`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:a}
+        ${this.store.error?M`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:n}
         <button class="btn btn--primary" ?disabled=${this.busy}>${C("calendar.save_calendars")}</button>
       </form>
-    </fp-sheet>`}};A1.styles=[b,D,Z`:host { display: contents; }`],A([l()],A1.prototype,"rows",2),A([l()],A1.prototype,"busy",2);var u5={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},C2=e=>(...H)=>({_$litDirective$:e,values:H}),x1=class{constructor(H){}get _$AU(){return this._$AM._$AU}_$AT(H,C,V){this._$Ct=H,this._$AM=C,this._$Ci=V}_$AS(H,C){return this.update(H,C)}update(H,C){return this.render(...C)}};var{I:p3}=l5,Z5=e=>e;var S5=()=>document.createComment(""),c1=(e,H,C)=>{let V=e._$AA.parentNode,L=H===void 0?e._$AB:H._$AA;if(C===void 0){let r=V.insertBefore(S5(),L),M=V.insertBefore(S5(),L);C=new p3(r,M,e,e.options)}else{let r=C._$AB.nextSibling,M=C._$AM,i=M!==e;if(i){let o;C._$AQ?.(e),C._$AM=e,C._$AP!==void 0&&(o=e._$AU)!==M._$AU&&C._$AP(o)}if(r!==L||i){let o=C._$AA;for(;o!==r;){let d=Z5(o).nextSibling;Z5(V).insertBefore(o,L),o=d}}}return C},H1=(e,H,C=e)=>(e._$AI(H,C),e),l3={},H2=(e,H=l3)=>e._$AH=H,h5=e=>e._$AH,V2=e=>{e._$AR(),e._$AA.remove()};var g5=(e,H,C)=>{let V=new Map;for(let L=H;L<=C;L++)V.set(e[L],L);return V},V1=C2(class extends x1{constructor(e){if(super(e),e.type!==u5.CHILD)throw Error("repeat() can only be used in text expressions")}dt(e,H,C){let V;C===void 0?C=H:H!==void 0&&(V=H);let L=[],r=[],M=0;for(let i of e)L[M]=V?V(i,M):M,r[M]=C(i,M),M++;return{values:r,keys:L}}render(e,H,C){return this.dt(e,H,C).values}update(e,[H,C,V]){let L=h5(e),{values:r,keys:M}=this.dt(H,C,V);if(!Array.isArray(L))return this.ut=M,r;let i=this.ut??=[],o=[],d,n,p=0,m=L.length-1,x=0,h=r.length-1;for(;p<=m&&x<=h;)if(L[p]===null)p++;else if(L[m]===null)m--;else if(i[p]===M[x])o[x]=H1(L[p],r[x]),p++,x++;else if(i[m]===M[h])o[h]=H1(L[m],r[h]),m--,h--;else if(i[p]===M[h])o[h]=H1(L[p],r[h]),c1(e,o[h+1],L[p]),p++,h--;else if(i[m]===M[x])o[x]=H1(L[m],r[x]),c1(e,L[p],L[m]),m--,x++;else if(d===void 0&&(d=g5(M,x,h),n=g5(i,p,m)),d.has(i[p]))if(d.has(i[m])){let u=n.get(M[x]),v=u!==void 0?L[u]:null;if(v===null){let f=c1(e,L[p]);H1(f,r[x]),o[x]=f}else o[x]=H1(v,r[x]),c1(e,L[p],v),L[u]=null;x++}else V2(L[m]),m--;else V2(L[p]),p++;for(;x<=h;){let u=c1(e,o[h+1]);H1(u,r[x]),o[x++]=u}for(;p<=m;){let u=L[p++];u!==null&&V2(u)}return this.ut=M,H2(e,o),K}});function c(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`}function $(e){let[H,C,V]=e.split("-").map(Number);return new Date(H,C-1,V)}function g(e,H){let C=new Date(e);return C.setDate(C.getDate()+H),C}function R(e){let H=new Date(e);return H.setHours(0,0,0,0),H}function X(e){return R(g(e,-((e.getDay()+6)%7)))}var L2=e=>new Date(e.getFullYear(),e.getMonth(),1);function F1(e){let H=-e.getTimezoneOffset(),C=H>=0?"+":"-",V=String(Math.floor(Math.abs(H)/60)).padStart(2,"0"),L=String(Math.abs(H)%60).padStart(2,"0"),r=`${String(e.getHours()).padStart(2,"0")}:${String(e.getMinutes()).padStart(2,"0")}:00`;return`${c(e)}T${r}${C}${V}:${L}`}var F2=e=>`${String(e.getHours()).padStart(2,"0")}:${String(e.getMinutes()).padStart(2,"0")}`;function e2(e,H){let[C,V]=(H||"00:00").split(":").map(Number),L=$(e);return L.setHours(C,V,0,0),L}var m3=864e5;function f5(e){let H=typeof e=="string"?e.length===10?{date:e}:{dateTime:e}:e;return H.date?{date:$(H.date),allDay:!0}:{date:new Date(H.dateTime??""),allDay:!1}}function O5(e,H,C){let V=f5(H.start),L=f5(H.end);return{key:`${e}|${H.uid??H.summary}|${H.recurrence_id??""}|${V.date.getTime()}`,entityId:e,own:C.own,holiday:C.holiday,uid:H.uid??null,recurrenceId:H.recurrence_id??null,rrule:H.rrule??null,title:H.summary,location:H.location||null,description:H.description||null,allDay:V.allDay,start:V.date,end:L.date,memberIds:C.memberIds}}var u1=e=>[...e].sort((H,C)=>Number(C.holiday)-Number(H.holiday)||Number(C.allDay)-Number(H.allDay)||H.start.getTime()-C.start.getTime()||H.title.localeCompare(C.title));function Z1(e,H){let C=R(H),V=g(C,1);return e.start.getTime()===e.end.getTime()?e.start>=C&&e.start<V:e.start<V&&e.end>C}function r2(e,H,C){return Array.from({length:C},(V,L)=>{let r=g(R(H),L);return{date:c(r),day:r,items:u1(e.filter(M=>Z1(M,r)))}})}function R1(e,H,C,V){if(e.allDay)return C("calendar.all_day");let L=new Intl.DateTimeFormat(V,{hour:"2-digit",minute:"2-digit"}),r=e.end.getTime()===R(e.end).getTime();return c(e.start)===c(e.end)||r&&e.end.getTime()-e.start.getTime()<=m3?e.end>e.start?`${L.format(e.start)} – ${L.format(e.end)}`:L.format(e.start):c(e.start)===c(H)?C("calendar.from",{time:L.format(e.start)}):c(e.end)===c(H)?C("calendar.until",{time:L.format(e.end)}):C("calendar.all_day")}var M2=(e,H)=>!e.allDay&&e.start<=H&&e.end>H,b5=["none","daily","weekly","monthly","yearly"];var S1="all",y5=30,R2=3,k5="family_planner.calendar_view",s3=()=>{try{let e=localStorage.getItem(k5);return e==="week"||e==="month"?e:"list"}catch{return"list"}},w=class extends y{constructor(){super(...arguments);this.wide=!1;this.view=s3();this.filter=S1;this.listDays=y5;this.weekStart=X(new Date);this.month=L2(new Date);this.selected=c(new Date);this.choosing=!1;this.now=new Date}connectedCallback(){super.connectedCallback(),this.timer=window.setInterval(()=>this.now=new Date,6e4)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this.timer)}get range(){let C=R(new Date);if(this.view==="list")return[C,g(C,this.listDays)];if(this.view==="week")return[this.weekStart,g(this.weekStart,7)];let V=X(this.month);return[V,g(V,42)]}willUpdate(C){super.willUpdate(C);let[V,L]=this.range;this.store.loadCalendar(V,L)}setView(C){this.view=C;try{localStorage.setItem(k5,C)}catch{}}visible(C){return this.filter===S1||C.memberIds.length===0||C.memberIds.includes(this.filter)}get occurrences(){let C=this.store.calendar;return C?C.items.filter(V=>this.visible(V)):[]}dayTitle(C){let V=this.t,L=new Intl.DateTimeFormat(this.store.hass?.language??"de",{weekday:"long",day:"numeric",month:"long"}).format(C),r=R(new Date);return c(C)===c(r)?`${V("calendar.today")}, ${L}`:c(C)===c(g(r,1))?`${V("calendar.tomorrow")}, ${L}`:L}get language(){return this.store.hass?.language??"de"}row(C,V,L=!1){let r=this.t,M=C.memberIds.map(p=>this.store.member(p)).filter(p=>p!==void 0),i=C.holiday?void 0:M[0]?o1(M[0].color):void 0,o=M2(C,this.now)&&c(V)===c(this.now),d=this.store.calendarSources().find(p=>p.entityId===C.entityId),n=["event",C.own?"":"event--feed",C.holiday?"event--holiday":"",o?"event--now":"",L?"event--compact":""].filter(Boolean).join(" ");return t`<li>
-      <button
-        type="button"
-        class=${n}
-        style=${i?`--event-color:${i}`:""}
-        @click=${()=>C.own?this.editing={occurrence:C}:this.showing=C}
-      >
-        <span class="event__time">${o?t`<span class="event__now">${r("calendar.now")}</span>`:R1(C,V,r,this.language)}</span>
-        <span class="event__main">
-          <span class="event__title">${C.title}</span>
-          ${!L&&C.location?t`<span class="event__meta">${s(J1)} ${C.location}</span>`:a}
-          ${!L&&!C.own&&d&&!d.memberId&&!C.holiday?t`<span class="event__calendar">${d.name}</span>`:a}
-        </span>
-        ${!L&&M.length?t`<span class="event__people">${M.slice(0,3).map(p=>t`<fp-avatar .member=${p} size="xs"></fp-avatar>`)}</span>`:a}
-      </button>
-    </li>`}dayList(C,V,L=!1){return V.length?t`<ul class="event-list">${V1(V,r=>r.key,r=>this.row(r,C,L))}</ul>`:t`<p class="help-text">${this.t("calendar.empty_day")}</p>`}nav(C,V,L,r,M){let i=this.t;return t`<div class="week-nav">
-      <button type="button" class="icon-btn" aria-label=${i("calendar.prev")} @click=${V}>${s(P1)}</button>
-      <div class="week-nav__label">
-        <strong>${C}</strong>
-        ${r?a:t`<button type="button" class="link-btn" @click=${M}>${i("calendar.back_today")}</button>`}
-      </div>
-      <button type="button" class="icon-btn" aria-label=${i("calendar.next")} @click=${L}>${s(j)}</button>
-    </div>`}listView(C){let V=this.t,L=R(new Date),r=c(L),M=r2(C,L,this.listDays).filter(i=>i.date===r||i.items.length>0);return t`<div class="stack stack--wide">
-      ${M.map(i=>t`<section class="group"><h2 class="group__title">${this.dayTitle(i.day)}</h2>${this.dayList(i.day,i.items)}</section>`)}
-      ${M.length===1&&M[0].items.length===0&&!this.store.calendar?.loading?t`<p class="help-text">${V("calendar.empty_list")}</p>`:a}
-      <button type="button" class="btn btn--quiet" @click=${()=>this.listDays+=y5}>${V("calendar.more")}</button>
-    </div>`}weekView(C,V){let L=this.t,r=c(new Date),M=L("calendar.week_of",{date:new Intl.DateTimeFormat(this.language,{day:"numeric",month:"long"}).format(this.weekStart)});return t`<div class="stack">
-      ${this.nav(M,()=>this.weekStart=g(this.weekStart,-7),()=>this.weekStart=g(this.weekStart,7),c(this.weekStart)===c(X(new Date)),()=>this.weekStart=X(new Date))}
-      <div class=${V?"week-columns":"stack stack--wide"}>
-        ${r2(C,this.weekStart,7).map(i=>t`<section class="week-col ${i.date===r?"week-col--today":""}">
-            <header class="week-col__head">
-              <h2 class="group__title">
-                ${V?new Intl.DateTimeFormat(this.language,{weekday:"short",day:"numeric"}).format(i.day):this.dayTitle(i.day)}
-              </h2>
-              ${V?t`<button type="button" class="icon-btn icon-btn--small" aria-label=${L("calendar.new")} @click=${()=>this.editing={date:i.date}}>
-                    ${s(B)}
-                  </button>`:a}
-            </header>
-            ${this.dayList(i.day,i.items,V)}
-          </section>`)}
-      </div>
-    </div>`}monthView(C){let V=this.t,L=this.month,r=c(new Date),M=X(L),i=Array.from({length:42},(p,m)=>g(M,m)),o=i.slice(0,7).map(p=>new Intl.DateTimeFormat(this.language,{weekday:"short"}).format(p)),d=p=>{let m=this.store.member(p.memberIds[0]);return m&&!p.holiday?`--event-color:${o1(m.color)}`:""},n=$(this.selected);return t`<div class="stack">
-      ${this.nav(new Intl.DateTimeFormat(this.language,{month:"long",year:"numeric"}).format(L),()=>this.month=new Date(L.getFullYear(),L.getMonth()-1,1),()=>this.month=new Date(L.getFullYear(),L.getMonth()+1,1),c(L)===c(L2(new Date)),()=>{this.month=L2(new Date),this.selected=r})}
-      <div class="month" role="grid" aria-label=${new Intl.DateTimeFormat(this.language,{month:"long",year:"numeric"}).format(L)}>
-        ${o.map(p=>t`<div class="month__weekday" role="columnheader">${p}</div>`)}
-        ${i.map(p=>{let m=c(p),x=u1(C.filter(v=>Z1(v,p))),h=["month__day",x.some(v=>v.holiday)?"month__day--holiday":"",p.getMonth()!==L.getMonth()?"month__day--outside":"",m===r?"month__day--today":"",m===this.selected?"month__day--selected":""].filter(Boolean).join(" "),u=`${new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(p)}: ${x.length?x.map(v=>v.title).join(", "):V("calendar.empty_day")}`;return t`<button type="button" role="gridcell" class=${h} aria-pressed=${m===this.selected?"true":"false"} aria-label=${u} @click=${()=>this.selected=m}>
-            <span class="month__number">${p.getDate()}</span>
-            <span class="month__bars" aria-hidden="true">
-              ${x.slice(0,R2).map(v=>t`<span class="month__bar ${v.holiday?"month__bar--holiday":""}" style=${d(v)}>${v.title}</span>`)}
-              ${x.length>R2?t`<span class="month__more">+${x.length-R2}</span>`:a}
-            </span>
-          </button>`})}
-      </div>
-      <section class="group">
-        <h2 class="group__title">${this.dayTitle(n)}</h2>
-        ${this.dayList(n,r2(C,n,1)[0].items)}
-      </section>
-    </div>`}detailSheet(){let C=this.showing;if(!C)return a;let V=this.t,L=this.store.calendarSources().find(i=>i.entityId===C.entityId),r=R(C.start),M=new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(C.start);return t`<fp-sheet .heading=${C.title} .closeLabel=${V("common.close")} @closed=${()=>this.showing=void 0}>
-      <div class="detail">
-        <p class="detail__line">${s(Y1)}<span>${M}, ${R1(C,r,V,this.language)}</span></p>
-        ${C.location?t`<p class="detail__line">${s(J1)}<span class="detail__text">${C.location}</span></p>`:a}
-        ${C.description?t`<p class="detail__text">${C.description}</p>`:a}
-        <p class="help-text">${V("calendar.read_only",{name:L?.name??C.entityId})}</p>
-      </div>
-    </fp-sheet>`}render(){let C=this.t,V=this.store,L=this.occurrences,r=this.wide,M=V.calendar,i=V.data?.family.calendars.length??0,o=(M?.failed??[]).map(d=>V.calendarSources().find(n=>n.entityId===d)?.name??d);return t`
-      <div class="stack stack--wide">
-        <header class="page-head">
-          <h1>${C("calendar.title")}</h1>
-          <div class="head-actions">
-            ${V.canManage?t`<button type="button" class="icon-btn" aria-label=${C("calendar.calendars")} @click=${()=>this.choosing=!0}>
-                  ${s(Y1)}
-                </button>`:a}
-            <button type="button" class="icon-btn icon-btn--primary" aria-label=${C("calendar.new")} @click=${()=>this.editing={date:this.view==="month"?this.selected:void 0}}>
-              ${s(B)}
-            </button>
-          </div>
-        </header>
-
-        ${i===0&&V.canManage?t`<div class="notice hint">
-              <p>${C("calendar.setup_hint")}</p>
-              <button type="button" class="btn btn--small" @click=${()=>this.choosing=!0}>${C("calendar.setup")}</button>
-            </div>`:a}
-
-        <div class="family-row family-row--compact" role="group" aria-label=${C("calendar.field.who")}>
-          <button type="button" class="family-row__btn" aria-pressed=${this.filter===S1?"true":"false"} @click=${()=>this.filter=S1}>
-            <span class="everyone-icon everyone-icon--small ${this.filter===S1?"everyone-icon--active":""}" aria-hidden="true">${s(h2)}</span>
-            <span>${C("calendar.filter_all")}</span>
-          </button>
-          ${V.members.map(d=>t`<button type="button" class="family-row__btn" aria-pressed=${this.filter===d.id?"true":"false"} @click=${()=>this.filter=d.id}>
-              <fp-avatar .member=${d} size="m" ?active=${this.filter===d.id}></fp-avatar>
-              <span>${d.name}</span>
-            </button>`)}
-        </div>
-
-        <div class="segments" role="radiogroup" aria-label=${C("calendar.title")}>
-          ${["list","week","month"].map(d=>t`<label class="segment">
-              <input type="radio" name="calendar-view" .checked=${this.view===d} @change=${()=>this.setView(d)} />
-              <span>${C(`calendar.view.${d}`)}</span>
-            </label>`)}
-        </div>
-
-        ${V.error?t`<div class="notice notice--error" role="alert">
-              <p>${C("calendar.error")} (${V.error})</p>
-              <button type="button" class="btn btn--small" @click=${()=>V.dismissError()}>${C("common.ok")}</button>
-            </div>`:a}
-        ${o.length?t`<p class="help-text" role="status">${C("calendar.failed",{names:o.join(", ")})}</p>`:a}
-        ${M?.loading&&!M.items.length?t`<p class="help-text" role="status">${C("calendar.loading")}</p>`:a}
-
-        ${this.view==="list"?this.listView(L):this.view==="week"?this.weekView(L,r):this.monthView(L)}
-      </div>
-      ${this.editing?t`<fp-event-editor
-            .store=${V}
-            .t=${C}
-            .occurrence=${this.editing.occurrence}
-            .date=${this.editing.date}
-            .memberId=${this.filter===S1?null:this.filter}
-            @closed=${()=>this.editing=void 0}
-          ></fp-event-editor>`:a}
-      ${this.choosing?t`<fp-calendar-settings .store=${V} .t=${C} @closed=${()=>this.choosing=!1}></fp-calendar-settings>`:a}
-      ${this.detailSheet()}
-    `}};w.styles=[b,D,Z`
-      :host { display: block; }
-      .head-actions { display: flex; gap: var(--sp-2); }
-      .hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
-    `],A([S({type:Boolean})],w.prototype,"wide",2),A([l()],w.prototype,"view",2),A([l()],w.prototype,"filter",2),A([l()],w.prototype,"listDays",2),A([l()],w.prototype,"weekStart",2),A([l()],w.prototype,"month",2),A([l()],w.prototype,"selected",2),A([l()],w.prototype,"editing",2),A([l()],w.prototype,"showing",2),A([l()],w.prototype,"choosing",2),A([l()],w.prototype,"now",2);var v3=()=>{let e=new Date;return e.setHours(e.getHours()+1,0,0,0),e},O=class extends y{constructor(){super(...arguments);this.memberId=null;this.summary="";this.allDay=!1;this.day="";this.lastDay="";this.from="";this.to="";this.repeat="none";this.until="";this.who=[];this.location="";this.notes="";this.scope="one";this.busy=!1;this.input=C=>V=>C(V.target.value)}connectedCallback(){super.connectedCallback();let C=this.occurrence,V=C?this.store.event(C.uid):void 0,L,r;if(C)L=C.start,r=C.end;else{if(L=v3(),this.date){let M=$(this.date);M.setHours(L.getHours(),0,0,0),L=M}r=new Date(L.getTime()+36e5)}this.summary=C?.title??"",this.allDay=C?.allDay??!1,this.day=c(L),this.lastDay=c(C?.allDay?g(r,-1):L),this.from=F2(L),this.to=F2(r),this.repeat=V?.repeat??"none",this.until=V?.until??"",this.who=V?.member_ids??(this.memberId?[this.memberId]:[]),this.location=V?.location??"",this.notes=V?.notes??"",this.scope=C?.recurrenceId?"one":"all"}get series(){return this.store.event(this.occurrence?.uid??null)}range(){if(this.allDay){let L=this.lastDay&&this.lastDay>=this.day?this.lastDay:this.day,r=c(g($(L),1));return{start:this.day,end:r,startDate:$(this.day),endDate:$(r)}}let C=e2(this.day,this.from),V=e2(this.day,this.to);return V<C&&(V=g(V,1)),{start:F1(C),end:F1(V),startDate:C,endDate:V}}close(){this.renderRoot.querySelector("fp-sheet")?.close()}async save(C){if(C.preventDefault(),!this.summary.trim()||!this.day)return;let{start:V,end:L}=this.range(),r=this.occurrence,M=r?.recurrenceId&&this.scope==="one"?"none":this.repeat,i={title:this.summary.trim(),start:V,end:L,repeat:M,until:M!=="none"&&this.until?this.until:null,member_ids:this.who,location:this.location.trim()||null,notes:this.notes.trim()||null};this.busy=!0;try{if(r?.uid&&r.recurrenceId&&this.scope!=="all")await this.store.saveEvent(i,{id:r.uid,occurrence:r.recurrenceId,scope:this.scope});else if(r?.uid&&r.recurrenceId&&this.scope==="all"){let o=this.series,{startDate:d,endDate:n}=this.range(),p=n.getTime()-d.getTime(),m=V,x=L;if(o){let h=o.start.slice(0,10);if(this.allDay)m=h,x=c(new Date($(h).getTime()+p));else{let u=e2(h,this.from);m=F1(u),x=F1(new Date(u.getTime()+p))}}await this.store.saveEvent({...i,start:m,end:x},{id:r.uid})}else await this.store.saveEvent(i,r?.uid?{id:r.uid}:void 0);this.close()}catch{}finally{this.busy=!1}}async deleteEvent(){let C=this.occurrence;if(!C?.uid)return;let V=C.recurrenceId?this.scope:"all",L=this.t(`calendar.scope.${V}`),r=C.recurrenceId?this.t("calendar.delete_confirm_scope",{title:C.title,scope:L}):this.t("calendar.delete_confirm",{title:C.title});if(confirm(r))try{await this.store.deleteEvent(C.uid,C.recurrenceId,V),this.close()}catch{}}render(){let C=this.t,V=this.occurrence,L=!!V?.recurrenceId,{startDate:r,endDate:M}=this.range(),i=this.summary.trim()&&this.day&&M>=r,o=!L||this.scope!=="one",d=n=>this.who=this.who.includes(n)?this.who.filter(p=>p!==n):[...this.who,n];return t`<fp-sheet .heading=${C(V?"calendar.edit":"calendar.new")} .closeLabel=${C("common.close")}>
-      <form class="stack" @submit=${this.save}>
-        ${L?t`<fieldset class="field">
-              <legend class="field__label">${C("calendar.scope")}</legend>
-              <div class="segments segments--wrap">
-                ${["one","future","all"].map(n=>t`<label class="segment">
-                    <input type="radio" name="scope" .checked=${this.scope===n} @change=${()=>this.scope=n} />
-                    <span>${C(`calendar.scope.${n}`)}</span>
-                  </label>`)}
-              </div>
-            </fieldset>`:a}
-
-        <label class="field">
-          <span class="field__label">${C("calendar.field.title")}</span>
-          <input class="input" .value=${this.summary} maxlength="120" required placeholder=${C("calendar.field.title_example")} @input=${this.input(n=>this.summary=n)} />
-        </label>
-
-        <div class="segments" role="radiogroup" aria-label=${C("calendar.field.all_day")}>
-          ${[!1,!0].map(n=>t`<label class="segment">
-              <input type="radio" name="all-day" .checked=${this.allDay===n} @change=${()=>this.allDay=n} />
-              <span>${n?C("calendar.field.all_day"):`${C("calendar.field.from_time")} – ${C("calendar.field.to_time")}`}</span>
-            </label>`)}
-        </div>
-
-        ${this.allDay?t`<div class="field-row field-row--even">
-              <label class="field">
-                <span class="field__label">${C("calendar.field.start_date")}</span>
-                <input
-                  class="input"
-                  type="date"
-                  required
-                  .value=${this.day}
-                  @input=${this.input(n=>{this.day=n,this.lastDay<n&&(this.lastDay=n)})}
-                />
-              </label>
-              <label class="field">
-                <span class="field__label">${C("calendar.field.end_date")}</span>
-                <input class="input" type="date" required min=${this.day} .value=${this.lastDay} @input=${this.input(n=>this.lastDay=n)} />
-              </label>
-            </div>`:t`<label class="field">
-                <span class="field__label">${C("calendar.field.date")}</span>
-                <input class="input" type="date" required .value=${this.day} @input=${this.input(n=>this.day=n)} />
-              </label>
-              <div class="field-row field-row--even">
-                <label class="field">
-                  <span class="field__label">${C("calendar.field.from_time")}</span>
-                  <input class="input" type="time" required step="300" .value=${this.from} @input=${this.input(n=>this.from=n)} />
-                </label>
-                <label class="field">
-                  <span class="field__label">${C("calendar.field.to_time")}</span>
-                  <input class="input" type="time" required step="300" .value=${this.to} @input=${this.input(n=>this.to=n)} />
-                </label>
-              </div>`}
-
-        ${o?t`<fieldset class="field">
-                <legend class="field__label">${C("calendar.field.repeat")}</legend>
-                <div class="segments segments--wrap">
-                  ${b5.map(n=>t`<label class="segment">
-                      <input type="radio" name="repeat" .checked=${this.repeat===n} @change=${()=>this.repeat=n} />
-                      <span>${C(`calendar.repeat.${n}`)}</span>
-                    </label>`)}
-                </div>
-              </fieldset>
-              ${this.repeat!=="none"?t`<label class="field">
-                    <span class="field__label">${C("calendar.field.until")}</span>
-                    <input class="input input--short" type="date" min=${this.day} .value=${this.until} @input=${this.input(n=>this.until=n)} />
-                  </label>`:a}`:a}
-
-        <fieldset class="field">
-          <legend class="field__label">${C("calendar.field.who")}</legend>
-          <p class="help-text">${C("calendar.field.who_help")}</p>
-          <div class="member-picker">
-            ${this.store.members.map(n=>t`<button type="button" class="member-pick" aria-pressed=${this.who.includes(n.id)?"true":"false"} @click=${()=>d(n.id)}>
-                <fp-avatar .member=${n} size="m" ?active=${this.who.includes(n.id)}></fp-avatar>
-                <span>${n.name}</span>
-              </button>`)}
-          </div>
-        </fieldset>
-
-        <label class="field">
-          <span class="field__label">${C("calendar.field.location")}</span>
-          <input class="input" .value=${this.location} maxlength="200" @input=${this.input(n=>this.location=n)} />
-        </label>
-        <label class="field">
-          <span class="field__label">${C("calendar.field.notes")}</span>
-          <textarea class="input textarea" rows="3" maxlength="2000" .value=${this.notes} @input=${this.input(n=>this.notes=n)}></textarea>
-        </label>
-
-        ${this.summary.trim()&&M<r?t`<p class="error-text" role="alert">${C("calendar.error_end")}</p>`:a}
-        ${this.store.error?t`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:a}
-        <button class="btn btn--primary" ?disabled=${!i||this.busy}>${C("calendar.save")}</button>
-        ${V?t`<button type="button" class="btn btn--danger" @click=${this.deleteEvent}>${s(U)} ${C("calendar.delete")}</button>`:a}
-      </form>
-    </fp-sheet>`}};O.styles=[b,D,Z`
-      :host { display: contents; }
-    `],A([S({attribute:!1})],O.prototype,"occurrence",2),A([S({attribute:!1})],O.prototype,"date",2),A([S({attribute:!1})],O.prototype,"memberId",2),A([l()],O.prototype,"summary",2),A([l()],O.prototype,"allDay",2),A([l()],O.prototype,"day",2),A([l()],O.prototype,"lastDay",2),A([l()],O.prototype,"from",2),A([l()],O.prototype,"to",2),A([l()],O.prototype,"repeat",2),A([l()],O.prototype,"until",2),A([l()],O.prototype,"who",2),A([l()],O.prototype,"location",2),A([l()],O.prototype,"notes",2),A([l()],O.prototype,"scope",2),A([l()],O.prototype,"busy",2);var t2=C2(class extends x1{constructor(){super(...arguments),this.key=a}render(e,H){return this.key=e,H}update(e,[H,C]){return H!==this.key&&(H2(e),this.key=H),C}});var D2={"tab.today":"Heute","tab.calendar":"Kalender","tab.meals":"Essen","tab.shopping":"Einkauf","tab.chores":"Aufgaben","profile.name":"Name","profile.avatar":"Tier","profile.color":"Farbe","profile.role":"Rolle","role.child":"Kind","role.adult":"Erwachsen","switcher.title":"Wer bist du?","switcher.you":"Du","family.title":"Familie","family.members":"Mitglieder","family.add_profile":"Profil hinzufügen","family.new_profile":"Neues Profil","family.edit_profile":"Profil bearbeiten","family.save":"Speichern","family.create":"Anlegen","family.delete":"Profil löschen","family.delete_confirm":"{name} wirklich löschen?","family.switch_profile":"Profil wechseln","shopping.title":"Einkauf","shopping.open_count":"{n} offen","shopping.input":"Was fehlt?","shopping.input_help":"Mit Menge: „2 l Milch“ oder „Milch 2 l“","shopping.add":"Hinzufügen","shopping.frequent":"Oft gekauft","shopping.matching":"Vorschläge","shopping.empty_title":"Die Liste ist leer","shopping.empty_text":"Schreib oben, was fehlt, oder tippe auf einen Vorschlag.","shopping.check":"{name} abhaken","shopping.uncheck":"{name} zurück auf die Liste","shopping.in_trolley":"Im Wagen","shopping.clear_checked":"Aus der Liste entfernen","shopping.share":"Liste teilen","shopping.copied":"Liste kopiert","shopping.edit":"Artikel bearbeiten","shopping.name":"Artikel","shopping.quantity":"Menge","shopping.quantity_example":"z. B. 2 l oder 500 g","shopping.category":"Wo im Laden?","shopping.save":"Speichern","shopping.delete":"Artikel löschen","shopping.forget":"Nicht mehr vorschlagen","shopping.error":"Die Änderung wurde nicht gespeichert. Die Liste zeigt wieder den gespeicherten Stand.","shopping.added_by":"von {name}","category.produce":"Obst & Gemüse","category.bakery":"Brot & Backwaren","category.dairy":"Milch, Käse & Eier","category.meat_fish":"Fleisch & Fisch","category.pantry":"Vorrat","category.frozen":"Tiefkühl","category.sweets":"Süßes & Snacks","category.drinks":"Getränke","category.toiletries":"Drogerie","category.household":"Haushalt","category.other":"Sonstiges","common.loading":"Wird geladen …","common.close":"Schließen","common.cancel":"Abbrechen","common.ok":"OK","role.adult_linked":"Erwachsen, angemeldet als {user}","role.adult_account":"Erwachsen, mit eigenem Benutzer","family.user":"Home-Assistant-Benutzer","family.user_none":"Kein Benutzer","family.user_help":"Mit verknüpftem Benutzer öffnet sich der Familienplaner direkt mit diesem Profil, und es darf die Familie verwalten. Kinder und das Wandtablet brauchen keinen.","family.name":"Name der Familie","family.rename":"Familie umbenennen","family.manage_hint":"Profile anlegen und ändern dürfen Erwachsene mit eigenem Home-Assistant-Benutzer.","family.error":"Das hat nicht geklappt: {message}","onboarding.title":"Willkommen im Familienplaner","onboarding.text":"Leg zuerst dein eigenes Profil an. Danach fügst du die anderen hinzu, auch Kinder ohne eigenen Benutzer.","onboarding.create":"Mein Profil anlegen","onboarding.wait_title":"Noch kein Erwachsener eingerichtet","onboarding.wait_text":"Ein Erwachsener muss den Familienplaner einmal mit seinem eigenen Benutzer öffnen und sein Profil anlegen.","switcher.pick":"Wer benutzt gerade dieses Gerät?","common.error":"Keine Verbindung zum Familienplaner: {message}","common.retry":"Neu laden","soon.title":"Kommt bald","soon.text":"{area} ziehen gerade in Home Assistant um. Bis dahin ist hier noch nichts zu sehen.","soon.text_one":"{area} zieht gerade in Home Assistant um. Bis dahin ist hier noch nichts zu sehen.","tab.family":"Familie","nav.label":"Bereiche","nav.menu":"Menü","shopping.assist_hint":"Auch per Sprache: „Setz Milch auf die Einkaufsliste“","calendar.title":"Kalender","calendar.new":"Neuer Termin","calendar.edit":"Termin bearbeiten","calendar.view.list":"Liste","calendar.view.week":"Woche","calendar.view.month":"Monat","calendar.all_day":"Ganztägig","calendar.from":"ab {time}","calendar.until":"bis {time}","calendar.today":"Heute","calendar.tomorrow":"Morgen","calendar.now":"Jetzt","calendar.empty_day":"Keine Termine.","calendar.empty_list":"In den nächsten Tagen steht nichts an.","calendar.more":"Weitere 30 Tage anzeigen","calendar.prev":"Zurück","calendar.next":"Weiter","calendar.back_today":"Zu heute","calendar.week_of":"Woche ab {date}","calendar.whole_family":"Ganze Familie","calendar.field.title":"Was?","calendar.field.title_example":"z. B. Fußballtraining","calendar.field.all_day":"Ganztägig","calendar.field.date":"Datum","calendar.field.start_date":"Erster Tag","calendar.field.end_date":"Letzter Tag","calendar.field.from_time":"Von","calendar.field.to_time":"Bis","calendar.field.repeat":"Wiederholen","calendar.repeat.none":"Nie","calendar.repeat.daily":"Täglich","calendar.repeat.weekly":"Wöchentlich","calendar.repeat.monthly":"Monatlich","calendar.repeat.yearly":"Jährlich","calendar.field.until":"Wiederholen bis (optional)","calendar.field.who":"Wer ist dabei?","calendar.field.who_help":"Niemand ausgewählt heißt: die ganze Familie.","calendar.field.location":"Ort (optional)","calendar.field.notes":"Notiz (optional)","calendar.save":"Termin speichern","calendar.delete":"Termin löschen","calendar.delete_confirm":"„{title}“ wirklich löschen?","calendar.error_end":"Das Ende liegt vor dem Beginn.","calendar.error":"Die Änderung wurde nicht gespeichert. Der Kalender zeigt wieder den gespeicherten Stand.","calendar.filter_all":"Alle","calendar.calendars":"Kalender auswählen","calendar.calendars_text":"Welche Kalender aus Home Assistant der Familienplaner zeigt, und wem sie gehören. Neue Termine landen im eigenen Kalender des Familienplaners.","calendar.calendars_none":"Noch keine Kalender in Home Assistant. Kalender von iCloud, Google oder anderen Diensten bindet ihr unter Einstellungen → Geräte & Dienste ein.","calendar.calendar_person":"Gehört zu","calendar.calendar_family":"Ganze Familie","calendar.calendar_holidays":"Als Feiertage zeigen","calendar.own":"Familienplaner","calendar.save_calendars":"Übernehmen","calendar.setup_hint":"Zeig hier auch eure Kalender aus Home Assistant an, zum Beispiel iCloud oder Feiertage.","calendar.setup":"Kalender auswählen","calendar.failed":"Nicht lesbar: {names}","calendar.loading":"Termine werden geladen …","calendar.read_only":"Aus dem Kalender „{name}“. Ändern geht in der App, zu der dieser Kalender gehört.","calendar.details":"Termin","calendar.scope":"Welche Termine?","calendar.scope.one":"Nur dieser","calendar.scope.future":"Dieser und alle folgenden","calendar.scope.all":"Alle","calendar.delete_confirm_scope":"„{title}“ löschen ({scope})?","calendar.repeats":"Wiederholt sich","greeting.morning":"Guten Morgen, {name}","greeting.day":"Hallo, {name}","greeting.evening":"Guten Abend, {name}","greeting.anonymous":"Hallo!","home.today":"Heute","home.nothing_today":"Heute ist noch nichts geplant.","home.shopping":"Einkaufsliste","home.list_empty":"Nichts offen.","home.to_list":"Zur Liste","home.weather_range":"Heute {min}° bis {max}°","home.events_count":"{n} Termine","home.to_calendar":"Zum Kalender","home.tomorrow":"Morgen","home.nothing_tomorrow":"Morgen ist noch nichts geplant.","meals.title":"Essen","meals.view.plan":"Wochenplan","meals.view.recipes":"Rezepte","plan.week_of":"Woche ab {date}","plan.prev_week":"Vorherige Woche","plan.next_week":"Nächste Woche","plan.this_week":"Diese Woche","plan.today":"Heute","plan.slot.lunch":"Mittag","plan.slot.dinner":"Abend","plan.plan_slot":"{slot} planen","plan.sheet_title":"{day}, {slot}","plan.pick_recipe":"Rezept wählen","plan.search":"Rezept suchen","plan.free_text":"Oder ohne Rezept","plan.free_text_example":"z. B. Reste oder Pizza","plan.servings":"Portionen","plan.save":"Eintragen","plan.remove":"Aus dem Plan nehmen","plan.show_recipe":"Rezept ansehen","plan.no_recipes":"Noch keine Rezepte – schreib einfach auf, was es gibt.","plan.week_to_shopping":"Zutaten der Woche auf die Einkaufsliste","recipes.search":"Rezept suchen","recipes.new":"Neues Rezept","recipes.empty_title":"Noch keine Rezepte","recipes.empty_text":"Leg euer erstes Lieblingsrezept an.","recipes.none_found":"Kein Rezept passt zu „{query}“.","recipes.minutes":"{n} Min.","recipes.servings_count":"{n} Portionen","recipes.ingredients":"Zutaten","recipes.steps":"Zubereitung","recipes.source":"Originalrezept öffnen","recipes.fewer":"Weniger Portionen","recipes.more":"Mehr Portionen","recipes.to_shopping":"Auf die Einkaufsliste","recipes.edit":"Bearbeiten","recipes.edit_title":"Rezept bearbeiten","recipes.delete":"Rezept löschen","recipes.delete_confirm":"„{title}“ wirklich löschen? Im Wochenplan bleibt nur der Name stehen.","recipes.field.title":"Name","recipes.field.emoji":"Bild","recipes.field.servings":"Portionen","recipes.field.minutes":"Zeit in Minuten","recipes.field.ingredients":"Zutaten","recipes.field.ingredients_help":"Eine Zutat pro Zeile, z. B. „200 g Mehl“ oder „1 Prise Salz“.","recipes.field.steps":"Zubereitung","recipes.field.steps_help":"Ein Schritt pro Zeile.","recipes.field.source":"Link zum Original (optional)","recipes.save":"Rezept speichern","recipes.error":"Das Rezept wurde nicht gespeichert. Versuche es noch einmal.","to_shopping.title":"Auf die Einkaufsliste","to_shopping.text":"Was ihr schon im Haus habt, hakt ihr aus.","to_shopping.already":"steht schon drauf","to_shopping.submit":"{n} Zutaten hinzufügen","to_shopping.nothing":"Ab heute ist diese Woche kein Essen mit Rezept geplant.","to_shopping.done":"{n} Zutaten stehen jetzt auf der Einkaufsliste.","recipes.import.label":"Rezept aus dem Internet übernehmen","recipes.import.placeholder":"Link einfügen, z. B. von Chefkoch","recipes.import.submit":"Übernehmen","recipes.import.busy":"Wird gelesen …","recipes.import.done":"Übernommen. Prüf kurz die Zutaten und speichere dann.","recipes.import.error.no_recipe":"Auf dieser Seite steht kein Rezept, das wir lesen können.","recipes.import.error.bad_url":"Dieser Link funktioniert nicht. Kopiere die Adresse der Rezeptseite.","recipes.import.error.fetch_failed":"Die Seite war nicht erreichbar. Versuche es später noch einmal.","recipes.favorite_add":"Als Lieblingsrezept markieren","recipes.favorite_remove":"Kein Lieblingsrezept mehr","recipes.filter.all":"Alle","recipes.filter.favorites":"Lieblinge","recipes.no_favorites":"Noch keine Lieblingsrezepte. Tippe in einem Rezept auf das Herz.","plan.last_planned":"Zuletzt am {date}","plan.never_planned":"Noch nie geplant","plan.missing":"{n} nicht auf der Liste","plan.all_on_list":"Alles auf der Liste","plan.add_missing":"Fehlende Zutaten auf die Liste","plan.copy_last_week":"Letzte Woche übernehmen","plan.copied":"{n} Essen aus der Vorwoche übernommen.","plan.copy_nothing":"Aus der Vorwoche passt nichts in freie Tage ab heute.","recipes.import.error.not_public":"Dieser Link führt nicht zu einer öffentlichen Seite im Internet.","recipes.import.error.too_large":"Diese Seite ist zu groß zum Lesen.","home.meals":"Essen heute","home.no_meals":"Heute ist noch kein Essen geplant.","home.to_meals":"Zum Wochenplan"},x3={"tab.today":"Today","tab.calendar":"Calendar","tab.meals":"Meals","tab.shopping":"Shopping","tab.chores":"Chores","profile.name":"Name","profile.avatar":"Animal","profile.color":"Colour","profile.role":"Role","role.child":"Child","role.adult":"Adult","switcher.title":"Who are you?","switcher.you":"You","family.title":"Family","family.members":"Members","family.add_profile":"Add profile","family.new_profile":"New profile","family.edit_profile":"Edit profile","family.save":"Save","family.create":"Add","family.delete":"Delete profile","family.delete_confirm":"Really delete {name}?","family.switch_profile":"Switch profile","shopping.title":"Shopping","shopping.open_count":"{n} to get","shopping.input":"What do we need?","shopping.input_help":"With amount: “2 l milk” or “milk 2 l”","shopping.add":"Add","shopping.frequent":"Often bought","shopping.matching":"Suggestions","shopping.empty_title":"The list is empty","shopping.empty_text":"Type what you need above or tap a suggestion.","shopping.check":"Tick off {name}","shopping.uncheck":"Put {name} back on the list","shopping.in_trolley":"In the trolley","shopping.clear_checked":"Remove from list","shopping.share":"Share list","shopping.copied":"List copied","shopping.edit":"Edit item","shopping.name":"Item","shopping.quantity":"Amount","shopping.quantity_example":"e.g. 2 l or 500 g","shopping.category":"Where in the shop?","shopping.save":"Save","shopping.delete":"Delete item","shopping.forget":"Stop suggesting this","shopping.error":"The change wasn’t saved. The list shows the saved state again.","shopping.added_by":"by {name}","category.produce":"Fruit & veg","category.bakery":"Bread & bakery","category.dairy":"Dairy & eggs","category.meat_fish":"Meat & fish","category.pantry":"Pantry","category.frozen":"Frozen","category.sweets":"Sweets & snacks","category.drinks":"Drinks","category.toiletries":"Toiletries","category.household":"Household","category.other":"Other","common.loading":"Loading …","common.close":"Close","common.cancel":"Cancel","common.ok":"OK","role.adult_linked":"Adult, signed in as {user}","role.adult_account":"Adult, with own user","family.user":"Home Assistant user","family.user_none":"No user","family.user_help":"With a linked user the family planner opens straight with this profile, and the profile may manage the family. Children and the wall tablet don’t need one.","family.name":"Family name","family.rename":"Rename family","family.manage_hint":"Adults with their own Home Assistant user can add and change profiles.","family.error":"That didn’t work: {message}","onboarding.title":"Welcome to the family planner","onboarding.text":"First create your own profile. Then add the others, children without their own user too.","onboarding.create":"Create my profile","onboarding.wait_title":"No adult set up yet","onboarding.wait_text":"An adult has to open the family planner once with their own user and create their profile.","switcher.pick":"Who is using this device right now?","common.error":"No connection to the family planner: {message}","common.retry":"Reload","soon.title":"Coming soon","soon.text":"{area} are moving into Home Assistant. Until then there’s nothing to see here.","soon.text_one":"{area} is moving into Home Assistant. Until then there’s nothing to see here.","tab.family":"Family","nav.label":"Sections","nav.menu":"Menu","shopping.assist_hint":"Also by voice: “Add milk to the shopping list”","calendar.title":"Calendar","calendar.new":"New event","calendar.edit":"Edit event","calendar.view.list":"List","calendar.view.week":"Week","calendar.view.month":"Month","calendar.all_day":"All day","calendar.from":"from {time}","calendar.until":"until {time}","calendar.today":"Today","calendar.tomorrow":"Tomorrow","calendar.now":"Now","calendar.empty_day":"No events.","calendar.empty_list":"Nothing coming up.","calendar.more":"Show 30 more days","calendar.prev":"Back","calendar.next":"Next","calendar.back_today":"Back to today","calendar.week_of":"Week from {date}","calendar.whole_family":"Whole family","calendar.field.title":"What?","calendar.field.title_example":"e.g. football practice","calendar.field.all_day":"All day","calendar.field.date":"Date","calendar.field.start_date":"First day","calendar.field.end_date":"Last day","calendar.field.from_time":"From","calendar.field.to_time":"To","calendar.field.repeat":"Repeat","calendar.repeat.none":"Never","calendar.repeat.daily":"Daily","calendar.repeat.weekly":"Weekly","calendar.repeat.monthly":"Monthly","calendar.repeat.yearly":"Yearly","calendar.field.until":"Repeat until (optional)","calendar.field.who":"Who’s involved?","calendar.field.who_help":"Nobody selected means: the whole family.","calendar.field.location":"Place (optional)","calendar.field.notes":"Note (optional)","calendar.save":"Save event","calendar.delete":"Delete event","calendar.delete_confirm":"Really delete “{title}”?","calendar.error_end":"The end is before the start.","calendar.error":"The change wasn’t saved. The calendar shows the saved state again.","calendar.filter_all":"Everyone","calendar.calendars":"Choose calendars","calendar.calendars_text":"Which Home Assistant calendars the family planner shows, and whose they are. New events go to the family planner’s own calendar.","calendar.calendars_none":"No calendars in Home Assistant yet. Add iCloud, Google or other calendars under Settings → Devices & services.","calendar.calendar_person":"Belongs to","calendar.calendar_family":"Whole family","calendar.calendar_holidays":"Show as holidays","calendar.own":"Family planner","calendar.save_calendars":"Apply","calendar.setup_hint":"Also show your Home Assistant calendars here, for example iCloud or public holidays.","calendar.setup":"Choose calendars","calendar.failed":"Couldn’t read: {names}","calendar.loading":"Loading events …","calendar.read_only":"From the calendar “{name}”. Change it in the app this calendar belongs to.","calendar.details":"Event","calendar.scope":"Which events?","calendar.scope.one":"Only this one","calendar.scope.future":"This and all following","calendar.scope.all":"All","calendar.delete_confirm_scope":"Delete “{title}” ({scope})?","calendar.repeats":"Repeats","greeting.morning":"Good morning, {name}","greeting.day":"Hi, {name}","greeting.evening":"Good evening, {name}","greeting.anonymous":"Hello!","home.today":"Today","home.nothing_today":"Nothing planned yet today.","home.shopping":"Shopping list","home.list_empty":"Nothing to get.","home.to_list":"Go to list","home.weather_range":"Today {min}° to {max}°","home.events_count":"{n} events","home.to_calendar":"Go to calendar","home.tomorrow":"Tomorrow","home.nothing_tomorrow":"Nothing planned yet for tomorrow.","meals.title":"Meals","meals.view.plan":"Week plan","meals.view.recipes":"Recipes","plan.week_of":"Week from {date}","plan.prev_week":"Previous week","plan.next_week":"Next week","plan.this_week":"This week","plan.today":"Today","plan.slot.lunch":"Lunch","plan.slot.dinner":"Dinner","plan.plan_slot":"Plan {slot}","plan.sheet_title":"{day}, {slot}","plan.pick_recipe":"Pick a recipe","plan.search":"Search recipes","plan.free_text":"Or without a recipe","plan.free_text_example":"e.g. leftovers or pizza","plan.servings":"Servings","plan.save":"Add to plan","plan.remove":"Remove from plan","plan.show_recipe":"Show recipe","plan.no_recipes":"No recipes yet – just write down what you’re having.","plan.week_to_shopping":"Add this week’s ingredients to the list","recipes.search":"Search recipes","recipes.new":"New recipe","recipes.empty_title":"No recipes yet","recipes.empty_text":"Add your first favourite recipe.","recipes.none_found":"No recipe matches “{query}”.","recipes.minutes":"{n} min","recipes.servings_count":"{n} servings","recipes.ingredients":"Ingredients","recipes.steps":"Method","recipes.source":"Open original recipe","recipes.fewer":"Fewer servings","recipes.more":"More servings","recipes.to_shopping":"Add to shopping list","recipes.edit":"Edit","recipes.edit_title":"Edit recipe","recipes.delete":"Delete recipe","recipes.delete_confirm":"Really delete “{title}”? The meal plan keeps only its name.","recipes.field.title":"Name","recipes.field.emoji":"Picture","recipes.field.servings":"Servings","recipes.field.minutes":"Time in minutes","recipes.field.ingredients":"Ingredients","recipes.field.ingredients_help":"One ingredient per line, e.g. “200 g flour” or “1 pinch salt”.","recipes.field.steps":"Method","recipes.field.steps_help":"One step per line.","recipes.field.source":"Link to the original (optional)","recipes.save":"Save recipe","recipes.error":"The recipe wasn’t saved. Please try again.","to_shopping.title":"Add to shopping list","to_shopping.text":"Untick what you already have at home.","to_shopping.already":"already on the list","to_shopping.submit":"Add {n} ingredients","to_shopping.nothing":"No meals with a recipe are planned for the rest of this week.","to_shopping.done":"{n} ingredients are now on the shopping list.","recipes.import.label":"Import a recipe from the web","recipes.import.placeholder":"Paste a link","recipes.import.submit":"Import","recipes.import.busy":"Reading …","recipes.import.done":"Imported. Check the ingredients, then save.","recipes.import.error.no_recipe":"This page has no recipe we can read.","recipes.import.error.bad_url":"This link doesn’t work. Copy the address of the recipe page.","recipes.import.error.fetch_failed":"The page couldn’t be reached. Please try again later.","recipes.favorite_add":"Mark as favourite","recipes.favorite_remove":"Remove from favourites","recipes.filter.all":"All","recipes.filter.favorites":"Favourites","recipes.no_favorites":"No favourites yet. Tap the heart in a recipe.","plan.last_planned":"Last on {date}","plan.never_planned":"Never planned","plan.missing":"{n} not on the list","plan.all_on_list":"All on the list","plan.add_missing":"Add missing ingredients","plan.copy_last_week":"Copy last week","plan.copied":"Copied {n} meals from last week.","plan.copy_nothing":"Nothing from last week fits into free days from today on.","recipes.import.error.not_public":"This link doesn’t lead to a public page on the internet.","recipes.import.error.too_large":"This page is too large to read.","home.meals":"Meals today","home.no_meals":"No meals planned yet today.","home.to_meals":"Go to meal plan"};function E2(e){let H=e.startsWith("de")?D2:x3;return(C,V)=>{let L=H[C]??D2[C]??C;return V?L.replace(/\{(\w+)\}/g,(r,M)=>String(V[M]??"")):L}}var q7=Object.keys(D2);var B5="family_planner.active_member",c3=()=>{try{return localStorage.getItem(B5)}catch{return null}},u3=e=>{try{localStorage.setItem(B5,e)}catch{}},w5=(e,H)=>e&&typeof e=="object"&&"message"in e&&typeof e.message=="string"&&e.message?e.message:H,Z3=300*1e3,i2=class{constructor(){this.hosts=new Set;this.calendarRequest=0;this.activeId=c3()}attach(H){this.hosts.add(H)}detach(H){this.hosts.delete(H)}notify(){for(let H of this.hosts)H.requestUpdate()}connect(H){this.hass=H,!this.unsubscribe&&(this.unsubscribe=H.connection.subscribeMessage(C=>this.handle(C),{type:"family_planner/subscribe"}),this.unsubscribe.catch(C=>{this.unsubscribe=void 0,this.fatal=w5(C,"Der Familienplaner ist nicht erreichbar"),this.notify()}))}disconnect(){let H=this.unsubscribe;this.unsubscribe=void 0,H?.then(C=>C()).catch(()=>{})}handle(H){H.type==="snapshot"?(this.data=H.data,this.session=H.session,this.fatal=void 0):H.type==="session"?this.session=H.session:this.data&&(H.collection==="family"?this.data={...this.data,family:H.item}:this.data={...this.data,[H.collection]:this.apply(H.collection,H)},(H.collection==="events"||H.collection==="family")&&this.reloadCalendar()),this.notify()}apply(H,C){let V=this.data[H],L=i=>"key"in i?i.key:i.id;if(C.op==="delete")return V.filter(i=>L(i)!==C.key);let r=V.findIndex(i=>L(i)===C.key);if(r===-1)return[...V,C.item];let M=[...V];return M[r]=C.item,M}async call(H,C={}){if(this.hass)try{return await this.hass.callWS({type:`family_planner/${H}`,...C})}catch(V){throw this.error=w5(V,"Unbekannter Fehler"),this.notify(),V}}dismissError(){this.error=void 0,this.notify()}get members(){return this.data?.members??[]}member(H){return H?this.members.find(C=>C.id===H):void 0}get me(){return this.member(this.session?.member_id)}get active(){return this.member(this.activeId)??this.me}get needsProfile(){return this.members.length>0&&!this.active}setActive(H){this.activeId=H,u3(H),this.notify()}get canManage(){if(!this.session?.can_manage)return!1;let H=this.active;return!H||H.role==="adult"}get hasAdult(){return this.members.some(H=>H.role==="adult")}saveFamily(H){return this.call("family/save",{name:H})}async saveMember(H){let{id:C,...V}=H,L=await this.call("member/save",{...V,...C?{member_id:C}:{}});return L&&!this.activeId&&L.user_id===this.session?.user_id&&this.setActive(L.id),L}deleteMember(H){return this.call("member/delete",{member_id:H})}users(){return this.call("users")}get shopping(){return this.data?.shopping_items??[]}get suggestions(){return this.data?.shopping_suggestions??[]}addText(H){return this.call("shopping/add",{text:H,by:this.active?.id??null})}addEntries(H,C="replace"){return this.call("shopping/add",{entries:H,mode:C,by:this.active?.id??null})}updateItem(H,C){return this.call("shopping/update",{item_id:H,...C})}toggle(H){let C=!H.checked;return this.handle({type:"change",collection:"shopping_items",op:"upsert",key:H.id,item:{...H,checked:C,checked_at:C?new Date().toISOString():null,checked_by:C?this.active?.id??null:null}}),this.call("shopping/check",{item_id:H.id,checked:C,by:this.active?.id??null}).catch(()=>{this.handle({type:"change",collection:"shopping_items",op:"upsert",key:H.id,item:H})})}removeItem(H){return this.call("shopping/delete",{item_ids:[H]})}clearChecked(){return this.call("shopping/clear_checked")}forgetSuggestion(H){return this.call("shopping/forget_suggestion",{key:H})}calendarSources(){let H=this.hass?.states,C=r=>String(H?.[r]?.attributes.friendly_name??r),V=[],L=this.data?.own_calendar;L&&V.push({entityId:L,name:C(L),memberId:null,holiday:!1,own:!0});for(let r of this.data?.family.calendars??[])r.entity_id===L||H&&!H[r.entity_id]||V.push({entityId:r.entity_id,name:C(r.entity_id),memberId:r.member_id,holiday:r.holidays,own:!1});return V}event(H){return H?this.data?.events.find(C=>C.id===H):void 0}loadCalendar(H,C){let V=this.calendar,L=V&&V.from.getTime()===H.getTime()&&V.to.getTime()===C.getTime();if(L&&(V.loading||Date.now()-V.loadedAt<Z3))return;let r=this.hass;if(!r||!this.data)return;let M=++this.calendarRequest;this.calendar={from:H,to:C,items:L?V.items:[],loading:!0,failed:[],loadedAt:Date.now()},this.notify();let i=`start=${encodeURIComponent(H.toISOString())}&end=${encodeURIComponent(C.toISOString())}`,o=this.data.events,d=this.calendarSources();Promise.all(d.map(async n=>{try{return(await r.callApi("GET",`calendars/${n.entityId}?${i}`)).map(m=>O5(n.entityId,m,{own:n.own,holiday:n.holiday,memberIds:n.own?o.find(x=>x.id===m.uid)?.member_ids??[]:n.memberId?[n.memberId]:[]}))}catch{return n.entityId}})).then(n=>{M===this.calendarRequest&&(this.calendar={from:H,to:C,items:n.flatMap(p=>typeof p=="string"?[]:p),loading:!1,failed:n.filter(p=>typeof p=="string"),loadedAt:Date.now()},this.notify())})}reloadCalendar(){let H=this.calendar;H&&(this.calendar={...H,loadedAt:0,loading:!1},this.loadCalendar(H.from,H.to))}saveEvent(H,C){return this.call("event/save",{...H,...C?{event_id:C.id,scope:C.scope??"all"}:{},...C?.occurrence?{occurrence:C.occurrence}:{}})}deleteEvent(H,C,V){return this.call("event/delete",{event_id:H,scope:V,...C?{occurrence:C}:{}})}saveCalendars(H){return this.call("calendar/settings",{calendars:H})}get recipes(){return this.data?.recipes??[]}recipe(H){return H?this.recipes.find(C=>C.id===H):void 0}get plan(){return this.data?.meal_plan??[]}saveRecipe(H){let{id:C,...V}=H;return this.call("recipe/save",{...V,...C?{recipe_id:C}:{},by:this.active?.id??null})}deleteRecipe(H){return this.call("recipe/delete",{recipe_id:H})}setFavorite(H,C){return this.call("recipe/favorite",{recipe_id:H,favorite:C})}importRecipe(H){return this.hass?this.hass.callWS({type:"family_planner/recipe/import",url:H}):Promise.reject(new Error("offline"))}setPlanEntry(H,C,V){return this.call("plan/set",{date:H,slot:C,recipe_id:V.recipeId??null,title:V.title??null,servings:V.servings??null,by:this.active?.id??null})}removePlanEntry(H){return this.call("plan/remove",{entry_id:H})}async copyWeek(H,C){return(await this.call("plan/copy_week",{from_monday:H,to_monday:C,by:this.active?.id??null}))?.copied??0}};var _5=Z`
-  :host {
-    --bg: var(--primary-background-color, #f4f5f7);
-    --surface: var(--card-background-color, #ffffff);
-    --surface-2: var(--secondary-background-color, #e9ebef);
-    --ink: var(--primary-text-color, #1e2228);
-    --ink-soft: var(--secondary-text-color, #5d6470);
-    --border: var(--divider-color, #e6e8ec);
-    --border-strong: var(--disabled-text-color, #a9aeb6);
-    --accent: var(--primary-color, #03a9f4);
-    --accent-soft: color-mix(in srgb, var(--primary-color, #03a9f4) 14%, transparent);
-    --on-accent: var(--text-primary-color, #ffffff);
-    --on-color: #1e2a28;
-    --danger: var(--error-color, #d93f3f);
-    --holiday: var(--error-color, #d93f3f);
-    /* Cards get a hairline instead of depth, like the rest of Home Assistant */
-    --shadow-sm: 0 0 0 1px var(--divider-color, #e6e8ec);
-    --shadow-md: 0 0 0 1px var(--divider-color, #e6e8ec);
-    --area-calendar: color-mix(in srgb, #4a90d9 16%, var(--card-background-color, #fff));
-    --area-meals: color-mix(in srgb, #e8701e 16%, var(--card-background-color, #fff));
-    --area-shopping: color-mix(in srgb, #2f9e6e 16%, var(--card-background-color, #fff));
-    --area-chores: color-mix(in srgb, #8a6fd1 16%, var(--card-background-color, #fff));
-
-    --font-display: var(--ha-font-family-body, Roboto, "Noto Sans", system-ui, sans-serif);
-    --font-text: var(--ha-font-family-body, Roboto, "Noto Sans", system-ui, sans-serif);
-    --fs-small: 0.8125rem;
-    --fs-body: 1rem;
-    --fs-large: 1.125rem;
-    --fs-title: 1.375rem;
-    --fs-hero: 1.75rem;
-
-    --sp-1: 4px;
-    --sp-2: 8px;
-    --sp-3: 12px;
-    --sp-4: 16px;
-    --sp-5: 24px;
-    --sp-6: 32px;
-    --sp-7: 48px;
-
-    --r-card: var(--ha-card-border-radius, 16px);
-    --r-field: 12px;
-    --r-pill: 999px;
-    --stroke: 1px;
-    --target: 48px;
-    --tabbar-h: 68px;
-  }
-`;var a2=()=>({name:"",avatar:"🐰",color:"sky",role:"child",user_id:null}),P5=e=>({id:e.id,name:e.name,avatar:e.avatar,color:e.color,role:e.role,user_id:e.user_id});function o2(e,H,C,V){let L=M=>C({...H,...M}),r=V.users??[];return t`
-    <div class="profile-preview"><fp-avatar .member=${H} size="xl"></fp-avatar></div>
-
-    <label class="field">
-      <span class="field__label">${e("profile.name")}</span>
-      <input
-        class="input"
-        .value=${H.name}
-        maxlength="40"
-        autocomplete="given-name"
-        @input=${M=>L({name:M.target.value})}
-      />
-    </label>
-
-    <fieldset class="field">
-      <legend class="field__label">${e("profile.avatar")}</legend>
-      <div class="avatar-grid">
-        ${v5.map(M=>t`<label class="avatar-option">
-            <input type="radio" name="avatar" .checked=${H.avatar===M} @change=${()=>L({avatar:M})} aria-label=${M} />
-            <span aria-hidden="true">${M}</span>
-          </label>`)}
-      </div>
-    </fieldset>
-
-    <fieldset class="field">
-      <legend class="field__label">${e("profile.color")}</legend>
-      <div class="color-row">
-        ${X1.map(M=>t`<label class="color-option" style="--member:${M.hex}">
-            <input type="radio" name="color" .checked=${H.color===M.id} @change=${()=>L({color:M.id})} aria-label=${M.id} />
-            <span aria-hidden="true"></span>
-          </label>`)}
-      </div>
-    </fieldset>
-
-    ${V.manage?t`
-          <label class="field">
-            <span class="field__label">${e("family.user")}</span>
-            <select
-              class="input"
-              @change=${M=>{let i=M.target.value||null;L({user_id:i,role:i?"adult":H.role})}}
-            >
-              <option value="" ?selected=${!H.user_id}>${e("family.user_none")}</option>
-              ${r.map(M=>t`<option
-                  value=${M.id}
-                  ?selected=${H.user_id===M.id}
-                  ?disabled=${V.takenUsers?.has(M.id)&&H.user_id!==M.id}
-                >
-                  ${M.name}
-                </option>`)}
-            </select>
-            <span class="help-text">${e("family.user_help")}</span>
-          </label>
-          ${H.user_id?a:t`<fieldset class="field">
-                <legend class="field__label">${e("profile.role")}</legend>
-                <div class="segments">
-                  ${["child","adult"].map(M=>t`<label class="segment">
-                      <input type="radio" name="role" .checked=${H.role===M} @change=${()=>L({role:M})} />
-                      <span>${e(`role.${M}`)}</span>
-                    </label>`)}
-                </div>
-              </fieldset>`}
-        `:a}
-  `}var I2={today:w2,calendar:_1,meals:T1,shopping:z,chores:f2},S3={chores:!0},h3=900,F=class extends T{constructor(){super(...arguments);this.narrow=!1;this.wide=!1;this.localTab="today";this.switcherOpen=!1;this.switcherKey=0;this.onboarding={...a2(),role:"adult"};this.store=new i2;this.resize=new ResizeObserver(([C])=>this.wide=C.contentRect.width>=h3);this.t=E2("de")}connectedCallback(){super.connectedCallback(),this.store.attach(this),this.resize.observe(this),this.hass&&this.store.connect(this.hass)}disconnectedCallback(){super.disconnectedCallback(),this.store.detach(this),this.resize.disconnect(),this.store.disconnect()}willUpdate(C){if(C.has("hass")&&this.hass){let V=this.hass.locale?.language??this.hass.language??"de";(!C.get("hass")||C.get("hass")?.language!==this.hass.language)&&(this.t=E2(V)),this.store.connect(this.hass)}this.toggleAttribute("wide",this.wide)}get tab(){if(!this.route)return this.localTab;let C=this.route.path.split("/").filter(Boolean)[0],V=Object.entries(S2).find(([,L])=>L===C);return V?V[0]:"today"}go(C){this.localTab=C,this.route&&this.panel&&(history.pushState(null,"",`/${this.panel.url_path}/${S2[C]}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))),window.scrollTo(0,0)}tabButtons(C){let V=this.tab;return x5.map(L=>{let r=V===L;return C==="tabs"?t`<button type="button" class="tabs__btn" aria-current=${r?"page":"false"} @click=${()=>this.go(L)}>
-          ${s(I2[L])}<span>${this.t(`tab.${L}`)}</span>
-        </button>`:t`<button type="button" class="tabbar__btn" aria-current=${r?"page":"false"} @click=${()=>this.go(L)}>
-        <span class="tabbar__icon">${s(I2[L])}</span>
-        <span>${this.t(`tab.${L}`)}</span>
-      </button>`})}view(){let C=this.tab,V={store:this.store,t:this.t};if(C==="today")return t`<fp-today-view
-        .store=${V.store}
-        .t=${V.t}
-        @navigate=${r=>this.go(r.detail==="kalender"?"calendar":r.detail==="essen"?"meals":"shopping")}
-      ></fp-today-view>`;if(C==="shopping")return t`<fp-shopping-view .store=${V.store} .t=${V.t}></fp-shopping-view>`;if(C==="meals")return t`<fp-meals-view .store=${V.store} .t=${V.t} ?wide=${this.wide}></fp-meals-view>`;if(C==="calendar")return t`<fp-calendar-view .store=${V.store} .t=${V.t} ?wide=${this.wide}></fp-calendar-view>`;if(C==="family")return t`<fp-family-view .store=${V.store} .t=${V.t} @switch-profile=${()=>this.switcherOpen=!0}></fp-family-view>`;let L=S3[C]??!1;return t`<div class="placeholder">
-      <span class="placeholder__icon tile--${C}" aria-hidden="true">${s(I2[C])}</span>
-      <h2>${this.t("soon.title")}</h2>
-      <p>${this.t(L?"soon.text":"soon.text_one",{area:this.t(`tab.${C}`)})}</p>
-    </div>`}switcher(){if(!this.switcherOpen&&!this.store.needsProfile)return a;let C=this.t,V=this.store,L=V.needsProfile;return t2(this.switcherKey,t`
-      <fp-sheet
-        .heading=${C("switcher.title")}
-        .closeLabel=${C("common.close")}
-        @closed=${()=>{this.switcherOpen=!1,this.switcherKey++}}
-      >
-        ${L?t`<p class="help-text">${C("switcher.pick")}</p>`:a}
-        <div class="switcher-grid">
-          ${V.members.map(r=>t`<button
-              type="button"
-              class="switcher-btn"
-              aria-pressed=${V.active?.id===r.id?"true":"false"}
-              @click=${()=>{V.setActive(r.id),this.renderRoot.querySelector("fp-sheet")?.close()}}
-            >
-              <fp-avatar .member=${r} size="l" ?active=${V.active?.id===r.id}></fp-avatar>
-              <span class="switcher-btn__name">${r.name}</span>
-              ${r.id===V.me?.id?t`<span class="switcher-btn__hint">${C("switcher.you")}</span>`:a}
-            </button>`)}
-        </div>
-      </fp-sheet>
-    `)}welcome(){let C=this.t;return t`<div class="welcome stack stack--wide">
-      <header class="stack">
-        <h1>${C("onboarding.title")}</h1>
-        <p class="help-text">${C("onboarding.text")}</p>
-      </header>
-      <form
-        class="stack"
-        @submit=${async V=>{V.preventDefault(),this.onboarding.name.trim()&&await this.store.saveMember({...this.onboarding,name:this.onboarding.name.trim(),role:"adult"}).catch(()=>{})}}
-      >
-        ${o2(C,this.onboarding,V=>this.onboarding=V,{manage:!1})}
-        ${this.store.error?t`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:a}
-        <button class="btn btn--primary" ?disabled=${!this.onboarding.name.trim()}>${C("onboarding.create")}</button>
-      </form>
-    </div>`}render(){let C=this.t,V=this.store,L=t`<span class="menu"><ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button></span>`;if(V.fatal)return t`<div class="topbar">${L}</div>
-        <div class="placeholder">
-          <h2>${C("common.error",{message:V.fatal})}</h2>
-          <button class="btn" @click=${()=>location.reload()}>${C("common.retry")}</button>
-        </div>`;if(!V.data)return t`<div class="topbar">${L}</div>
-        <div class="loading" role="status"><span aria-hidden="true">🦊</span>${C("common.loading")}</div>`;if(!V.hasAdult)return t`<div class="topbar">${L}<h1 class="topbar__family">${V.data.family.name}</h1></div>
-        ${this.welcome()}`;let r=V.active;return t`
-      <div class="topbar">
-        ${this.narrow?L:a}
-        <h1 class="topbar__family">${V.data.family.name}</h1>
-        ${this.wide?t`<nav class="tabs" aria-label=${C("nav.label")}>${this.tabButtons("tabs")}</nav>`:a}
-        <button
-          type="button"
-          class="topbar__me"
-          @click=${()=>this.go("family")}
-          aria-label=${`${C("tab.family")} – ${r?.name??""}`}
-          aria-current=${this.tab==="family"?"page":"false"}
-        >
-          ${r?t`<fp-avatar .member=${r} size="s" ?active=${this.tab==="family"}></fp-avatar>`:a}
-        </button>
-      </div>
-      <main class="content ${["calendar","today","meals"].includes(this.tab)?"content--wide":""}">${this.view()}</main>
-      ${this.wide?a:t`<nav class="tabbar" aria-label=${C("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
-      ${this.switcher()}
-    `}};F.styles=[_5,b,Z`
-      :host {
-        display: block;
-        min-height: 100%;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: var(--font-text);
-      }
-      /* Header like the other panels (and "Heizung"): card colour, hairline, title, section switch */
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        gap: var(--sp-3) var(--sp-5);
-        min-height: 56px;
-        padding: var(--sp-2) var(--sp-5);
-        background: var(--app-header-background-color, var(--surface));
-        color: var(--app-header-text-color, var(--ink));
-        border-bottom: 1px solid var(--border);
-      }
-      .menu:has(:not(:defined)) { display: none; }
-      .menu { margin-left: calc(-1 * var(--sp-3)); }
-      .topbar__family {
-        flex: 1;
-        min-width: 0;
-        margin: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        font-size: 22px;
-        font-weight: 700;
-        letter-spacing: -0.01em;
-      }
-      .topbar__me {
-        padding: 2px;
-        border: 0;
-        border-radius: 50%;
-        background: none;
-        cursor: pointer;
-      }
-
-      /* Wide: section switch in the header */
-      .tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: 12px; background: var(--surface-2); }
-      .tabs__btn {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--sp-2);
-        min-height: 38px;
-        padding: 0 var(--sp-4);
-        border: 0;
-        border-radius: 9px;
-        background: none;
-        color: var(--ink-soft);
-        font: inherit;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      .tabs__btn svg { width: 20px; height: 20px; }
-      .tabs__btn[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
-      .tabs__btn[aria-current="page"] svg { color: var(--accent); }
-
-      .content {
-        width: 100%;
-        max-width: 760px;
-        margin: 0 auto;
-        padding: var(--sp-2) var(--sp-4) var(--sp-7);
-        min-height: calc(100vh - 56px - var(--tabbar-h));
-        container: planner / inline-size;
-      }
-      .content--wide { max-width: 1400px; }
-
-      /* Narrow: tab bar at the bottom, big targets for children */
-      .tabbar {
-        position: sticky;
-        bottom: 0;
-        z-index: 3;
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        min-height: var(--tabbar-h);
-        padding: var(--sp-1) var(--sp-2) env(safe-area-inset-bottom);
-        border-top: 1px solid var(--border);
-        background: var(--app-header-background-color, var(--surface));
-      }
-      .tabbar__btn {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 2px;
-        border: 0;
-        background: none;
-        color: var(--ink-soft);
-        font: inherit;
-        font-weight: 500;
-        font-size: var(--fs-small);
-        cursor: pointer;
-      }
-      .tabbar__icon {
-        display: grid;
-        place-items: center;
-        width: 56px;
-        height: 32px;
-        border-radius: var(--r-pill);
-      }
-      .tabbar__icon svg { width: 24px; height: 24px; }
-      .tabbar__btn[aria-current="page"] { color: var(--ink); font-weight: 600; }
-      .tabbar__btn[aria-current="page"] svg { color: var(--accent); }
-      .tabbar__btn[aria-current="page"] .tabbar__icon { background: var(--accent-soft); }
-
-      .loading {
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: var(--sp-3);
-        min-height: 70vh;
-        color: var(--ink-soft);
-        font-family: var(--font-display);
-        font-weight: 500;
-      }
-      .loading span { font-size: 56px; animation: bob 1.2s ease-in-out infinite; }
-      .welcome { max-width: 560px; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-7); }
-      .welcome h1 { font-size: var(--fs-hero); }
-    `],A([S({attribute:!1})],F.prototype,"hass",2),A([S({type:Boolean})],F.prototype,"narrow",2),A([S({attribute:!1})],F.prototype,"route",2),A([S({attribute:!1})],F.prototype,"panel",2),A([l()],F.prototype,"wide",2),A([l()],F.prototype,"localTab",2),A([l()],F.prototype,"switcherOpen",2),A([l()],F.prototype,"switcherKey",2),A([l()],F.prototype,"onboarding",2);var G=class extends y{constructor(){super(...arguments);this.busy=!1;this.renaming=!1;this.familyName=""}roleLabel(C){if(C.role==="child")return this.t("role.child");let V=this.users?.find(L=>L.id===C.user_id);return C.user_id?V&&V.name!==C.name?this.t("role.adult_linked",{user:V.name}):this.t("role.adult_account"):this.t("role.adult")}updated(){this.store.canManage&&this.users===void 0&&(this.users=[],this.store.users().then(C=>this.users=C??[],()=>{}))}canEdit(C){return this.store.canManage||C.id===this.store.me?.id}closeSheet(){this.renderRoot.querySelector("fp-sheet")?.close()}async save(C){if(C.preventDefault(),!!this.draft?.name.trim()){this.busy=!0;try{await this.store.saveMember({...this.draft,name:this.draft.name.trim()}),this.closeSheet()}catch{}finally{this.busy=!1}}}async deleteProfile(){let C=this.draft;if(!(!C?.id||!confirm(this.t("family.delete_confirm",{name:C.name}))))try{await this.store.deleteMember(C.id),this.closeSheet()}catch{}}async rename(C){if(C.preventDefault(),!!this.familyName.trim())try{await this.store.saveFamily(this.familyName.trim()),this.closeSheet()}catch{}}profileSheet(){let C=this.draft;if(!C)return a;let V=this.t,L=!C.id,r=this.store.canManage,M=new Set(this.store.members.map(i=>i.user_id).filter(i=>!!i));return t`
-      <fp-sheet
-        .heading=${V(L?"family.new_profile":"family.edit_profile")}
-        .closeLabel=${V("common.close")}
-        @closed=${()=>this.draft=void 0}
-      >
-        <form class="stack" @submit=${this.save}>
-          ${o2(V,C,i=>this.draft=i,{users:this.users,takenUsers:M,manage:r})}
-          ${this.store.error?t`<p class="error-text" role="alert">${V("family.error",{message:this.store.error})}</p>`:a}
-          <button class="btn btn--primary" ?disabled=${!C.name.trim()||this.busy}>
-            ${V(L?"family.create":"family.save")}
-          </button>
-          ${!L&&r&&C.id!==this.store.me?.id?t`<button type="button" class="btn btn--danger" @click=${this.deleteProfile}>${s(U)} ${V("family.delete")}</button>`:a}
-        </form>
-      </fp-sheet>
-    `}renameSheet(){if(!this.renaming)return a;let C=this.t;return t`
-      <fp-sheet .heading=${C("family.rename")} .closeLabel=${C("common.close")} @closed=${()=>this.renaming=!1}>
-        <form class="stack" @submit=${this.rename}>
-          <label class="field">
-            <span class="field__label">${C("family.name")}</span>
-            <input class="input" .value=${this.familyName} maxlength="40" @input=${V=>this.familyName=V.target.value} />
-          </label>
-          <button class="btn btn--primary" ?disabled=${!this.familyName.trim()}>${C("family.save")}</button>
-        </form>
-      </fp-sheet>
-    `}openSheet(C){this.store.dismissError(),this.draft=C}render(){let C=this.t,V=this.store;return t`
-      <div class="stack stack--wide">
-        <header class="family-head">
-          <h1>${V.data?.family.name}</h1>
-          ${V.canManage?t`<button
-                type="button"
-                class="icon-btn"
-                aria-label=${C("family.rename")}
-                @click=${()=>{this.familyName=V.data?.family.name??"",this.renaming=!0}}
-              >
-                ${s(v1)}
-              </button>`:a}
-        </header>
-
-        <section class="stack">
-          <h2 class="section-title">${C("family.members")}</h2>
-          <ul class="member-list">
-            ${V.members.map(L=>t`<li class="member-row">
-                <fp-avatar .member=${L} size="m"></fp-avatar>
-                <span class="member-row__text">
-                  <strong>${L.name}</strong>
-                  <span>${this.roleLabel(L)}</span>
-                </span>
-                ${this.canEdit(L)?t`<button type="button" class="icon-btn" aria-label=${`${C("family.edit_profile")}: ${L.name}`} @click=${()=>this.openSheet(P5(L))}>
-                      ${s(v1)}
-                    </button>`:a}
-              </li>`)}
-          </ul>
-          ${V.canManage?t`<button type="button" class="btn" @click=${()=>this.openSheet(a2())}>${s(B)} ${C("family.add_profile")}</button>`:t`<p class="help-text">${C("family.manage_hint")}</p>`}
-          <button type="button" class="btn btn--quiet" @click=${()=>this.dispatchEvent(new CustomEvent("switch-profile",{bubbles:!0,composed:!0}))}>
-            ${s(g2)} ${C("family.switch_profile")}
-          </button>
-        </section>
-      </div>
-      ${this.profileSheet()} ${this.renameSheet()}
-    `}};G.styles=[b,Z`
-      :host { display: block; }
-      .family-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-4); }
-      .family-head h1 { font-size: var(--fs-hero); font-weight: 600; }
-    `],A([l()],G.prototype,"draft",2),A([l()],G.prototype,"users",2),A([l()],G.prototype,"busy",2),A([l()],G.prototype,"renaming",2),A([l()],G.prototype,"familyName",2);var g3={g:["g","gr","gramm"],kg:["kg","kilo"],ml:["ml"],l:["l","liter"],EL:["el","essl","esslöffel","tbsp"],TL:["tl","teel","teelöffel","tsp"],Prise:["prise","prisen","pinch"],Msp:["msp","messerspitze"],Stück:["stück","stk","st"],x:["x"],Dose:["dose","dosen","can"],Bund:["bund","bunch"],Zehe:["zehe","zehen","clove","cloves"],Packung:["packung","packungen","pck","pkg"],Becher:["becher"],Glas:["glas","gläser"],Tasse:["tasse","tassen","cup","cups"],Scheibe:["scheibe","scheiben","slice","slices"],Flasche:["flasche","flaschen"],Beutel:["beutel"],Netz:["netz"],Tüte:["tüte","tüten"]},R5=new Map(Object.entries(g3).flatMap(([e,H])=>H.map(C=>[C,e]))),D5=[...R5.keys()].sort((e,H)=>H.length-e.length).join("|"),N2=new Set(["EL","TL","Prise","Msp"]),A2={"½":.5,"¼":.25,"¾":.75,"⅓":1/3,"⅔":2/3},E5="(\\d+\\s*[½¼¾⅓⅔]|\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?|[½¼¾⅓⅔])",f3=new RegExp(`^${E5}\\s*(?:(${D5})\\.?(?=\\s|$))?\\s*(.+)$`,"i"),O3=new RegExp(`^(.+?)\\s+${E5}\\s*(?:(${D5})\\.?)?$`,"i");function T5(e){let H=e.replace(/\s+/g," ").trim(),C=H.match(/^(\d+) ?([½¼¾⅓⅔])$/);if(C)return Number(C[1])+A2[C[2]];if(A2[H])return A2[H];if(C=H.match(/^(?:(\d+) )?(\d+)\/(\d+)$/),C)return Number(C[3])===0?null:(C[1]?Number(C[1]):0)+Number(C[2])/Number(C[3]);let V=Number(H.replace(",","."));return H!==""&&Number.isFinite(V)?V:null}var $5=e=>e?R5.get(e.toLowerCase().replace(/\.$/,""))??e:null;function W2(e){let H=e.trim().replace(/\s+/g," ").replace(/^[-–•*]\s*/,"");if(!H)return null;let C=H.match(f3);return C&&C[3].trim()?{amount:T5(C[1]),unit:$5(C[2]),name:C[3].trim()}:(C=H.match(O3),C?{amount:T5(C[2]),unit:$5(C[3]),name:C[1].trim()}:{amount:null,unit:null,name:H})}function b3(e){if(e===null)return"";let H=Math.floor(e),C=e-H;if(e<10){let V=Object.entries(A2).find(([,L])=>Math.abs(C-L)<.02);if(V)return H?`${H} ${V[0]}`:V[0]}return new Intl.NumberFormat("de-DE",{maximumFractionDigits:e>=100?0:1}).format(e)}var F5={Zehe:"Zehen",Dose:"Dosen",Packung:"Packungen",Tasse:"Tassen",Scheibe:"Scheiben",Flasche:"Flaschen",Prise:"Prisen",Tüte:"Tüten"};function h1(e,H){let C=b3(e);return C?H?H==="x"?`${C}x`:`${C} ${e!==null&&e>1&&F5[H]?F5[H]:H}`:C:H||null}function z2(e){let H=W2(e);return H?{name:H.name,quantity:h1(H.amount,H.unit)}:{name:"",quantity:null}}var D1=["lunch","dinner"],U2=["🍝","🍲","🍛","🍜","🥘","🍕","🍔","🌮","🥗","🥞","🍳","🥪","🍚","🐟","🍗","🥩","🥦","🥔","🍰","🥣"];function I5(e){return[...e].sort((H,C)=>Number(C.is_favorite)-Number(H.is_favorite)||(H.is_favorite&&C.is_favorite?(H.last_planned_on??"").localeCompare(C.last_planned_on??""):0)||H.title.localeCompare(C.title))}var N5=e=>e.split(`
-`).map(W2).filter(H=>H!==null).map(H=>({amount:H.amount,unit:H.unit,name:H.name.slice(0,80)})),G2=e=>[h1(e.amount,e.unit),e.name].filter(Boolean).join(" "),W5=e=>e.map(G2).join(`
-`),z5=(e,H)=>H==="kg"?[e*1e3,"g"]:H==="l"?[e*1e3,"ml"]:[e,H],U5=(e,H)=>H==="g"&&e>=1e3?[e/1e3,"kg"]:H==="ml"&&e>=1e3?[e/1e3,"l"]:[e,H];function E1(e,H,C){let V=C/H;return e.map(L=>{if(L.amount===null)return L;let[r,M]=U5(...z5(L.amount*V,L.unit));return{...L,amount:r,unit:M}})}var y3=new Set(["salz","pfeffer","wasser","öl","olivenöl","zucker","salt","pepper","water","oil"]),Q2=e=>N2.has(e.unit??"")||y3.has(e.name.toLowerCase()),G5=e=>e.replace(/\s*[,(].*$/,"").trim()||e;function q2(e){let H=new Map;for(let C of e.flat()){let V=G5(C.name),[L,r]=C.amount===null?[null,C.unit]:z5(C.amount,C.unit),M=`${V.toLowerCase()}|${r??""}`,i=H.get(M);i?i.amount!==null&&L!==null&&(i.amount+=L):H.set(M,{name:V,amount:L,unit:r})}return[...H.values()].map(C=>{if(C.amount===null)return C;let[V,L]=U5(C.amount,C.unit);return{...C,amount:V,unit:L}})}var k3=new Set([null,"Stück","x","Dose","Packung","Becher","Glas","Flasche","Bund","Beutel","Netz","Tüte"]);function K2(e){let H=G5(e.name);if(N2.has(e.unit??""))return{name:H,quantity:null};let C=e.amount!==null&&k3.has(e.unit)?Math.ceil(e.amount-.01):e.amount;return{name:H,quantity:h1(C,e.unit)}}function n2(e,H,C){let V=new Set(C.map(L=>L.name.toLowerCase()));return q2([E1(e.ingredients,e.servings,H??e.servings)]).filter(L=>!Q2(L)&&!V.has(L.name.toLowerCase()))}var w3=[["🍝",/spaghetti|pasta|nudel|lasagne|tortellini|penne|spätzle|maultasche/],["🍕",/pizza|flammkuchen/],["🍲",/suppe|eintopf|chili/],["🥗",/salat|bowl/],["🍛",/curry|dal|risotto/],["🍰",/kuchen|torte|muffin|brownie/],["🥞",/pfannkuchen|pancake|crêpe|waffel/],["🐟",/fisch|lachs|forelle|thunfisch/],["🍗",/hähnchen|huhn|hühnchen|chicken|pute/],["🍔",/burger/],["🌮",/taco|wrap|burrito/],["🍚",/reis/],["🥔",/kartoffel|gratin|pommes/],["🍳",/ei |eier|omelett|rührei/],["🥦",/gemüse|brokkoli|auflauf/]],Q5=e=>w3.find(([,H])=>H.test(` ${e.toLowerCase()} `))?.[0]??"🍲";var d2=Z`
+    </fp-sheet>`}};f1.styles=[k,F,S`:host { display: contents; }`],d([s()],f1.prototype,"rows",2),d([s()],f1.prototype,"busy",2);function c(e){return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`}function y(e){let[V,C,H]=e.split("-").map(Number);return new Date(V,C-1,H)}function Z(e,V){let C=new Date(e);return C.setDate(C.getDate()+V),C}function R(e){let V=new Date(e);return V.setHours(0,0,0,0),V}function T(e){return R(Z(e,-((e.getDay()+6)%7)))}var b2=e=>new Date(e.getFullYear(),e.getMonth(),1);function L2(e){let V=-e.getTimezoneOffset(),C=V>=0?"+":"-",H=String(Math.floor(Math.abs(V)/60)).padStart(2,"0"),L=String(Math.abs(V)%60).padStart(2,"0"),r=`${String(e.getHours()).padStart(2,"0")}:${String(e.getMinutes()).padStart(2,"0")}:00`;return`${c(e)}T${r}${C}${H}:${L}`}var o5=e=>`${String(e.getHours()).padStart(2,"0")}:${String(e.getMinutes()).padStart(2,"0")}`;function y2(e,V){let[C,H]=(V||"00:00").split(":").map(Number),L=y(e);return L.setHours(C,H,0,0),L}var d1=e=>e.getDay()||7;function e2(e,V){let C=Date.UTC(e.getFullYear(),e.getMonth(),e.getDate()),H=Date.UTC(V.getFullYear(),V.getMonth(),V.getDate());return Math.round((H-C)/864e5)}var n5=["🧹","🧺","🍽️","🗑️","🛏️","🧽","🚿","🪴","🐕","🐈","🛒","📚","🧸","👕","🦷","🚗","♻️","🪟","🍳","📬"],A5=["🎁","🍦","🎬","🎮","🍕","🧸","📚","🎡","🏊","⚽","🎨","🛝","🍫","🎟️","🚲","🌙"],H3=["none","daily","weekly","monthly"],V3=[1,2,3,4,5,6,7],L3=5,M1=[{id:"morning",emoji:"☀️"},{id:"midday",emoji:"🌤️"},{id:"evening",emoji:"🌙"}],C3=e=>{let V=M1.findIndex(C=>C.id===e.time_of_day);return V===-1?M1.length:V},e3=e=>M1.find(V=>V.id===e)?.emoji??null,d0=e=>new Date(e.getFullYear(),e.getMonth()+1,0).getDate();function p0(e,V){if(V<e.start_date)return!1;if(e.repeat==="none")return V===e.start_date;if(e.repeat==="daily")return!0;let C=y(V);if(e.repeat==="weekly")return e.weekdays.includes(d1(C));if(e.repeat==="monthly"){let H=y(e.start_date).getDate();return C.getDate()===Math.min(H,d0(C))}return!1}function l0(e,V){let C=y(e.start_date),H=y(V);if(e.repeat==="daily")return e2(C,H);if(e.repeat==="monthly")return(H.getFullYear()-C.getFullYear())*12+H.getMonth()-C.getMonth();if(e.repeat==="weekly"){let L=e2(C,H),r=Math.floor(L/7),t=r*e.weekdays.length;for(let i=r*7;i<L;i++)e.weekdays.includes(d1(Z(C,i)))&&t++;return t}return 0}function s0(e,V,C){let H=e.rotation.filter(L=>C.has(L));return H.length>0?H[l0(e,V)%H.length]:e.assignee_id&&C.has(e.assignee_id)?e.assignee_id:null}function r2(e,V,C,H,L=!1){let r=new Map(C.map(i=>[i.key,i])),t=[];for(let i of V){let a=L&&i.repeat==="none"&&i.start_date<e&&!r.has(`${i.id}|${i.start_date}`);if(!a&&!p0(i,e))continue;let p=a?i.start_date:e,o=`${i.id}|${p}`;t.push({key:o,chore:i,date:p,overdue:a,assigneeId:s0(i,p,H),completion:r.get(o)??null})}return t.sort((i,a)=>Number(a.overdue)-Number(i.overdue)||C3(i.chore)-C3(a.chore)||i.chore.title.localeCompare(a.chore.title))}function r3(e,V,C){let H=new Map;for(let L of e)L.due_date<V||L.due_date>C||!L.completed_by||H.set(L.completed_by,(H.get(L.completed_by)??0)+L.stars);return H}function t3(e,V,C,H){let L=(V[e]??0)+C.reduce((t,i)=>t+(i.completed_by===e?i.stars:0),0),r=H.reduce((t,i)=>t+(i.member_id===e&&i.redeemed_at?i.cost:0),0);return L-r}function M3(e,V,C){let H=y(e.start_date);if(e.repeat==="daily")return V("chores.repeat.desc.daily");if(e.repeat==="monthly")return V("chores.repeat.desc.monthly",{day:H.getDate()});if(e.repeat==="weekly"){let r=[...e.weekdays].sort();return r.length===7?V("chores.repeat.desc.daily"):r.join()==="1,2,3,4,5"?V("chores.repeat.desc.workdays"):V("chores.repeat.desc.weekly",{days:r.map(t=>d5(t,C)).join(", ")})}let L=new Intl.DateTimeFormat(C,{weekday:"short",day:"numeric",month:"numeric"}).format(H);return V("chores.repeat.desc.once",{date:L})}var d5=(e,V)=>new Intl.DateTimeFormat(V,{weekday:"short"}).format(new Date(2024,0,e));var B1=S`
+.chore {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 68px;
+  padding: var(--sp-2) var(--sp-3);
+}
+.chore + .chore { border-top: 1.5px solid var(--surface-2); }
+.chore__emoji { flex: none; font-size: 30px; line-height: 1; }
+.chore__body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.chore__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-large); line-height: 1.2; }
+.chore__note { color: var(--ink-soft); font-size: 0.9375rem; font-weight: 600; }
+.chore__stars { flex: none; font-size: 15px; letter-spacing: -2px; }
+.chore__who { flex: none; display: grid; place-items: center; width: 32px; font-size: 24px; color: var(--ink-soft); }
+.chore__people { display: flex; align-items: center; font-size: 24px; color: var(--ink-soft); }
+.chore__people fp-avatar + fp-avatar { margin-left: -8px; }
+.chore--overdue .chore__note { color: var(--danger); }
+.chore--done .chore__title { text-decoration: line-through 2px; color: var(--ink-soft); }
+.chore--done .chore__emoji { opacity: 0.5; }
+.chore--done .chore__stars { animation: stars-pop 520ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+@keyframes stars-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.6) rotate(-8deg); }
+  100% { transform: scale(1); }
+}
+.chore__edit {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.chore__edit:disabled { cursor: default; opacity: 1; }
+.star-count { font-family: var(--font-text); font-weight: 600; font-size: var(--fs-small); color: var(--ink); }
+.everyone-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: var(--stroke) solid var(--border);
+  background: var(--surface);
+  
+  font-size: 40px;
+  color: var(--ink);
+}
+.everyone-icon--active { outline: 3px solid var(--accent); outline-offset: 3px; }
+.member-picker { display: flex; flex-wrap: wrap; gap: var(--sp-3); padding-top: var(--sp-2); }
+.member-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 72px;
+  padding: var(--sp-1) 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  cursor: pointer;
+}
+.member-pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.member-pick input:focus-visible ~ fp-avatar { outline: 3px solid var(--accent); outline-offset: 3px; }
+.member-pick__order {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-small);
+}
+.weekday-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-1); }
+.weekday {
+  min-height: 48px;
+  padding: 0;
+  border: var(--stroke) solid transparent;
+  border-radius: var(--r-field);
+  background: var(--surface-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.weekday[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.stars-field { display: flex; align-items: center; gap: var(--sp-4); }
+.stars-field__preview { font-size: 22px; letter-spacing: -2px; }
+.board { display: flex; flex-direction: column; gap: var(--sp-4); }
+.board__nav { display: flex; align-items: center; gap: var(--sp-3); }
+.board__date { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title); min-width: 14ch; text-align: center; }
+.board__columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: var(--sp-3);
+}
+.board-col {
+  --member: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-height: 60dvh;
+  padding: var(--sp-3);
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--member) 28%, var(--bg));
+}
+.board-col--anyone { background: var(--surface-2); }
+.board-col__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2);
+  border-radius: var(--r-field);
+  background: var(--member); 
+}
+.board-col--anyone .board-col__head { background: var(--surface); }
+.board-col__who { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.board-col__who strong { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-large); color: var(--on-color); }
+.board-col--anyone .board-col__who strong { color: var(--ink); }
+.board-col__who span { font-weight: 600; font-size: var(--fs-small); color: var(--on-color); }
+.board-col__anyone {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: var(--stroke) solid var(--border);
+  background: var(--surface);
+  font-size: 28px;
+}
+.board-col__group { display: flex; flex-direction: column; gap: var(--sp-2); }
+.board-col__time { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-body); color: var(--ink-soft); }
+.board-col__list { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.board-col__empty { color: var(--ink-soft); font-weight: 600; text-align: center; padding: var(--sp-5) 0; }
+.board-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--stroke) solid transparent;
+  border-radius: var(--r-field);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 80ms ease-out;
+  box-shadow: var(--shadow-sm);
+}
+.board-card:active { transform: scale(0.98); }
+.board-card__emoji { flex: none; font-size: 30px; line-height: 1; }
+.board-card__body { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.board-card__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-large); line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+.board-card__meta { display: flex; align-items: center; gap: var(--sp-2); font-size: 12px; letter-spacing: -1px; }
+.board-card__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: transparent;
+  font-size: 18px;
+}
+.board-card--overdue { border-color: var(--danger); }
+.board-card--done { background: var(--member); }
+.board-col--anyone .board-card--done { background: var(--accent); }
+.board-card--done .board-card__title { color: var(--on-color); text-decoration: line-through 2px; }
+.board-card--done .board-card__check { background: #fff; color: var(--on-color); border-color: var(--on-color); }
+.board-card--done .board-card__meta { color: var(--on-color); }
+.board-card--done .board-card__check svg { animation: check-pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.star-burst {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 3;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  border: var(--stroke) solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-large);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: star-burst 1s ease-out forwards;
+}
+@keyframes star-burst {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, -28px) scale(1.1); opacity: 1; }
+  70% { transform: translate(-50%, -44px) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -60px) scale(1); opacity: 0; }
+}
+.board-card .star-burst { left: auto; right: 0; transform: none; animation-name: star-burst-card; }
+@keyframes star-burst-card {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  20% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+  70% { transform: translateY(-46px); opacity: 1; }
+  100% { transform: translateY(-62px); opacity: 0; }
+}
+.reward-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reward {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  border: var(--stroke) solid transparent;
+  box-shadow: var(--shadow-sm);
+}
+.reward--ready { border-color: var(--accent); box-shadow: var(--shadow-md); }
+.reward__main {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.reward__main:disabled { cursor: default; opacity: 1; }
+.reward__emoji {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--member) 45%, var(--surface));
+  font-size: 38px;
+}
+.reward__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.reward__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-large); line-height: 1.2; }
+.reward__who { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--ink-soft); font-weight: 600; font-size: var(--fs-small); }
+.reward__progress { display: flex; flex-direction: column; gap: var(--sp-1); }
+.reward__count { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-small); }
+.reward__count strong { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-body); }
+.reward__count span { color: var(--ink-soft); font-weight: 600; }
+.progress {
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--border);
+  overflow: hidden;
+}
+.progress__fill {
+  display: block;
+  height: 100%;
+  background: var(--member);
+  transition: width 600ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.reward--ready .progress__fill { background: var(--accent); }
+.everyone-icon--small { width: 52px; height: 52px; font-size: 26px; }
+.boxes-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.boxes-head .count-chip { margin: 0; }
+.boxes-head__week { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.day-picker { display: flex; align-items: center; gap: var(--sp-2); }
+.day-picker__days { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-1); }
+.day-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: var(--sp-1) 0;
+  border: var(--stroke) solid transparent;
+  border-radius: var(--r-field);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+.day-chip strong { font-family: var(--font-display); font-size: var(--fs-large); color: var(--ink); }
+.day-chip--active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.day-chip--active strong { color: var(--on-accent); }
+.box-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--sp-4); align-items: start; }
+.box-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.box-card__title { font-size: var(--fs-large); }
+.box-group { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--border); }
+.box-card__title + .box-group { padding-top: 0; border-top: 0; }
+.box-group__who { display: flex; align-items: center; gap: var(--sp-1); color: var(--ink-soft); font-weight: 600; font-size: var(--fs-small); }
+.box-group__who fp-avatar + fp-avatar { margin-left: -8px; }
+.box-group__who span:last-child { margin-left: var(--sp-1); }
+.box-group__edit { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.box-group__edit .link-btn { font-size: var(--fs-small); color: var(--ink-soft); }
+.box-items { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0 0 0 1.1em; }
+.box-items li { font-size: var(--fs-body); line-height: 1.45; }
+.box-items li::marker { color: var(--accent); }
+.new-chip {
+  margin-left: var(--sp-2);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.notice--holiday { color: var(--holiday); border-color: var(--holiday); font-weight: 600; }
+.rules { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-sm); }
+.rules summary { min-height: 40px; display: flex; align-items: center; font-family: var(--font-display); font-weight: 600; cursor: pointer; }
+.rules__text { display: flex; flex-direction: column; gap: var(--sp-1); max-width: 75ch; margin-top: var(--sp-3); color: var(--ink-soft); font-size: 0.9375rem; }
+.rules__heading { margin-top: var(--sp-3); color: var(--ink); font-family: var(--font-display); font-size: var(--fs-body); }
+.file-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 72px;
+  border: var(--stroke) dashed var(--border-strong);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  cursor: pointer;
+}
+.file-pick span { font-size: var(--fs-body); }
+.file-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file-pick:focus-within { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+.plain-list { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0 0 0 1.1em; }
+.map-row { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: var(--sp-3); font-weight: 600; }
+.mini-boxes { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.mini-boxes li { display: flex; flex-direction: column; gap: var(--sp-1); }
+.mini-boxes strong { font-family: var(--font-display); }
+.mini-boxes__row { display: flex; align-items: flex-start; gap: var(--sp-2); color: var(--ink-soft); font-size: 0.9375rem; }
+.mini-boxes__who { display: flex; flex: none; }
+.mini-boxes__who fp-avatar + fp-avatar { margin-left: -8px; }
+.rules__topic { color: var(--ink); }
+.everyone-icon svg { width: 40px; height: 40px; }
+.everyone-icon--small svg, .board-col__anyone svg { width: 26px; height: 26px; }
+.chore__who svg, .chore__people svg { width: 24px; height: 24px; }
+.board-card__check svg { width: 18px; height: 18px; }
+.chore .check { flex: none; }
+.chore-list { margin: 0; padding: 0; list-style: none; border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-sm); }
+.family-row { display: flex; gap: var(--sp-3); overflow-x: auto; padding: var(--sp-2) var(--sp-1) var(--sp-3); }
+.family-row__btn {
+  display: flex; flex-direction: column; align-items: center; gap: var(--sp-1);
+  min-width: 84px; padding: 0; border: 0; background: none; color: var(--ink);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.family-row__btn > span:not(.everyone-icon) { max-width: 10ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.week-day + .week-day { margin-top: var(--sp-2); }
+.boxes-week { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--ink-soft); font-size: var(--fs-small); font-weight: 600; }
+.boxes-week select { min-height: 36px; padding: 0 var(--sp-2); border-radius: var(--r-field); border: var(--stroke) solid var(--border); background: var(--surface); color: var(--ink); font: inherit; }
+.box-card__title { margin: 0; font-family: var(--font-display); font-weight: 600; }
+.box-group__edit button { padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--accent); cursor: pointer; }
+.import-summary { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-field); background: var(--surface-2); }
+.import-summary h3 { margin: 0; font-size: var(--fs-body); }
+.map-row select { min-height: 44px; padding: 0 var(--sp-2); border-radius: var(--r-field); border: var(--stroke) solid var(--border); background: var(--surface); color: var(--ink); font: inherit; }
+.map-row__kid { overflow: hidden; text-overflow: ellipsis; }
+.cell-editor { min-height: 9rem; resize: vertical; font: inherit; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .star-burst, .chore--done .chore__stars { animation: none; }
+  .star-burst { display: none; }
+}
+.segments--wrap { flex-wrap: wrap; border-radius: var(--r-field); }
+.segments--wrap .segment { flex: 1 1 auto; }
+.segments--wrap .segment span { padding: 0 var(--sp-2); white-space: nowrap; }
+.file-pick svg { width: 28px; height: 28px; flex: none; }
+`;var p1=S`
 .badge {
   padding: 1px 10px;
   border-radius: var(--r-pill);
@@ -1622,395 +1437,885 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stepper svg { width: 20px; height: 20px; }
 .heart svg { width: 24px; height: 24px; }
 .heart--on { color: #d6336c; }
-`;var B3=[b,D,d2,Z`:host { display: contents; }`],p1=class extends y{close(){this.renderRoot.querySelector("fp-sheet")?.close()}open(H){this.dispatchEvent(new CustomEvent("open-sheet",{detail:H,bubbles:!0,composed:!0}))}say(H){this.dispatchEvent(new CustomEvent("message",{detail:H,bubbles:!0,composed:!0}))}get language(){return this.store.hass?.language??"de"}stepper(H,C,V){let L=this.t;return t`<div class="stepper" role="group" aria-label=${V}>
-      <button type="button" class="icon-btn" ?disabled=${H<=1} aria-label=${L("recipes.fewer")} @click=${()=>C(Math.max(1,H-1))}>${s(_2)}</button>
-      <output class="stepper__value" aria-live="polite">${H}</output>
-      <button type="button" class="icon-btn" ?disabled=${H>=50} aria-label=${L("recipes.more")} @click=${()=>C(Math.min(50,H+1))}>${s(B)}</button>
-    </div>`}};p1.styles=B3;var N=class extends p1{constructor(){super(...arguments);this.date="";this.slot="dinner";this.recipeId=null;this.freeText="";this.query="";this.servings=4}connectedCallback(){super.connectedCallback(),this.recipeId=this.entry?.recipe_id??null,this.freeText=this.entry&&!this.entry.recipe_id?this.entry.title:"",this.servings=this.entry?.servings??this.store.recipe(this.recipeId)?.servings??4}async save(C){C.preventDefault();let V=this.store.recipe(this.recipeId);try{await this.store.setPlanEntry(this.date,this.slot,V?{recipeId:V.id,servings:this.servings}:{title:this.freeText.trim()}),this.close()}catch{}}render(){let C=this.t,V=this.store,L=new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format($(this.date)),r=V.recipe(this.recipeId),M=this.query.trim().toLowerCase(),i=I5(V.recipes.filter(m=>!M||m.title.toLowerCase().includes(M))),o=new Intl.DateTimeFormat(this.language,{day:"numeric",month:"numeric"}),d=V.recipe(this.entry?.recipe_id),n=d&&this.entry?n2(d,this.entry.servings,V.shopping):[],p=!!r||!!this.freeText.trim();return t`<fp-sheet .heading=${C("plan.sheet_title",{day:L,slot:C(`plan.slot.${this.slot}`)})} .closeLabel=${C("common.close")}>
+`;var t2=class extends w{close(){this.renderRoot.querySelector("fp-sheet")?.close()}get language(){return this.store.hass?.language??"de"}stepper(V,C,H){let L=H.step??1;return M`<div class="stepper" role="group" aria-label=${H.label}>
+      <button type="button" class="icon-btn" ?disabled=${V<=H.min} aria-label=${H.less} @click=${()=>C(Math.max(H.min,V-L))}>${m(C2)}</button>
+      <output class="stepper__value" aria-live="polite">${V}</output>
+      <button type="button" class="icon-btn" ?disabled=${V>=H.max} aria-label=${H.more} @click=${()=>C(Math.min(H.max,V+L))}>${m($)}</button>
+    </div>`}emojiGrid(V,C,H,L){return M`<div class="avatar-grid">
+      ${C.map(r=>M`<label class="avatar-option">
+          <input type="radio" name=${V} .checked=${H===r} @change=${()=>L(r)} aria-label=${r} />
+          <span aria-hidden="true">${r}</span>
+        </label>`)}
+    </div>`}};t2.styles=[k,F,p1,B1,S`:host { display: contents; }`];var D=class extends t2{constructor(){super(...arguments);this.choreId=null;this.summary="";this.emoji=n5[0];this.who="one";this.assigneeId=null;this.rotation=[];this.repeatMode="weekly";this.startDate=c(new Date);this.weekdays=[d1(new Date)];this.timeOfDay=null;this.stars=1;this.busy=!1}connectedCallback(){super.connectedCallback();let C=this.store.chore(this.choreId);if(!C){this.presetAssignee===null&&(this.who="anyone"),this.assigneeId=this.presetAssignee??this.store.active?.id??this.store.members[0]?.id??null;return}this.summary=C.title,this.emoji=C.emoji,this.who=C.rotation.length?"rotation":C.assignee_id?"one":"anyone",this.assigneeId=C.assignee_id??this.store.members[0]?.id??null,this.rotation=[...C.rotation],this.repeatMode=C.repeat,this.startDate=C.start_date,C.weekdays.length&&(this.weekdays=[...C.weekdays]),this.timeOfDay=C.time_of_day,this.stars=C.stars}get ready(){return!!this.summary.trim()&&!!this.startDate&&(this.who!=="rotation"||this.rotation.length>=2)&&(this.who!=="one"||!!this.assigneeId)&&(this.repeatMode!=="weekly"||this.weekdays.length>0)}async save(C){if(C.preventDefault(),!!this.ready){this.busy=!0;try{await this.store.saveChore({...this.choreId?{id:this.choreId}:{},title:this.summary.trim(),emoji:this.emoji,repeat:this.repeatMode,weekdays:this.repeatMode==="weekly"?this.weekdays:[],start_date:this.startDate,assignee_id:this.who==="one"?this.assigneeId:null,rotation:this.who==="rotation"?this.rotation:[],time_of_day:this.timeOfDay,stars:this.stars}),this.close()}catch{}finally{this.busy=!1}}}async deleteChore(){let C=this.store.chore(this.choreId);if(!(!C||!confirm(this.t("chores.delete_confirm",{title:C.title}))))try{await this.store.deleteChore(C.id),this.close()}catch{}}toggleRotation(C){this.rotation=this.rotation.includes(C)?this.rotation.filter(H=>H!==C):[...this.rotation,C]}toggleWeekday(C){this.weekdays=this.weekdays.includes(C)?this.weekdays.filter(H=>H!==C):[...this.weekdays,C].sort()}render(){let C=this.t,H=this.store.members,L=this.store.chore(this.choreId);return M`<fp-sheet .heading=${C(L?"chores.edit":"chores.new")} .closeLabel=${C("common.close")}>
       <form class="stack" @submit=${this.save}>
-        ${V.recipes.length?t`<fieldset class="field">
-              <legend class="field__label">${C("plan.pick_recipe")}</legend>
-              ${V.recipes.length>6?t`<input class="input" type="search" .value=${this.query} placeholder=${C("plan.search")} aria-label=${C("plan.search")} @input=${m=>this.query=m.target.value} />`:a}
-              <div class="pick-list">
-                ${i.map(m=>t`<label class="pick-option">
-                    <input
-                      type="radio"
-                      name="recipe"
-                      .checked=${this.recipeId===m.id}
-                      @change=${()=>{this.recipeId=m.id,this.freeText="",this.entry?.servings||(this.servings=m.servings)}}
-                    />
-                    <span>
-                      <span class="pick-option__emoji" aria-hidden="true">${m.emoji}</span>
-                      <span class="pick-option__text">
-                        ${m.title}
-                        <small>${m.is_favorite?"❤️ ":""}${m.last_planned_on?C("plan.last_planned",{date:o.format($(m.last_planned_on))}):C("plan.never_planned")}</small>
-                      </span>
-                    </span>
-                  </label>`)}
-              </div>
-            </fieldset>`:t`<p class="help-text">${C("plan.no_recipes")}</p>`}
-        ${r?t`<div class="field"><span class="field__label">${C("plan.servings")}</span>${this.stepper(this.servings,m=>this.servings=m,C("plan.servings"))}</div>`:a}
         <label class="field">
-          <span class="field__label">${C("plan.free_text")}</span>
-          <input
-            class="input"
-            .value=${this.freeText}
-            maxlength="100"
-            placeholder=${C("plan.free_text_example")}
-            @input=${m=>{this.freeText=m.target.value,this.freeText&&(this.recipeId=null)}}
-          />
-        </label>
-        <button class="btn btn--primary" ?disabled=${!p}>${C("plan.save")}</button>
-        ${n.length>0&&this.entry&&this.entry.date>=c(new Date)?t`<button type="button" class="btn" @click=${()=>this.open({type:"shopping",ingredients:n})}>${C("plan.add_missing")} (${n.length})</button>`:a}
-        <div class="btn-row btn-row--center">
-          ${d?t`<button type="button" class="btn btn--small" @click=${()=>this.open({type:"detail",id:d.id,servings:this.entry?.servings})}>${C("plan.show_recipe")}</button>`:a}
-          ${this.entry?t`<button
-                type="button"
-                class="btn btn--small btn--danger"
-                @click=${()=>{this.store.removePlanEntry(this.entry.id).catch(()=>{}),this.close()}}
-              >
-                ${C("plan.remove")}
-              </button>`:a}
-        </div>
-      </form>
-    </fp-sheet>`}};A([S({attribute:!1})],N.prototype,"date",2),A([S({attribute:!1})],N.prototype,"slot",2),A([S({attribute:!1})],N.prototype,"entry",2),A([l()],N.prototype,"recipeId",2),A([l()],N.prototype,"freeText",2),A([l()],N.prototype,"query",2),A([l()],N.prototype,"servings",2);var n1=class extends p1{constructor(){super(...arguments);this.recipeId="";this.initialServings=null;this.servings=4}connectedCallback(){super.connectedCallback(),this.servings=this.initialServings??this.store.recipe(this.recipeId)?.servings??4}render(){let C=this.t,V=this.store.recipe(this.recipeId);if(!V)return a;let L=E1(V.ingredients,V.servings,this.servings),r=(V.instructions??"").split(`
-`).map(M=>M.trim()).filter(Boolean);return t`<fp-sheet .heading=${V.title} .closeLabel=${C("common.close")}>
-      <div class="stack stack--wide">
-        <div class="recipe-hero">
-          <span class="recipe-hero__emoji" aria-hidden="true">${V.emoji}</span>
-          ${V.prep_minutes?t`<span class="recipe-hero__meta">${s($1)} ${C("recipes.minutes",{n:V.prep_minutes})}</span>`:a}
-          <button
-            type="button"
-            class="icon-btn heart ${V.is_favorite?"heart--on":""}"
-            aria-pressed=${V.is_favorite?"true":"false"}
-            aria-label=${C(V.is_favorite?"recipes.favorite_remove":"recipes.favorite_add")}
-            @click=${()=>this.store.setFavorite(V.id,!V.is_favorite).catch(()=>{})}
-          >
-            ${s(V.is_favorite?y2:k2)}
-          </button>
-        </div>
-        <section class="stack">
-          <div class="section-head">
-            <h3 class="section-title">${C("recipes.ingredients")}</h3>
-            ${this.stepper(this.servings,M=>this.servings=M,C("plan.servings"))}
-          </div>
-          <p class="help-text">${C("recipes.servings_count",{n:this.servings})}</p>
-          <ul class="ingredient-list">
-            ${L.map(M=>t`<li><span class="ingredient-list__qty">${h1(M.amount,M.unit)}</span><span>${M.name}</span></li>`)}
-          </ul>
-        </section>
-        ${r.length?t`<section class="stack"><h3 class="section-title">${C("recipes.steps")}</h3><ol class="steps">${r.map(M=>t`<li>${M}</li>`)}</ol></section>`:a}
-        ${V.source_url?t`<a class="link-btn" href=${V.source_url} target="_blank" rel="noreferrer noopener">${s(P2)} ${C("recipes.source")}</a>`:a}
-        <div class="stack">
-          <button type="button" class="btn btn--primary" ?disabled=${L.length===0} @click=${()=>this.open({type:"shopping",ingredients:L})}>
-            ${s(z)} ${C("recipes.to_shopping")}
-          </button>
-          <button type="button" class="btn btn--quiet" @click=${()=>this.open({type:"editor",id:V.id})}>${s(v1)} ${C("recipes.edit")}</button>
-        </div>
-      </div>
-    </fp-sheet>`}};A([S({attribute:!1})],n1.prototype,"recipeId",2),A([S({attribute:!1})],n1.prototype,"initialServings",2),A([l()],n1.prototype,"servings",2);var P=class extends p1{constructor(){super(...arguments);this.recipeId=null;this.summary="";this.emoji=U2[0];this.servings=4;this.minutes="";this.ingredientText="";this.instructions="";this.sourceUrl="";this.busy=!1;this.importUrl="";this.importState=null;this.input=C=>V=>C(V.target.value)}connectedCallback(){super.connectedCallback();let C=this.store.recipe(this.recipeId);C&&(this.summary=C.title,this.emoji=C.emoji,this.servings=C.servings,this.minutes=C.prep_minutes?String(C.prep_minutes):"",this.ingredientText=W5(C.ingredients),this.instructions=C.instructions??"",this.sourceUrl=C.source_url??"")}async importRecipe(){this.importState="busy";try{let C=await this.store.importRecipe(this.importUrl.trim());this.summary=C.title,this.emoji=Q5(C.title),C.servings&&(this.servings=C.servings),this.minutes=C.prep_minutes?String(C.prep_minutes):"",this.ingredientText=C.ingredients.join(`
-`),this.instructions=C.steps.join(`
-`),this.sourceUrl=C.source_url,this.importState="done"}catch(C){let V=C.code??"fetch_failed";this.importState=["no_recipe","bad_url","not_public","too_large"].includes(V)?V:"fetch_failed"}}async save(C){if(C.preventDefault(),!!this.summary.trim()){this.busy=!0;try{let V=Number(this.minutes),L=await this.store.saveRecipe({...this.recipeId?{id:this.recipeId}:{},title:this.summary.trim(),emoji:this.emoji,servings:this.servings,prep_minutes:V>=1&&V<=1440?Math.round(V):null,ingredients:N5(this.ingredientText),instructions:this.instructions.trim()||null,source_url:/^https?:\/\//.test(this.sourceUrl.trim())?this.sourceUrl.trim():null});L&&this.open({type:"detail",id:L.id})}catch{}finally{this.busy=!1}}}async deleteRecipe(){let C=this.store.recipe(this.recipeId);if(!(!C||!confirm(this.t("recipes.delete_confirm",{title:C.title}))))try{await this.store.deleteRecipe(C.id),this.close()}catch{}}render(){let C=this.t,V=this.store.recipe(this.recipeId);return t`<fp-sheet .heading=${C(V?"recipes.edit_title":"recipes.new")} .closeLabel=${C("common.close")}>
-      <form class="stack" @submit=${this.save}>
-        ${V?a:t`<div class="field import-box">
-              <label class="field__label" for="recipe-import">${C("recipes.import.label")}</label>
-              <div class="shopping-input">
-                <input id="recipe-import" class="input" type="url" inputmode="url" .value=${this.importUrl} placeholder=${C("recipes.import.placeholder")} @input=${this.input(L=>this.importUrl=L)} />
-                <button type="button" class="btn btn--small" ?disabled=${!this.importUrl.trim()||this.importState==="busy"} @click=${this.importRecipe}>
-                  ${s(B2)} ${C(this.importState==="busy"?"recipes.import.busy":"recipes.import.submit")}
-                </button>
-              </div>
-              ${this.importState==="done"?t`<p class="help-text" role="status">${C("recipes.import.done")}</p>`:a}
-              ${this.importState&&!["busy","done"].includes(this.importState)?t`<p class="error-text" role="alert">${C(`recipes.import.error.${this.importState}`)}</p>`:a}
-            </div>`}
-        <label class="field">
-          <span class="field__label">${C("recipes.field.title")}</span>
-          <input class="input" .value=${this.summary} maxlength="100" required @input=${this.input(L=>this.summary=L)} />
+          <span class="field__label">${C("chores.field.title")}</span>
+          <input class="input" .value=${this.summary} maxlength="80" required placeholder=${C("chores.field.title_example")} @input=${r=>this.summary=r.target.value} />
         </label>
         <fieldset class="field">
-          <legend class="field__label">${C("recipes.field.emoji")}</legend>
-          <div class="avatar-grid">
-            ${U2.map(L=>t`<label class="avatar-option">
-                <input type="radio" name="emoji" .checked=${this.emoji===L} @change=${()=>this.emoji=L} aria-label=${L} />
-                <span aria-hidden="true">${L}</span>
+          <legend class="field__label">${C("chores.field.emoji")}</legend>
+          ${this.emojiGrid("chore-emoji",n5,this.emoji,r=>this.emoji=r)}
+        </fieldset>
+        <fieldset class="field">
+          <legend class="field__label">${C("chores.field.who")}</legend>
+          <div class="segments segments--wrap">
+            ${["one","rotation","anyone"].map(r=>M`<label class="segment">
+                <input type="radio" name="who" .checked=${this.who===r} @change=${()=>this.who=r} />
+                <span>${C(`chores.who.${r}`)}</span>
+              </label>`)}
+          </div>
+          ${this.who==="one"?M`<div class="member-picker">
+                ${H.map(r=>M`<label class="member-pick">
+                    <input type="radio" name="assignee" .checked=${this.assigneeId===r.id} @change=${()=>this.assigneeId=r.id} aria-label=${r.name} />
+                    <fp-avatar .member=${r} size="m" ?active=${this.assigneeId===r.id}></fp-avatar>
+                    <span>${r.name}</span>
+                  </label>`)}
+              </div>`:n}
+          ${this.who==="rotation"?M`<p class="help-text">${C("chores.rotation_help")}</p>
+                <div class="member-picker">
+                  ${H.map(r=>{let t=this.rotation.indexOf(r.id);return M`<button type="button" class="member-pick" aria-pressed=${t>=0?"true":"false"} @click=${()=>this.toggleRotation(r.id)}>
+                      <fp-avatar .member=${r} size="m" ?active=${t>=0}></fp-avatar>
+                      <span>${r.name}</span>
+                      ${t>=0?M`<span class="member-pick__order">${t+1}</span>`:n}
+                    </button>`})}
+                </div>`:n}
+        </fieldset>
+        <fieldset class="field">
+          <legend class="field__label">${C("chores.field.repeat")}</legend>
+          <div class="segments segments--wrap">
+            ${H3.map(r=>M`<label class="segment">
+                <input type="radio" name="repeat" .checked=${this.repeatMode===r} @change=${()=>this.repeatMode=r} />
+                <span>${C(`chores.repeat.${r}`)}</span>
               </label>`)}
           </div>
         </fieldset>
-        <div class="field-row">
-          <div class="field"><span class="field__label">${C("recipes.field.servings")}</span>${this.stepper(this.servings,L=>this.servings=L,C("recipes.field.servings"))}</div>
-          <label class="field">
-            <span class="field__label">${C("recipes.field.minutes")}</span>
-            <input class="input input--short" type="number" inputmode="numeric" min="1" max="1440" .value=${this.minutes} @input=${this.input(L=>this.minutes=L)} />
-          </label>
+        ${this.repeatMode==="weekly"?M`<fieldset class="field">
+              <legend class="field__label">${C("chores.field.weekdays")}</legend>
+              <div class="weekday-row">
+                ${V3.map(r=>M`<button type="button" class="weekday" aria-pressed=${this.weekdays.includes(r)?"true":"false"} @click=${()=>this.toggleWeekday(r)}>
+                    ${d5(r,this.language)}
+                  </button>`)}
+              </div>
+            </fieldset>`:n}
+        <label class="field">
+          <span class="field__label">${C(this.repeatMode==="none"?"chores.field.date_once":"chores.field.date_start")}</span>
+          <input class="input input--short" type="date" required .value=${this.startDate} @input=${r=>this.startDate=r.target.value} />
+          ${this.repeatMode==="monthly"&&this.startDate?M`<span class="help-text">${C("chores.repeat.desc.monthly",{day:y(this.startDate).getDate()})}</span>`:n}
+        </label>
+        <fieldset class="field">
+          <legend class="field__label">${C("chores.field.time")}</legend>
+          <div class="segments segments--wrap">
+            ${[null,...M1.map(r=>r.id)].map(r=>M`<label class="segment">
+                <input type="radio" name="time" .checked=${this.timeOfDay===r} @change=${()=>this.timeOfDay=r} />
+                <span>${r?`${M1.find(t=>t.id===r)?.emoji} `:""}${C(`chores.time.${r??"any"}`)}</span>
+              </label>`)}
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">${C("chores.field.stars")}</span>
+          <div class="stars-field">
+            ${this.stepper(this.stars,r=>this.stars=r,{min:1,max:L3,label:C("chores.field.stars"),less:C("chores.fewer_stars"),more:C("chores.more_stars")})}
+            <span class="stars-field__preview" aria-hidden="true">${"⭐".repeat(this.stars)}</span>
+          </div>
         </div>
-        <label class="field">
-          <span class="field__label">${C("recipes.field.ingredients")}</span>
-          <span class="help-text" id="ingredients-help">${C("recipes.field.ingredients_help")}</span>
-          <textarea class="input textarea" rows="7" aria-describedby="ingredients-help" .value=${this.ingredientText} @input=${this.input(L=>this.ingredientText=L)}></textarea>
-        </label>
-        <label class="field">
-          <span class="field__label">${C("recipes.field.steps")}</span>
-          <span class="help-text" id="steps-help">${C("recipes.field.steps_help")}</span>
-          <textarea class="input textarea" rows="6" maxlength="10000" aria-describedby="steps-help" .value=${this.instructions} @input=${this.input(L=>this.instructions=L)}></textarea>
-        </label>
-        <label class="field">
-          <span class="field__label">${C("recipes.field.source")}</span>
-          <input class="input" type="url" inputmode="url" maxlength="500" placeholder="https://" .value=${this.sourceUrl} @input=${this.input(L=>this.sourceUrl=L)} />
-        </label>
-        ${this.store.error?t`<p class="error-text" role="alert">${C("recipes.error")}</p>`:a}
-        <button class="btn btn--primary" ?disabled=${!this.summary.trim()||this.busy}>${C("recipes.save")}</button>
-        ${V?t`<button type="button" class="btn btn--danger" @click=${this.deleteRecipe}>${s(U)} ${C("recipes.delete")}</button>`:a}
+        <button class="btn btn--primary" ?disabled=${!this.ready||this.busy}>${C("chores.save")}</button>
+        ${L?M`<button type="button" class="btn btn--danger" @click=${this.deleteChore}>${m(G)} ${C("chores.delete")}</button>`:n}
       </form>
-    </fp-sheet>`}};A([S({attribute:!1})],P.prototype,"recipeId",2),A([l()],P.prototype,"summary",2),A([l()],P.prototype,"emoji",2),A([l()],P.prototype,"servings",2),A([l()],P.prototype,"minutes",2),A([l()],P.prototype,"ingredientText",2),A([l()],P.prototype,"instructions",2),A([l()],P.prototype,"sourceUrl",2),A([l()],P.prototype,"busy",2),A([l()],P.prototype,"importUrl",2),A([l()],P.prototype,"importState",2);var d1=class extends p1{constructor(){super(...arguments);this.ingredients=[];this.selected=new Set;this.busy=!1}get openNames(){return new Set(this.store.shopping.filter(C=>!C.checked).map(C=>C.name.toLowerCase()))}connectedCallback(){super.connectedCallback();let C=this.openNames;this.selected=new Set(this.ingredients.flatMap((V,L)=>Q2(V)||C.has(V.name.toLowerCase())?[]:[L]))}toggle(C){let V=new Set(this.selected);V.has(C)?V.delete(C):V.add(C),this.selected=V}async submit(){let C=this.ingredients.filter((V,L)=>this.selected.has(L)).map(K2);this.busy=!0;try{await this.store.addEntries(C,"merge"),this.say(this.t("to_shopping.done",{n:C.length})),this.close()}catch{}finally{this.busy=!1}}render(){let C=this.t,V=this.openNames;return t`<fp-sheet .heading=${C("to_shopping.title")} .closeLabel=${C("common.close")}>
-      <div class="stack">
-        ${this.ingredients.length===0?t`<p class="help-text">${C("to_shopping.nothing")}</p>`:t`<p class="help-text">${C("to_shopping.text")}</p>
-              <ul class="item-list">
-                ${this.ingredients.map((L,r)=>{let M=K2(L);return t`<li class="item ${this.selected.has(r)?"":"item--skipped"}">
-                    <button type="button" class="check" aria-pressed=${this.selected.has(r)?"true":"false"} aria-label=${G2(L)} @click=${()=>this.toggle(r)}>${s(J)}</button>
-                    <span class="item__body item__body--static">
-                      <span class="item__name">${M.name}</span>
-                      ${M.quantity?t`<span class="item__qty">${M.quantity}</span>`:a}
-                      ${V.has(L.name.toLowerCase())?t`<span class="item__note">${C("to_shopping.already")}</span>`:a}
-                    </span>
-                  </li>`})}
-              </ul>
-              <button type="button" class="btn btn--primary" ?disabled=${this.selected.size===0||this.busy} @click=${this.submit}>
-                ${C("to_shopping.submit",{n:this.selected.size})}
-              </button>`}
-        <button type="button" class="btn btn--quiet" @click=${()=>this.close()}>${C("common.cancel")}</button>
-      </div>
-    </fp-sheet>`}};A([S({attribute:!1})],d1.prototype,"ingredients",2),A([l()],d1.prototype,"selected",2),A([l()],d1.prototype,"busy",2);var q5="family_planner.meals_view",_3=()=>{try{return localStorage.getItem(q5)==="recipes"?"recipes":"plan"}catch{return"plan"}},E=class extends y{constructor(){super(...arguments);this.wide=!1;this.view=_3();this.weekStart=X(new Date);this.query="";this.onlyFavorites=!1}setView(C){this.view=C;try{localStorage.setItem(q5,C)}catch{}}say(C){this.message=C,clearInterval(this.messageTimer),this.messageTimer=window.setTimeout(()=>this.message=void 0,4e3)}get language(){return this.store.hass?.language??"de"}entriesBetween(C,V){let L=c(C),r=c(g(C,V-1));return this.store.plan.filter(M=>M.date>=L&&M.date<=r)}missingCount(C,V,L){return!V||C.date<L||V.ingredients.length===0?null:n2(V,C.servings,this.store.shopping).length}listStatus(C){return C===null?a:C===0?t`<span class="list-status list-status--ok">${s(J)} ${this.t("plan.all_on_list")}</span>`:t`<span class="list-status">${s(z)} ${this.t("plan.missing",{n:C})}</span>`}weekIngredients(C,V){return q2(C.filter(L=>L.date>=V&&this.store.recipe(L.recipe_id)).map(L=>{let r=this.store.recipe(L.recipe_id);return E1(r.ingredients,r.servings,L.servings??r.servings)}))}async copyLastWeek(){try{let C=await this.store.copyWeek(c(g(this.weekStart,-7)),c(this.weekStart));this.say(C?this.t("plan.copied",{n:C}):this.t("plan.copy_nothing"))}catch{}}planView(){let C=this.t,V=c(new Date),L=X(new Date),r=Array.from({length:7},(u,v)=>g(this.weekStart,v)),M=this.entriesBetween(this.weekStart,7),i=this.entriesBetween(g(this.weekStart,-7),7),o=new Intl.DateTimeFormat(this.language,{weekday:"long"}),d=new Intl.DateTimeFormat(this.language,{day:"numeric",month:"numeric"}),n=C("plan.week_of",{date:new Intl.DateTimeFormat(this.language,{day:"numeric",month:"long"}).format(this.weekStart)}),p=(u,v)=>M.find(f=>f.date===u&&f.slot===v),m=(u,v)=>this.sheet={type:"slot",date:u,slot:v,entry:p(u,v)},x=t`<div class="week-grid" role="table" aria-label=${n}>
-      <div class="week-grid__corner" role="columnheader"></div>
-      ${r.map(u=>{let v=c(u);return t`<div role="columnheader" class="week-grid__day ${v===V?"week-grid__day--today":""} ${v<V?"week-grid__day--past":""}">
-          <strong>${o.format(u)}</strong><span>${d.format(u)}</span>
-          ${v===V?t`<span class="badge">${C("plan.today")}</span>`:a}
-        </div>`})}
-      ${D1.map(u=>{let v=C(`plan.slot.${u}`);return t`<div role="rowheader" class="week-grid__slot">${v}</div>
-          ${r.map(f=>{let k=c(f),I=p(k,u),L1=this.store.recipe(I?.recipe_id),j5=["week-cell",I?"week-cell--filled":"week-cell--empty",k===V?"week-cell--today":"",k<V?"week-cell--past":""].join(" "),X5=I?`${o.format(f)}, ${v}: ${I.title}`:`${o.format(f)}: ${C("plan.plan_slot",{slot:v})}`;return t`<button type="button" role="cell" class=${j5} aria-label=${X5} @click=${()=>m(k,u)}>
-              ${I?t`<span class="week-cell__emoji" aria-hidden="true">${L1?.emoji??"🍽️"}</span>
-                    <span class="week-cell__title">${I.title}</span>
-                    <span class="week-cell__meta">
-                      ${L1?t`<span>${C("recipes.servings_count",{n:I.servings??L1.servings})}</span>`:a}
-                      ${this.listStatus(this.missingCount(I,L1,V))}
-                    </span>`:s(B)}
-            </button>`})}`})}
-    </div>`,h=t`<ol class="day-list">
-      ${r.map(u=>{let v=c(u);return t`<li class="day ${v===V?"day--today":""} ${v<V?"day--past":""}">
-          <h3 class="day__head">
-            <span>${o.format(u)}</span><span class="day__date">${d.format(u)}</span>
-            ${v===V?t`<span class="badge">${C("plan.today")}</span>`:a}
-          </h3>
-          ${D1.map(f=>{let k=p(v,f),I=this.store.recipe(k?.recipe_id),L1=C(`plan.slot.${f}`);return t`<button type="button" class="slot ${k?"":"slot--empty"}" @click=${()=>m(v,f)}>
-              <span class="slot__label">${L1}</span>
-              ${k?t`<span class="slot__meal">
-                    <span class="slot__emoji" aria-hidden="true">${I?.emoji??"🍽️"}</span>
-                    <span class="slot__text"><span class="slot__title">${k.title}</span>${this.listStatus(this.missingCount(k,I,V))}</span>
-                  </span>`:t`<span class="slot__meal slot__meal--empty">${s(B)} ${C("plan.plan_slot",{slot:L1})}</span>`}
-            </button>`})}
-        </li>`})}
-    </ol>`;return t`<div class="stack">
-      <div class="week-nav">
-        <button type="button" class="icon-btn" aria-label=${C("plan.prev_week")} @click=${()=>this.weekStart=g(this.weekStart,-7)}>${s(P1)}</button>
-        <div class="week-nav__label">
-          <strong>${n}</strong>
-          ${c(this.weekStart)===c(L)?a:t`<button type="button" class="link-btn" @click=${()=>this.weekStart=L}>${C("plan.this_week")}</button>`}
+    </fp-sheet>`}};d([h({attribute:!1})],D.prototype,"choreId",2),d([h({attribute:!1})],D.prototype,"presetAssignee",2),d([s()],D.prototype,"summary",2),d([s()],D.prototype,"emoji",2),d([s()],D.prototype,"who",2),d([s()],D.prototype,"assigneeId",2),d([s()],D.prototype,"rotation",2),d([s()],D.prototype,"repeatMode",2),d([s()],D.prototype,"startDate",2),d([s()],D.prototype,"weekdays",2),d([s()],D.prototype,"timeOfDay",2),d([s()],D.prototype,"stars",2),d([s()],D.prototype,"busy",2);var i3=5,q=class extends t2{constructor(){super(...arguments);this.rewardId=null;this.presetMember=null;this.summary="";this.emoji=A5[0];this.memberId=null;this.cost=20;this.busy=!1}connectedCallback(){super.connectedCallback();let C=this.store.rewards.find(H=>H.id===this.rewardId);if(!C){let H=this.store.members;this.memberId=this.presetMember??H.find(L=>L.role==="child")?.id??H[0]?.id??null;return}this.summary=C.title,this.emoji=C.emoji,this.memberId=C.member_id,this.cost=C.cost}async save(C){if(C.preventDefault(),!(!this.summary.trim()||!this.memberId)){this.busy=!0;try{await this.store.saveReward({...this.rewardId?{id:this.rewardId}:{},title:this.summary.trim(),emoji:this.emoji,member_id:this.memberId,cost:this.cost}),this.close()}catch{}finally{this.busy=!1}}}async deleteReward(){let C=this.store.rewards.find(H=>H.id===this.rewardId);if(!(!C||!confirm(this.t("rewards.delete_confirm",{title:C.title}))))try{await this.store.deleteReward(C.id),this.close()}catch{}}render(){let C=this.t,H=this.store.rewards.find(L=>L.id===this.rewardId);return M`<fp-sheet .heading=${C(H?"rewards.edit":"rewards.new")} .closeLabel=${C("common.close")}>
+      <form class="stack" @submit=${this.save}>
+        <label class="field">
+          <span class="field__label">${C("rewards.field.title")}</span>
+          <input class="input" .value=${this.summary} maxlength="80" required placeholder=${C("rewards.field.title_example")} @input=${L=>this.summary=L.target.value} />
+        </label>
+        <fieldset class="field">
+          <legend class="field__label">${C("rewards.field.emoji")}</legend>
+          ${this.emojiGrid("reward-emoji",A5,this.emoji,L=>this.emoji=L)}
+        </fieldset>
+        <fieldset class="field">
+          <legend class="field__label">${C("rewards.field.member")}</legend>
+          <div class="member-picker">
+            ${this.store.members.map(L=>M`<label class="member-pick">
+                <input type="radio" name="reward-member" .checked=${this.memberId===L.id} @change=${()=>this.memberId=L.id} aria-label=${L.name} />
+                <fp-avatar .member=${L} size="m" ?active=${this.memberId===L.id}></fp-avatar>
+                <span>${L.name}</span>
+              </label>`)}
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">${C("rewards.field.cost")}</span>
+          <div class="stars-field">
+            ${this.stepper(this.cost,L=>this.cost=L,{min:i3,max:500,step:i3,label:C("rewards.field.cost"),less:C("rewards.fewer"),more:C("rewards.more")})}
+            <span class="stars-field__preview" aria-hidden="true">⭐</span>
+          </div>
         </div>
-        <button type="button" class="icon-btn" aria-label=${C("plan.next_week")} @click=${()=>this.weekStart=g(this.weekStart,7)}>${s(j)}</button>
+        <button class="btn btn--primary" ?disabled=${!this.summary.trim()||!this.memberId||this.busy}>${C("rewards.save")}</button>
+        ${H?M`<button type="button" class="btn btn--danger" @click=${this.deleteReward}>${m(G)} ${C("rewards.delete")}</button>`:n}
+      </form>
+    </fp-sheet>`}};d([h({attribute:!1})],q.prototype,"rewardId",2),d([h({attribute:!1})],q.prototype,"presetMember",2),d([s()],q.prototype,"summary",2),d([s()],q.prototype,"emoji",2),d([s()],q.prototype,"memberId",2),d([s()],q.prototype,"cost",2),d([s()],q.prototype,"busy",2);var a3={ATTRIBUTE:1,CHILD:2,PROPERTY:3,BOOLEAN_ATTRIBUTE:4,EVENT:5,ELEMENT:6},O2=e=>(...V)=>({_$litDirective$:e,values:V}),T1=class{constructor(V){}get _$AU(){return this._$AM._$AU}_$AT(V,C,H){this._$Ct=V,this._$AM=C,this._$Ci=H}_$AS(V,C){return this.update(V,C)}update(V,C){return this.render(...C)}};var{I:m0}=K5,o3=e=>e;var n3=()=>document.createComment(""),F1=(e,V,C)=>{let H=e._$AA.parentNode,L=V===void 0?e._$AB:V._$AA;if(C===void 0){let r=H.insertBefore(n3(),L),t=H.insertBefore(n3(),L);C=new m0(r,t,e,e.options)}else{let r=C._$AB.nextSibling,t=C._$AM,i=t!==e;if(i){let a;C._$AQ?.(e),C._$AM=e,C._$AP!==void 0&&(a=e._$AU)!==t._$AU&&C._$AP(a)}if(r!==L||i){let a=C._$AA;for(;a!==r;){let p=o3(a).nextSibling;o3(H).insertBefore(a,L),a=p}}}return C},l1=(e,V,C=e)=>(e._$AI(V,C),e),v0={},w2=(e,V=v0)=>e._$AH=V,A3=e=>e._$AH,k2=e=>{e._$AR(),e._$AA.remove()};var H1=O2(class extends T1{constructor(){super(...arguments),this.key=n}render(e,V){return this.key=e,V}update(e,[V,C]){return V!==this.key&&(w2(e),this.key=V),C}});var d3=(e,V,C)=>{let H=new Map;for(let L=V;L<=C;L++)H.set(e[L],L);return H},Q=O2(class extends T1{constructor(e){if(super(e),e.type!==a3.CHILD)throw Error("repeat() can only be used in text expressions")}dt(e,V,C){let H;C===void 0?C=V:V!==void 0&&(H=V);let L=[],r=[],t=0;for(let i of e)L[t]=H?H(i,t):t,r[t]=C(i,t),t++;return{values:r,keys:L}}render(e,V,C){return this.dt(e,V,C).values}update(e,[V,C,H]){let L=A3(e),{values:r,keys:t}=this.dt(V,C,H);if(!Array.isArray(L))return this.ut=t,r;let i=this.ut??=[],a=[],p,o,A=0,l=L.length-1,v=0,f=r.length-1;for(;A<=l&&v<=f;)if(L[A]===null)A++;else if(L[l]===null)l--;else if(i[A]===t[v])a[v]=l1(L[A],r[v]),A++,v++;else if(i[l]===t[f])a[f]=l1(L[l],r[f]),l--,f--;else if(i[A]===t[f])a[f]=l1(L[A],r[f]),F1(e,a[f+1],L[A]),A++,f--;else if(i[l]===t[v])a[v]=l1(L[l],r[v]),F1(e,L[A],L[l]),l--,v++;else if(p===void 0&&(p=d3(t,v,f),o=d3(i,A,l)),p.has(i[A]))if(p.has(i[l])){let u=o.get(t[v]),x=u!==void 0?L[u]:null;if(x===null){let g=F1(e,L[A]);l1(g,r[v]),a[v]=g}else a[v]=l1(x,r[v]),F1(e,L[A],x),L[u]=null;v++}else k2(L[l]),l--;else k2(L[A]),A++;for(;v<=f;){let u=F1(e,a[f+1]);l1(u,r[v]),a[v++]=u}for(;A<=l;){let u=L[A++];u!==null&&k2(u)}return this.ut=t,w2(e,a),r1}});var p3=["today","week","all","rewards"],l3="family_planner.chores_view",s1="all",p5="any",c0=()=>{try{let e=localStorage.getItem(l3);return e&&p3.includes(e)?e:"today"}catch{return"today"}},Y=class extends w{constructor(){super(...arguments);this.wide=!1;this.view=c0();this.filter=null;this.boardDate=c(new Date)}get language(){return this.store.hass?.language??"de"}get currentFilter(){return this.filter??this.store.active?.id??s1}setView(C){this.view=C;try{localStorage.setItem(l3,C)}catch{}}toggle(C){let H=!C.completion;H&&(this.burst={key:C.key,stars:C.chore.stars},clearTimeout(this.burstTimer),this.burstTimer=window.setTimeout(()=>this.burst=void 0,1e3)),this.store.setDone(C.chore,C.date,H,C.assigneeId).catch(()=>{})}burstFor(C){return this.burst?.key===C?M`<span class="star-burst" aria-hidden="true">+${this.burst.stars} ⭐</span>`:n}memberIds(){return new Set(this.store.members.map(C=>C.id))}onDay(C,H=!1){let L=this.currentFilter;return r2(C,this.store.chores,this.store.completions,this.memberIds(),H).filter(r=>L===s1||r.assigneeId===L||r.assigneeId===null||r.completion?.completed_by===L)}weekStars(){let C=T(new Date);return r3(this.store.completions,c(C),c(Z(C,6)))}dayName(C){let H=this.t;return C===c(new Date)?H("chores.today"):C===c(Z(new Date,1))?H("chores.tomorrow"):new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"numeric"}).format(y(C))}row(C){let H=this.t,L=this.store,{chore:r,completion:t,overdue:i}=C,a=L.member(t?.completed_by??C.assigneeId),p=!!t,o=null;return p&&a?o=H("chores.done_by",{name:a.name}):i?o=H("chores.overdue",{date:new Intl.DateTimeFormat(this.language,{weekday:"short",day:"numeric",month:"numeric"}).format(y(C.date))}):r.time_of_day&&(o=`${e3(r.time_of_day)} ${H(`chores.time.${r.time_of_day}`)}`),M`<li class="chore ${p?"chore--done":""} ${i?"chore--overdue":""}">
+      <button type="button" class="check" aria-pressed=${p?"true":"false"} aria-label=${H(p?"chores.uncheck":"chores.check",{title:r.title})} @click=${()=>this.toggle(C)}>
+        ${m(U)}${this.burstFor(C.key)}
+      </button>
+      <span class="chore__emoji" aria-hidden="true">${r.emoji}</span>
+      <span class="chore__body">
+        <span class="chore__title">${r.title}</span>
+        ${o?M`<span class="chore__note">${o}</span>`:n}
+      </span>
+      <span class="chore__stars" aria-label="${r.stars} ⭐">${"⭐".repeat(r.stars)}</span>
+      <span class="chore__who" title=${a?.name??H("chores.anyone")}>
+        ${a?M`<fp-avatar .member=${a} size="xs"></fp-avatar>`:M`<span aria-label=${H("chores.anyone")} role="img">${m(n1)}</span>`}
+      </span>
+    </li>`}list(C){return M`<ul class="chore-list">${Q(C,H=>H.key,H=>this.row(H))}</ul>`}familyRow(C){let H=this.t,L=this.store,r=this.currentFilter,t=this.view==="rewards";return M`<div class="family-row" role="group" aria-label=${H("chores.filter_label")}>
+      ${L.members.map(i=>{let a=Math.max(0,L.balance(i.id)),p=H("chores.stars",{n:t?a:C.get(i.id)??0});return M`<button
+          type="button"
+          class="family-row__btn"
+          aria-pressed=${r===i.id?"true":"false"}
+          aria-label=${t?`${i.name}: ${H("rewards.balance",{n:a})}`:H("chores.stars_label",{name:i.name,n:C.get(i.id)??0})}
+          @click=${()=>this.filter=i.id}
+        >
+          <fp-avatar .member=${i} size="l" ?active=${r===i.id}></fp-avatar>
+          <span>${i.name}</span>
+          <span class="star-count" aria-hidden="true">${p}</span>
+        </button>`})}
+      <button type="button" class="family-row__btn" aria-pressed=${r===s1?"true":"false"} @click=${()=>this.filter=s1}>
+        <span class="everyone-icon ${r===s1?"everyone-icon--active":""}" aria-hidden="true">${m(n1)}</span>
+        <span>${H("chores.filter_all")}</span>
+      </button>
+    </div>`}todayView(){let C=this.t,H=this.onDay(c(new Date),!0);return H.some(L=>!L.completion)?this.list(H):M`<div class="placeholder placeholder--compact">
+        <span class="placeholder__icon tile--chores" aria-hidden="true">🎉</span>
+        <h2>${C("chores.empty_today_title")}</h2>
+        <p>${C("chores.empty_today_text")}</p>
       </div>
-      ${this.wide?x:h}
-      <div class="btn-row">
-        <button type="button" class="btn" @click=${()=>this.sheet={type:"shopping",ingredients:this.weekIngredients(M,V)}}>
-          ${s(z)} ${C("plan.week_to_shopping")}
-        </button>
-        ${i.length>0&&c(r[6])>=V?t`<button type="button" class="btn btn--quiet" @click=${this.copyLastWeek}>${s(b2)} ${C("plan.copy_last_week")}</button>`:a}
-      </div>
-    </div>`}recipesView(){let C=this.t,V=this.store.recipes;if(V.length===0)return t`<div class="placeholder placeholder--compact">
-        <span class="placeholder__icon tile--meals" aria-hidden="true">📖</span>
-        <h2>${C("recipes.empty_title")}</h2>
-        <p>${C("recipes.empty_text")}</p>
-        <button type="button" class="btn btn--primary" @click=${()=>this.sheet={type:"editor",id:null}}>${s(B)} ${C("recipes.new")}</button>
-      </div>`;let L=this.query.trim().toLowerCase(),r=V.filter(M=>(!L||M.title.toLowerCase().includes(L))&&(!this.onlyFavorites||M.is_favorite)).sort((M,i)=>Number(i.is_favorite)-Number(M.is_favorite)||M.title.localeCompare(i.title));return t`<div class="stack">
-      <div class="shopping-input">
-        <input class="input" type="search" .value=${this.query} placeholder=${C("recipes.search")} aria-label=${C("recipes.search")} @input=${M=>this.query=M.target.value} />
-        <button type="button" class="icon-btn icon-btn--primary" aria-label=${C("recipes.new")} @click=${()=>this.sheet={type:"editor",id:null}}>${s(B)}</button>
-      </div>
-      <div class="segments segments--inline" role="radiogroup" aria-label=${C("recipes.filter.all")}>
-        ${[!1,!0].map(M=>t`<label class="segment">
-            <input type="radio" name="recipe-filter" .checked=${this.onlyFavorites===M} @change=${()=>this.onlyFavorites=M} />
-            <span>${M?`❤️ ${C("recipes.filter.favorites")}`:C("recipes.filter.all")}</span>
-          </label>`)}
-      </div>
-      ${r.length===0?t`<p class="help-text">${this.onlyFavorites&&!L?C("recipes.no_favorites"):C("recipes.none_found",{query:this.query})}</p>`:a}
-      <ul class="recipe-grid">
-        ${V1(r,M=>M.id,M=>t`<li>
-            <button type="button" class="recipe-card" @click=${()=>this.sheet={type:"detail",id:M.id}}>
-              <span class="recipe-card__emoji" aria-hidden="true">${M.emoji}</span>
-              ${M.is_favorite?t`<span class="recipe-card__heart" aria-label=${C("recipes.filter.favorites")}>❤️</span>`:a}
-              <span class="recipe-card__title">${M.title}</span>
-              ${M.prep_minutes?t`<span class="recipe-card__meta">${s($1)} ${C("recipes.minutes",{n:M.prep_minutes})}</span>`:a}
+      ${H.length?this.list(H):n}`}weekView(){let C=this.t,H=c(new Date);return Array.from({length:7},(L,r)=>c(Z(new Date,r))).map(L=>{let r=this.onDay(L,L===H);return M`<section class="group week-day">
+        <h2 class="group__title">${this.dayName(L)}</h2>
+        ${r.length?this.list(r):M`<p class="help-text">${C("chores.empty_day")}</p>`}
+      </section>`})}allView(){let C=this.t,H=this.store,L=this.currentFilter,r=c(new Date),t=H.chores.filter(a=>a.repeat!=="none"||a.start_date>=r||!H.completions.some(p=>p.chore_id===a.id)).filter(a=>L===s1||a.assignee_id===L||a.rotation.includes(L)||!a.assignee_id&&a.rotation.length===0).sort((a,p)=>a.title.localeCompare(p.title)),i=H.canManage;return M`<ul class="chore-list">
+      ${Q(t,a=>a.id,a=>{let p=(a.rotation.length?a.rotation:a.assignee_id?[a.assignee_id]:[]).map(o=>H.member(o)).filter(o=>!!o);return M`<li class="chore">
+            <button type="button" class="chore__edit" ?disabled=${!i} @click=${()=>this.sheet={type:"chore",id:a.id}}>
+              <span class="chore__emoji" aria-hidden="true">${a.emoji}</span>
+              <span class="chore__body">
+                <span class="chore__title">${a.title}</span>
+                <span class="chore__note">${M3(a,C,this.language)}</span>
+              </span>
+              <span class="chore__people">
+                ${p.length?p.map(o=>M`<fp-avatar .member=${o} size="xs"></fp-avatar>`):M`<span role="img" aria-label=${C("chores.anyone")}>${m(n1)}</span>`}
+              </span>
+              ${i?M`<span class="chore__who">${m(E)}</span>`:n}
             </button>
-          </li>`)}
-      </ul>
-    </div>`}render(){let C=this.t,V=this.store;return t`<div class="stack stack--wide">
-        <header class="page-head"><h1>${C("meals.title")}</h1></header>
-        <div class="segments" role="radiogroup" aria-label=${C("meals.title")}>
-          ${["plan","recipes"].map(L=>t`<label class="segment">
-              <input type="radio" name="meals-view" .checked=${this.view===L} @change=${()=>this.setView(L)} />
-              <span>${C(`meals.view.${L}`)}</span>
+          </li>`})}
+    </ul>`}board(C){let H=this.t,L=this.store,r=c(new Date),t=this.boardDate,i=r2(t,L.chores,L.completions,this.memberIds(),t===r),a=[...L.members.map(A=>({member:A,items:i.filter(l=>l.assigneeId===A.id)})),{member:null,items:i.filter(A=>A.assigneeId===null)}],p=new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(y(t)),o=A=>this.boardDate=c(Z(y(t),A));return M`<div class="board">
+      <div class="board__nav">
+        <button type="button" class="icon-btn" aria-label=${H("chores.board.prev_day")} @click=${()=>o(-1)}>${m(t1)}</button>
+        <strong class="board__date">${t===r?`${H("chores.today")}, ${p}`:p}</strong>
+        <button type="button" class="icon-btn" aria-label=${H("chores.board.next_day")} @click=${()=>o(1)}>${m(E)}</button>
+        ${t!==r?M`<button type="button" class="link-btn" @click=${()=>this.boardDate=r}>${H("chores.board.back_today")}</button>`:n}
+      </div>
+      <div class="board__columns">
+        ${a.map(({member:A,items:l})=>{let v=A?.name??H("chores.board.anyone"),f=l.filter(x=>!x.completion).length,u=[...M1.map(x=>x.id),p5].map(x=>({time:x,list:l.filter(g=>(g.chore.time_of_day??p5)===x)})).filter(x=>x.list.length>0);return M`<section
+            class="board-col ${A?"":"board-col--anyone"} ${f===0&&l.length?"board-col--done":""}"
+            style=${A?`--member: ${C1(A.color)}`:""}
+            aria-label=${v}
+          >
+            <header class="board-col__head">
+              ${A?M`<fp-avatar .member=${A} size="m" ?active=${L.active?.id===A.id}></fp-avatar>`:M`<span class="board-col__anyone" aria-hidden="true">${m(n1)}</span>`}
+              <span class="board-col__who">
+                <strong>${v}</strong>
+                ${A?M`<span>${H("chores.stars",{n:C.get(A.id)??0})}</span>`:n}
+              </span>
+              ${L.canManage?M`<button type="button" class="icon-btn icon-btn--small" aria-label=${H("chores.board.new_for",{name:v})} @click=${()=>this.sheet={type:"chore",id:null,assigneeId:A?.id??null}}>
+                    ${m($)}
+                  </button>`:n}
+            </header>
+            ${u.length===0?M`<p class="board-col__empty">${H("chores.board.empty")}</p>`:n}
+            ${u.map(({time:x,list:g})=>M`<div class="board-col__group">
+                <h3 class="board-col__time">
+                  ${x!==p5?M`<span aria-hidden="true">${M1.find(b=>b.id===x)?.emoji}</span>`:n}
+                  ${H(`chores.time.${x}`)}
+                </h3>
+                <ul class="board-col__list">
+                  ${Q(g,b=>b.key,b=>this.card(b,A))}
+                </ul>
+              </div>`)}
+          </section>`})}
+      </div>
+    </div>`}card(C,H){let L=this.t,r=!!C.completion,t=!H&&C.completion?this.store.member(C.completion.completed_by):void 0;return M`<li>
+      <button
+        type="button"
+        class="board-card ${r?"board-card--done":""} ${C.overdue?"board-card--overdue":""}"
+        aria-pressed=${r?"true":"false"}
+        aria-label=${L(r?"chores.uncheck":"chores.check",{title:C.chore.title})}
+        @click=${()=>this.toggle(C)}
+      >
+        <span class="board-card__emoji" aria-hidden="true">${C.chore.emoji}</span>
+        <span class="board-card__body">
+          <span class="board-card__title">${C.chore.title}</span>
+          <span class="board-card__meta" aria-hidden="true">${"⭐".repeat(C.chore.stars)}${t?M`<fp-avatar .member=${t} size="xs"></fp-avatar>`:n}</span>
+        </span>
+        <span class="board-card__check" aria-hidden="true">${m(U)}</span>
+        ${this.burstFor(C.key)}
+      </button>
+    </li>`}rewardsView(){let C=this.t,H=this.store,L=this.currentFilter,r=o=>L===s1||o.member_id===L,t=H.rewards.filter(o=>!o.redeemed_at&&r(o)&&H.member(o.member_id)).sort((o,A)=>o.cost-A.cost),i=H.rewards.filter(o=>o.redeemed_at&&r(o)).sort((o,A)=>A.redeemed_at.localeCompare(o.redeemed_at)).slice(0,10),a=new Intl.DateTimeFormat(this.language,{day:"numeric",month:"long"}),p=async(o,A)=>{confirm(C("rewards.redeem_confirm",{title:o.title,name:A.name,cost:o.cost}))&&await H.redeemReward(o.id).catch(()=>{})};return M`${t.length===0?M`<div class="placeholder placeholder--compact">
+            <span class="placeholder__icon tile--chores" aria-hidden="true">🎁</span>
+            <h2>${C("rewards.empty_title")}</h2>
+            <p>${H.canManage?C("rewards.empty_text"):C("rewards.empty_child")}</p>
+            ${H.canManage?M`<button type="button" class="btn btn--primary" @click=${()=>this.openReward()}>${m($)} ${C("rewards.new")}</button>`:n}
+          </div>`:M`<ul class="reward-list">
+            ${Q(t,o=>o.id,o=>{let A=H.member(o.member_id),l=Math.max(0,H.balance(o.member_id)),v=l>=o.cost,f=Math.min(100,Math.round(l/o.cost*100));return M`<li class="reward ${v?"reward--ready":""}" style="--member: ${C1(A.color)}">
+                  <button type="button" class="reward__main" ?disabled=${!H.canManage} @click=${()=>this.sheet={type:"reward",id:o.id}}>
+                    <span class="reward__emoji" aria-hidden="true">${o.emoji}</span>
+                    <span class="reward__body">
+                      <span class="reward__title">${o.title}</span>
+                      <span class="reward__who"><fp-avatar .member=${A} size="xs"></fp-avatar> ${A.name}</span>
+                    </span>
+                  </button>
+                  <div class="reward__progress">
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax=${o.cost}
+                      aria-valuenow=${Math.min(l,o.cost)}
+                      aria-label=${C("rewards.progress",{have:Math.min(l,o.cost),cost:o.cost})}
+                    >
+                      <span class="progress__fill" style="width: ${f}%"></span>
+                    </div>
+                    <span class="reward__count">
+                      <strong>${v?C("rewards.ready"):C("rewards.progress",{have:l,cost:o.cost})}</strong>
+                      ${v?n:M`<span>${C("rewards.still_needed",{n:o.cost-l})}</span>`}
+                    </span>
+                  </div>
+                  ${v&&H.canManage?M`<button type="button" class="btn btn--primary btn--small" @click=${()=>p(o,A)}>${C("rewards.redeem")}</button>`:n}
+                </li>`})}
+          </ul>`}
+      ${i.length?M`<section class="group group--trolley">
+            <h2 class="group__title">${C("rewards.history")}</h2>
+            <ul class="chore-list">
+              ${i.map(o=>{let A=H.member(o.member_id);return M`<li class="chore">
+                  <span class="chore__emoji" aria-hidden="true">${o.emoji}</span>
+                  <span class="chore__body">
+                    <span class="chore__title">${o.title}</span>
+                    <span class="chore__note">${C("rewards.redeemed_on",{date:a.format(new Date(o.redeemed_at))})}</span>
+                  </span>
+                  <span class="chore__stars">${o.cost} ⭐</span>
+                  ${A?M`<fp-avatar .member=${A} size="xs"></fp-avatar>`:n}
+                </li>`})}
+            </ul>
+          </section>`:n}`}openReward(){let C=this.currentFilter;this.sheet={type:"reward",id:null,memberId:C===s1?null:C}}render(){let C=this.t,H=this.store,L=this.weekStars(),r=H.chores.length>0,t=this.wide&&this.view==="today"&&r,i=this.view==="rewards";return M`<div class="stack stack--wide">
+        <header class="page-head">
+          <h1>${C("chores.title")}</h1>
+          ${H.canManage?M`<button
+                type="button"
+                class="icon-btn icon-btn--primary"
+                aria-label=${C(i?"rewards.new":"chores.new")}
+                @click=${()=>i?this.openReward():this.sheet={type:"chore",id:null}}
+              >
+                ${m($)}
+              </button>`:n}
+        </header>
+        ${t?n:this.familyRow(L)}
+        <div class="segments segments--compact" role="radiogroup" aria-label=${C("chores.title")}>
+          ${p3.map(a=>M`<label class="segment">
+              <input type="radio" name="chores-view" .checked=${this.view===a} @change=${()=>this.setView(a)} />
+              <span>${C(`chores.view.${a}`)}</span>
             </label>`)}
         </div>
-        ${this.message?t`<div class="notice" role="status"><p>${this.message}</p></div>`:a}
-        ${V.error?t`<div class="notice notice--error" role="alert">
-              <p>${C("recipes.error")} (${V.error})</p>
-              <button type="button" class="btn btn--small" @click=${()=>V.dismissError()}>${C("common.ok")}</button>
-            </div>`:a}
-        ${this.view==="plan"?this.planView():this.recipesView()}
+        ${H.error?M`<div class="notice notice--error" role="alert">
+              <p>${C(i?"rewards.error":"chores.error")} (${H.error})</p>
+              <button type="button" class="btn btn--small" @click=${()=>H.dismissError()}>${C("common.ok")}</button>
+            </div>`:n}
+        ${i?this.rewardsView():r?t?this.board(L):this.view==="today"?this.todayView():this.view==="week"?this.weekView():this.allView():M`<div class="placeholder placeholder--compact">
+                <span class="placeholder__icon tile--chores" aria-hidden="true">🧹</span>
+                <h2>${C("chores.empty_title")}</h2>
+                <p>${C("chores.empty_text")}</p>
+                ${H.canManage?M`<button type="button" class="btn btn--primary" @click=${()=>this.sheet={type:"chore",id:null}}>${m($)} ${C("chores.new")}</button>`:n}
+              </div>`}
       </div>
-      ${this.sheetElement()}`}sheetElement(){let C=this.sheet;if(!C)return a;let V=this.store,L=this.t,r={open:o=>this.sheet=o.detail,message:o=>this.say(o.detail),closed:()=>this.sheet=void 0},M=JSON.stringify([C.type,"id"in C?C.id:"date"in C?`${C.date}${C.slot}`:Date.now()]),i;return C.type==="slot"?i=t`<fp-plan-slot-sheet .store=${V} .t=${L} .date=${C.date} .slot=${C.slot} .entry=${C.entry} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-plan-slot-sheet>`:C.type==="detail"?i=t`<fp-recipe-detail .store=${V} .t=${L} .recipeId=${C.id} .initialServings=${C.servings??null} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-recipe-detail>`:C.type==="editor"?i=t`<fp-recipe-editor .store=${V} .t=${L} .recipeId=${C.id} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-recipe-editor>`:i=t`<fp-to-shopping-sheet .store=${V} .t=${L} .ingredients=${C.ingredients} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-to-shopping-sheet>`,t2(M,i)}};E.styles=[b,D,d2,Z`:host { display: block; }`],A([S({type:Boolean})],E.prototype,"wide",2),A([l()],E.prototype,"view",2),A([l()],E.prototype,"weekStart",2),A([l()],E.prototype,"sheet",2),A([l()],E.prototype,"message",2),A([l()],E.prototype,"query",2),A([l()],E.prototype,"onlyFavorites",2);var l1=[{id:"produce",emoji:"🥕"},{id:"bakery",emoji:"🥖"},{id:"dairy",emoji:"🧀"},{id:"meat_fish",emoji:"🥩"},{id:"pantry",emoji:"🥫"},{id:"frozen",emoji:"🧊"},{id:"sweets",emoji:"🍫"},{id:"drinks",emoji:"🧃"},{id:"toiletries",emoji:"🧴"},{id:"household",emoji:"🧽"},{id:"other",emoji:"🛒"}],g1=e=>(l1.find(H=>H.id===e)??l1[l1.length-1]).emoji,j2=e=>{let H=l1.findIndex(C=>C.id===e);return H===-1?l1.length:H};var P3=10,W=class extends y{constructor(){super(...arguments);this.input="";this.copied=!1;this.editName="";this.editQuantity="";this.editCategory="other"}get open(){return this.store.shopping.filter(C=>!C.checked).sort((C,V)=>C.created_at.localeCompare(V.created_at))}get trolley(){return this.store.shopping.filter(C=>C.checked).sort((C,V)=>(V.checked_at??"").localeCompare(C.checked_at??""))}groups(C){let V=new Map;for(let L of C)V.set(L.category,[...V.get(L.category)??[],L]);return[...V.entries()].sort(([L],[r])=>j2(L)-j2(r))}chips(C,V){let L=new Set(C.map(M=>M.name.toLowerCase())),r=M=>V&&M.key.startsWith(V)?1:0;return this.store.suggestions.filter(M=>!L.has(M.key)&&(!V||M.key.includes(V))).sort((M,i)=>r(i)-r(M)||i.use_count-M.use_count).slice(0,P3)}submit(C){C.preventDefault();let V=this.input.trim();V&&(this.input="",this.store.addText(V).catch(()=>{this.input=V}))}pickChip(C){let{quantity:V}=z2(this.input);this.input="",this.store.addEntries([{name:C.name,quantity:V,category:C.category}]).catch(()=>{})}async share(C){let V=[this.t("shopping.title"),...C.flatMap(([L,r])=>["",`${g1(L)} ${this.t(`category.${L}`)}`,...r.map(M=>`– ${M.name}${M.quantity?` (${M.quantity})`:""}`)])].join(`
-`);if(navigator.share){navigator.share({text:V}).catch(()=>{});return}try{await navigator.clipboard.writeText(V),this.copied=!0,setTimeout(()=>this.copied=!1,2e3)}catch{}}edit(C){this.editing=C,this.editName=C.name,this.editQuantity=C.quantity??"",this.editCategory=C.category}closeSheet(){this.renderRoot.querySelector("fp-sheet")?.close()}saveEdit(C){C.preventDefault();let V=this.editing;!V||!this.editName.trim()||(this.store.updateItem(V.id,{name:this.editName.trim(),quantity:this.editQuantity.trim()||null,category:this.editCategory}).catch(()=>{}),this.closeSheet())}row(C,V){let L=this.t;return t`
-      <li class="item ${C.checked?"item--checked":""}">
-        <button
-          type="button"
-          class="check"
-          aria-pressed=${C.checked?"true":"false"}
-          aria-label=${L(C.checked?"shopping.uncheck":"shopping.check",{name:C.name})}
-          @click=${()=>this.store.toggle(C)}
-        >
-          ${s(J)}
-        </button>
-        <button type="button" class="item__body" @click=${()=>this.edit(C)}>
-          <span class="item__name">${C.name}</span>
-          ${C.quantity?t`<span class="item__qty">${C.quantity}</span>`:a}
-        </button>
-        ${V?t`<span class="item__who" title=${L("shopping.added_by",{name:V.name})}>
-              <fp-avatar .member=${V} size="xs"></fp-avatar>
-            </span>`:a}
-      </li>
-    `}editSheet(){let C=this.t,V=this.editing;if(!V)return a;let L=this.store.suggestions.some(r=>r.key===V.name.toLowerCase());return t`
-      <fp-sheet .heading=${C("shopping.edit")} .closeLabel=${C("common.close")} @closed=${()=>this.editing=void 0}>
-        <form class="stack" @submit=${this.saveEdit}>
-          <label class="field">
-            <span class="field__label">${C("shopping.name")}</span>
-            <input class="input" .value=${this.editName} maxlength="80" @input=${r=>this.editName=r.target.value} />
-          </label>
-          <label class="field">
-            <span class="field__label">${C("shopping.quantity")}</span>
-            <input
-              class="input"
-              .value=${this.editQuantity}
-              maxlength="30"
-              placeholder=${C("shopping.quantity_example")}
-              @input=${r=>this.editQuantity=r.target.value}
-            />
-          </label>
-          <fieldset class="field">
-            <legend class="field__label">${C("shopping.category")}</legend>
-            <div class="category-grid">
-              ${l1.map(r=>t`
-                  <label class="category-option">
-                    <input type="radio" name="category" .checked=${this.editCategory===r.id} @change=${()=>this.editCategory=r.id} />
-                    <span><span aria-hidden="true">${r.emoji}</span>${C(`category.${r.id}`)}</span>
-                  </label>
-                `)}
-            </div>
-          </fieldset>
-          <button class="btn btn--primary" ?disabled=${!this.editName.trim()}>${C("shopping.save")}</button>
-          <div class="btn-row btn-row--center">
-            <button
-              type="button"
-              class="btn btn--danger btn--small"
-              @click=${()=>{this.store.removeItem(V.id).catch(()=>{}),this.closeSheet()}}
-            >
-              ${s(U)} ${C("shopping.delete")}
-            </button>
-            ${L?t`<button
-                  type="button"
-                  class="btn btn--quiet btn--small"
-                  @click=${()=>{this.store.forgetSuggestion(V.name.toLowerCase()).catch(()=>{}),this.closeSheet()}}
-                >
-                  ${s($2)} ${C("shopping.forget")}
-                </button>`:a}
-          </div>
-        </form>
-      </fp-sheet>
-    `}render(){let C=this.t,V=this.store,L=this.open,r=this.trolley,M=this.groups(L),i=z2(this.input).name.toLowerCase(),o=this.chips(L,i);return t`
+      ${this.sheetElement()}`}sheetElement(){let C=this.sheet;if(!C)return n;let H=()=>this.sheet=void 0,L=JSON.stringify(C);return C.type==="chore"?H1(L,M`<fp-chore-editor .store=${this.store} .t=${this.t} .choreId=${C.id} .presetAssignee=${C.assigneeId} @closed=${H}></fp-chore-editor>`):H1(L,M`<fp-reward-editor .store=${this.store} .t=${this.t} .rewardId=${C.id} .presetMember=${C.memberId??null} @closed=${H}></fp-reward-editor>`)}};Y.styles=[k,F,B1,S`:host { display: block; }`],d([h({type:Boolean})],Y.prototype,"wide",2),d([s()],Y.prototype,"view",2),d([s()],Y.prototype,"filter",2),d([s()],Y.prototype,"boardDate",2),d([s()],Y.prototype,"sheet",2),d([s()],Y.prototype,"burst",2);var x0=864e5;function s3(e){let V=typeof e=="string"?e.length===10?{date:e}:{dateTime:e}:e;return V.date?{date:y(V.date),allDay:!0}:{date:new Date(V.dateTime??""),allDay:!1}}function m3(e,V,C){let H=s3(V.start),L=s3(V.end);return{key:`${e}|${V.uid??V.summary}|${V.recurrence_id??""}|${H.date.getTime()}`,entityId:e,own:C.own,holiday:C.holiday,uid:V.uid??null,recurrenceId:V.recurrence_id??null,rrule:V.rrule??null,title:V.summary,location:V.location||null,description:V.description||null,allDay:H.allDay,start:H.date,end:L.date,memberIds:C.memberIds}}var R1=e=>[...e].sort((V,C)=>Number(C.holiday)-Number(V.holiday)||Number(C.allDay)-Number(V.allDay)||V.start.getTime()-C.start.getTime()||V.title.localeCompare(C.title));function D1(e,V){let C=R(V),H=Z(C,1);return e.start.getTime()===e.end.getTime()?e.start>=C&&e.start<H:e.start<H&&e.end>C}function _2(e,V,C){return Array.from({length:C},(H,L)=>{let r=Z(R(V),L);return{date:c(r),day:r,items:R1(e.filter(t=>D1(t,r)))}})}function M2(e,V,C,H){if(e.allDay)return C("calendar.all_day");let L=new Intl.DateTimeFormat(H,{hour:"2-digit",minute:"2-digit"}),r=e.end.getTime()===R(e.end).getTime();return c(e.start)===c(e.end)||r&&e.end.getTime()-e.start.getTime()<=x0?e.end>e.start?`${L.format(e.start)} – ${L.format(e.end)}`:L.format(e.start):c(e.start)===c(V)?C("calendar.from",{time:L.format(e.start)}):c(e.end)===c(V)?C("calendar.until",{time:L.format(e.end)}):C("calendar.all_day")}var $2=(e,V)=>!e.allDay&&e.start<=V&&e.end>V,v3=["none","daily","weekly","monthly","yearly"];var E1="all",c3=30,l5=3,x3="family_planner.calendar_view",u0=()=>{try{let e=localStorage.getItem(x3);return e==="week"||e==="month"?e:"list"}catch{return"list"}},I=class extends w{constructor(){super(...arguments);this.wide=!1;this.view=u0();this.filter=E1;this.listDays=c3;this.weekStart=T(new Date);this.month=b2(new Date);this.selected=c(new Date);this.choosing=!1;this.now=new Date}connectedCallback(){super.connectedCallback(),this.timer=window.setInterval(()=>this.now=new Date,6e4)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this.timer)}get range(){let C=R(new Date);if(this.view==="list")return[C,Z(C,this.listDays)];if(this.view==="week")return[this.weekStart,Z(this.weekStart,7)];let H=T(this.month);return[H,Z(H,42)]}willUpdate(C){super.willUpdate(C);let[H,L]=this.range;this.store.loadCalendar(H,L)}setView(C){this.view=C;try{localStorage.setItem(x3,C)}catch{}}visible(C){return this.filter===E1||C.memberIds.length===0||C.memberIds.includes(this.filter)}get occurrences(){let C=this.store.calendar;return C?C.items.filter(H=>this.visible(H)):[]}dayTitle(C){let H=this.t,L=new Intl.DateTimeFormat(this.store.hass?.language??"de",{weekday:"long",day:"numeric",month:"long"}).format(C),r=R(new Date);return c(C)===c(r)?`${H("calendar.today")}, ${L}`:c(C)===c(Z(r,1))?`${H("calendar.tomorrow")}, ${L}`:L}get language(){return this.store.hass?.language??"de"}row(C,H,L=!1){let r=this.t,t=C.memberIds.map(A=>this.store.member(A)).filter(A=>A!==void 0),i=C.holiday?void 0:t[0]?C1(t[0].color):void 0,a=$2(C,this.now)&&c(H)===c(this.now),p=this.store.calendarSources().find(A=>A.entityId===C.entityId),o=["event",C.own?"":"event--feed",C.holiday?"event--holiday":"",a?"event--now":"",L?"event--compact":""].filter(Boolean).join(" ");return M`<li>
+      <button
+        type="button"
+        class=${o}
+        style=${i?`--event-color:${i}`:""}
+        @click=${()=>C.own?this.editing={occurrence:C}:this.showing=C}
+      >
+        <span class="event__time">${a?M`<span class="event__now">${r("calendar.now")}</span>`:M2(C,H,r,this.language)}</span>
+        <span class="event__main">
+          <span class="event__title">${C.title}</span>
+          ${!L&&C.location?M`<span class="event__meta">${m(g2)} ${C.location}</span>`:n}
+          ${!L&&!C.own&&p&&!p.memberId&&!C.holiday?M`<span class="event__calendar">${p.name}</span>`:n}
+        </span>
+        ${!L&&t.length?M`<span class="event__people">${t.slice(0,3).map(A=>M`<fp-avatar .member=${A} size="xs"></fp-avatar>`)}</span>`:n}
+      </button>
+    </li>`}dayList(C,H,L=!1){return H.length?M`<ul class="event-list">${Q(H,r=>r.key,r=>this.row(r,C,L))}</ul>`:M`<p class="help-text">${this.t("calendar.empty_day")}</p>`}nav(C,H,L,r,t){let i=this.t;return M`<div class="week-nav">
+      <button type="button" class="icon-btn" aria-label=${i("calendar.prev")} @click=${H}>${m(t1)}</button>
+      <div class="week-nav__label">
+        <strong>${C}</strong>
+        ${r?n:M`<button type="button" class="link-btn" @click=${t}>${i("calendar.back_today")}</button>`}
+      </div>
+      <button type="button" class="icon-btn" aria-label=${i("calendar.next")} @click=${L}>${m(E)}</button>
+    </div>`}listView(C){let H=this.t,L=R(new Date),r=c(L),t=_2(C,L,this.listDays).filter(i=>i.date===r||i.items.length>0);return M`<div class="stack stack--wide">
+      ${t.map(i=>M`<section class="group"><h2 class="group__title">${this.dayTitle(i.day)}</h2>${this.dayList(i.day,i.items)}</section>`)}
+      ${t.length===1&&t[0].items.length===0&&!this.store.calendar?.loading?M`<p class="help-text">${H("calendar.empty_list")}</p>`:n}
+      <button type="button" class="btn btn--quiet" @click=${()=>this.listDays+=c3}>${H("calendar.more")}</button>
+    </div>`}weekView(C,H){let L=this.t,r=c(new Date),t=L("calendar.week_of",{date:new Intl.DateTimeFormat(this.language,{day:"numeric",month:"long"}).format(this.weekStart)});return M`<div class="stack">
+      ${this.nav(t,()=>this.weekStart=Z(this.weekStart,-7),()=>this.weekStart=Z(this.weekStart,7),c(this.weekStart)===c(T(new Date)),()=>this.weekStart=T(new Date))}
+      <div class=${H?"week-columns":"stack stack--wide"}>
+        ${_2(C,this.weekStart,7).map(i=>M`<section class="week-col ${i.date===r?"week-col--today":""}">
+            <header class="week-col__head">
+              <h2 class="group__title">
+                ${H?new Intl.DateTimeFormat(this.language,{weekday:"short",day:"numeric"}).format(i.day):this.dayTitle(i.day)}
+              </h2>
+              ${H?M`<button type="button" class="icon-btn icon-btn--small" aria-label=${L("calendar.new")} @click=${()=>this.editing={date:i.date}}>
+                    ${m($)}
+                  </button>`:n}
+            </header>
+            ${this.dayList(i.day,i.items,H)}
+          </section>`)}
+      </div>
+    </div>`}monthView(C){let H=this.t,L=this.month,r=c(new Date),t=T(L),i=Array.from({length:42},(A,l)=>Z(t,l)),a=i.slice(0,7).map(A=>new Intl.DateTimeFormat(this.language,{weekday:"short"}).format(A)),p=A=>{let l=this.store.member(A.memberIds[0]);return l&&!A.holiday?`--event-color:${C1(l.color)}`:""},o=y(this.selected);return M`<div class="stack">
+      ${this.nav(new Intl.DateTimeFormat(this.language,{month:"long",year:"numeric"}).format(L),()=>this.month=new Date(L.getFullYear(),L.getMonth()-1,1),()=>this.month=new Date(L.getFullYear(),L.getMonth()+1,1),c(L)===c(b2(new Date)),()=>{this.month=b2(new Date),this.selected=r})}
+      <div class="month" role="grid" aria-label=${new Intl.DateTimeFormat(this.language,{month:"long",year:"numeric"}).format(L)}>
+        ${a.map(A=>M`<div class="month__weekday" role="columnheader">${A}</div>`)}
+        ${i.map(A=>{let l=c(A),v=R1(C.filter(x=>D1(x,A))),f=["month__day",v.some(x=>x.holiday)?"month__day--holiday":"",A.getMonth()!==L.getMonth()?"month__day--outside":"",l===r?"month__day--today":"",l===this.selected?"month__day--selected":""].filter(Boolean).join(" "),u=`${new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(A)}: ${v.length?v.map(x=>x.title).join(", "):H("calendar.empty_day")}`;return M`<button type="button" role="gridcell" class=${f} aria-pressed=${l===this.selected?"true":"false"} aria-label=${u} @click=${()=>this.selected=l}>
+            <span class="month__number">${A.getDate()}</span>
+            <span class="month__bars" aria-hidden="true">
+              ${v.slice(0,l5).map(x=>M`<span class="month__bar ${x.holiday?"month__bar--holiday":""}" style=${p(x)}>${x.title}</span>`)}
+              ${v.length>l5?M`<span class="month__more">+${v.length-l5}</span>`:n}
+            </span>
+          </button>`})}
+      </div>
+      <section class="group">
+        <h2 class="group__title">${this.dayTitle(o)}</h2>
+        ${this.dayList(o,_2(C,o,1)[0].items)}
+      </section>
+    </div>`}detailSheet(){let C=this.showing;if(!C)return n;let H=this.t,L=this.store.calendarSources().find(i=>i.entityId===C.entityId),r=R(C.start),t=new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(C.start);return M`<fp-sheet .heading=${C.title} .closeLabel=${H("common.close")} @closed=${()=>this.showing=void 0}>
+      <div class="detail">
+        <p class="detail__line">${m(f2)}<span>${t}, ${M2(C,r,H,this.language)}</span></p>
+        ${C.location?M`<p class="detail__line">${m(g2)}<span class="detail__text">${C.location}</span></p>`:n}
+        ${C.description?M`<p class="detail__text">${C.description}</p>`:n}
+        <p class="help-text">${H("calendar.read_only",{name:L?.name??C.entityId})}</p>
+      </div>
+    </fp-sheet>`}render(){let C=this.t,H=this.store,L=this.occurrences,r=this.wide,t=H.calendar,i=H.data?.family.calendars.length??0,a=(t?.failed??[]).map(p=>H.calendarSources().find(o=>o.entityId===p)?.name??p);return M`
       <div class="stack stack--wide">
         <header class="page-head">
-          <div>
-            <h1>${C("shopping.title")}</h1>
-            ${L.length?t`<p class="page-head__info">${C("shopping.open_count",{n:L.length})}</p>`:a}
+          <h1>${C("calendar.title")}</h1>
+          <div class="head-actions">
+            ${H.canManage?M`<button type="button" class="icon-btn" aria-label=${C("calendar.calendars")} @click=${()=>this.choosing=!0}>
+                  ${m(f2)}
+                </button>`:n}
+            <button type="button" class="icon-btn icon-btn--primary" aria-label=${C("calendar.new")} @click=${()=>this.editing={date:this.view==="month"?this.selected:void 0}}>
+              ${m($)}
+            </button>
           </div>
-          ${L.length?t`<button
-                type="button"
-                class="icon-btn"
-                @click=${()=>this.share(M)}
-                aria-label=${this.copied?C("shopping.copied"):C("shopping.share")}
-              >
-                ${s(this.copied?J:T2)}
-              </button>`:a}
         </header>
 
-        <div class="stack">
-          <form class="shopping-input" @submit=${this.submit}>
-            <input
-              class="input"
-              .value=${this.input}
-              placeholder=${C("shopping.input")}
-              aria-label=${C("shopping.input")}
-              aria-describedby="shopping-help"
-              enterkeyhint="done"
-              autocomplete="off"
-              maxlength="100"
-              @input=${d=>this.input=d.target.value}
-            />
-            <button class="icon-btn icon-btn--primary" ?disabled=${!this.input.trim()} aria-label=${C("shopping.add")}>
-              ${s(B)}
-            </button>
-          </form>
-          <p id="shopping-help" class="help-text">${C("shopping.input_help")}</p>
+        ${i===0&&H.canManage?M`<div class="notice hint">
+              <p>${C("calendar.setup_hint")}</p>
+              <button type="button" class="btn btn--small" @click=${()=>this.choosing=!0}>${C("calendar.setup")}</button>
+            </div>`:n}
 
-          ${o.length?t`<div class="chips" role="group" aria-label=${C(i?"shopping.matching":"shopping.frequent")}>
-                ${V1(o,d=>d.key,d=>t`<button type="button" class="chip" @click=${()=>this.pickChip(d)}>
-                    <span aria-hidden="true">${g1(d.category)}</span>${d.name}
-                  </button>`)}
-              </div>`:a}
+        <div class="family-row family-row--compact" role="group" aria-label=${C("calendar.field.who")}>
+          <button type="button" class="family-row__btn" aria-pressed=${this.filter===E1?"true":"false"} @click=${()=>this.filter=E1}>
+            <span class="everyone-icon everyone-icon--small ${this.filter===E1?"everyone-icon--active":""}" aria-hidden="true">${m(n1)}</span>
+            <span>${C("calendar.filter_all")}</span>
+          </button>
+          ${H.members.map(p=>M`<button type="button" class="family-row__btn" aria-pressed=${this.filter===p.id?"true":"false"} @click=${()=>this.filter=p.id}>
+              <fp-avatar .member=${p} size="m" ?active=${this.filter===p.id}></fp-avatar>
+              <span>${p.name}</span>
+            </button>`)}
         </div>
 
-        ${V.error?t`<div class="notice notice--error" role="alert">
-              <p>${C("shopping.error")}</p>
-              <button type="button" class="btn btn--small" @click=${()=>V.dismissError()}>${C("common.ok")}</button>
-            </div>`:a}
+        <div class="segments" role="radiogroup" aria-label=${C("calendar.title")}>
+          ${["list","week","month"].map(p=>M`<label class="segment">
+              <input type="radio" name="calendar-view" .checked=${this.view===p} @change=${()=>this.setView(p)} />
+              <span>${C(`calendar.view.${p}`)}</span>
+            </label>`)}
+        </div>
 
-        ${L.length===0?t`<div class="placeholder placeholder--compact">
-              <span class="placeholder__icon tile--shopping" aria-hidden="true">🛒</span>
-              <h2>${C("shopping.empty_title")}</h2>
-              <p>${C("shopping.empty_text")}</p>
-              <p class="help-text">${C("shopping.assist_hint")}</p>
-            </div>`:a}
+        ${H.error?M`<div class="notice notice--error" role="alert">
+              <p>${C("calendar.error")} (${H.error})</p>
+              <button type="button" class="btn btn--small" @click=${()=>H.dismissError()}>${C("common.ok")}</button>
+            </div>`:n}
+        ${a.length?M`<p class="help-text" role="status">${C("calendar.failed",{names:a.join(", ")})}</p>`:n}
+        ${t?.loading&&!t.items.length?M`<p class="help-text" role="status">${C("calendar.loading")}</p>`:n}
 
-        ${M.map(([d,n])=>t`
-            <section class="group">
-              <h2 class="group__title"><span aria-hidden="true">${g1(d)}</span>${C(`category.${d}`)}</h2>
-              <ul class="item-list">
-                ${V1(n,p=>p.id,p=>this.row(p,V.member(p.added_by)))}
-              </ul>
-            </section>
-          `)}
-
-        ${r.length?t`<section class="group group--trolley">
-              <h2 class="group__title"><span aria-hidden="true">🛒</span>${C("shopping.in_trolley")} (${r.length})</h2>
-              <ul class="item-list">
-                ${V1(r,d=>d.id,d=>this.row(d,V.member(d.checked_by)))}
-              </ul>
-              <button type="button" class="btn btn--small" @click=${()=>V.clearChecked().catch(()=>{})}>
-                ${s(U)} ${C("shopping.clear_checked")}
-              </button>
-            </section>`:a}
+        ${this.view==="list"?this.listView(L):this.view==="week"?this.weekView(L,r):this.monthView(L)}
       </div>
-      ${this.editSheet()}
-    `}};W.styles=[b,Z`
+      ${this.editing?M`<fp-event-editor
+            .store=${H}
+            .t=${C}
+            .occurrence=${this.editing.occurrence}
+            .date=${this.editing.date}
+            .memberId=${this.filter===E1?null:this.filter}
+            @closed=${()=>this.editing=void 0}
+          ></fp-event-editor>`:n}
+      ${this.choosing?M`<fp-calendar-settings .store=${H} .t=${C} @closed=${()=>this.choosing=!1}></fp-calendar-settings>`:n}
+      ${this.detailSheet()}
+    `}};I.styles=[k,F,S`
       :host { display: block; }
-    `],A([l()],W.prototype,"input",2),A([l()],W.prototype,"editing",2),A([l()],W.prototype,"copied",2),A([l()],W.prototype,"editName",2),A([l()],W.prototype,"editQuantity",2),A([l()],W.prototype,"editCategory",2);var K5=Z`
+      .head-actions { display: flex; gap: var(--sp-2); }
+      .hint { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+    `],d([h({type:Boolean})],I.prototype,"wide",2),d([s()],I.prototype,"view",2),d([s()],I.prototype,"filter",2),d([s()],I.prototype,"listDays",2),d([s()],I.prototype,"weekStart",2),d([s()],I.prototype,"month",2),d([s()],I.prototype,"selected",2),d([s()],I.prototype,"editing",2),d([s()],I.prototype,"showing",2),d([s()],I.prototype,"choosing",2),d([s()],I.prototype,"now",2);var Z0=()=>{let e=new Date;return e.setHours(e.getHours()+1,0,0,0),e},B=class extends w{constructor(){super(...arguments);this.memberId=null;this.summary="";this.allDay=!1;this.day="";this.lastDay="";this.from="";this.to="";this.repeat="none";this.until="";this.who=[];this.location="";this.notes="";this.scope="one";this.busy=!1;this.input=C=>H=>C(H.target.value)}connectedCallback(){super.connectedCallback();let C=this.occurrence,H=C?this.store.event(C.uid):void 0,L,r;if(C)L=C.start,r=C.end;else{if(L=Z0(),this.date){let t=y(this.date);t.setHours(L.getHours(),0,0,0),L=t}r=new Date(L.getTime()+36e5)}this.summary=C?.title??"",this.allDay=C?.allDay??!1,this.day=c(L),this.lastDay=c(C?.allDay?Z(r,-1):L),this.from=o5(L),this.to=o5(r),this.repeat=H?.repeat??"none",this.until=H?.until??"",this.who=H?.member_ids??(this.memberId?[this.memberId]:[]),this.location=H?.location??"",this.notes=H?.notes??"",this.scope=C?.recurrenceId?"one":"all"}get series(){return this.store.event(this.occurrence?.uid??null)}range(){if(this.allDay){let L=this.lastDay&&this.lastDay>=this.day?this.lastDay:this.day,r=c(Z(y(L),1));return{start:this.day,end:r,startDate:y(this.day),endDate:y(r)}}let C=y2(this.day,this.from),H=y2(this.day,this.to);return H<C&&(H=Z(H,1)),{start:L2(C),end:L2(H),startDate:C,endDate:H}}close(){this.renderRoot.querySelector("fp-sheet")?.close()}async save(C){if(C.preventDefault(),!this.summary.trim()||!this.day)return;let{start:H,end:L}=this.range(),r=this.occurrence,t=r?.recurrenceId&&this.scope==="one"?"none":this.repeat,i={title:this.summary.trim(),start:H,end:L,repeat:t,until:t!=="none"&&this.until?this.until:null,member_ids:this.who,location:this.location.trim()||null,notes:this.notes.trim()||null};this.busy=!0;try{if(r?.uid&&r.recurrenceId&&this.scope!=="all")await this.store.saveEvent(i,{id:r.uid,occurrence:r.recurrenceId,scope:this.scope});else if(r?.uid&&r.recurrenceId&&this.scope==="all"){let a=this.series,{startDate:p,endDate:o}=this.range(),A=o.getTime()-p.getTime(),l=H,v=L;if(a){let f=a.start.slice(0,10);if(this.allDay)l=f,v=c(new Date(y(f).getTime()+A));else{let u=y2(f,this.from);l=L2(u),v=L2(new Date(u.getTime()+A))}}await this.store.saveEvent({...i,start:l,end:v},{id:r.uid})}else await this.store.saveEvent(i,r?.uid?{id:r.uid}:void 0);this.close()}catch{}finally{this.busy=!1}}async deleteEvent(){let C=this.occurrence;if(!C?.uid)return;let H=C.recurrenceId?this.scope:"all",L=this.t(`calendar.scope.${H}`),r=C.recurrenceId?this.t("calendar.delete_confirm_scope",{title:C.title,scope:L}):this.t("calendar.delete_confirm",{title:C.title});if(confirm(r))try{await this.store.deleteEvent(C.uid,C.recurrenceId,H),this.close()}catch{}}render(){let C=this.t,H=this.occurrence,L=!!H?.recurrenceId,{startDate:r,endDate:t}=this.range(),i=this.summary.trim()&&this.day&&t>=r,a=!L||this.scope!=="one",p=o=>this.who=this.who.includes(o)?this.who.filter(A=>A!==o):[...this.who,o];return M`<fp-sheet .heading=${C(H?"calendar.edit":"calendar.new")} .closeLabel=${C("common.close")}>
+      <form class="stack" @submit=${this.save}>
+        ${L?M`<fieldset class="field">
+              <legend class="field__label">${C("calendar.scope")}</legend>
+              <div class="segments segments--wrap">
+                ${["one","future","all"].map(o=>M`<label class="segment">
+                    <input type="radio" name="scope" .checked=${this.scope===o} @change=${()=>this.scope=o} />
+                    <span>${C(`calendar.scope.${o}`)}</span>
+                  </label>`)}
+              </div>
+            </fieldset>`:n}
+
+        <label class="field">
+          <span class="field__label">${C("calendar.field.title")}</span>
+          <input class="input" .value=${this.summary} maxlength="120" required placeholder=${C("calendar.field.title_example")} @input=${this.input(o=>this.summary=o)} />
+        </label>
+
+        <div class="segments" role="radiogroup" aria-label=${C("calendar.field.all_day")}>
+          ${[!1,!0].map(o=>M`<label class="segment">
+              <input type="radio" name="all-day" .checked=${this.allDay===o} @change=${()=>this.allDay=o} />
+              <span>${o?C("calendar.field.all_day"):`${C("calendar.field.from_time")} – ${C("calendar.field.to_time")}`}</span>
+            </label>`)}
+        </div>
+
+        ${this.allDay?M`<div class="field-row field-row--even">
+              <label class="field">
+                <span class="field__label">${C("calendar.field.start_date")}</span>
+                <input
+                  class="input"
+                  type="date"
+                  required
+                  .value=${this.day}
+                  @input=${this.input(o=>{this.day=o,this.lastDay<o&&(this.lastDay=o)})}
+                />
+              </label>
+              <label class="field">
+                <span class="field__label">${C("calendar.field.end_date")}</span>
+                <input class="input" type="date" required min=${this.day} .value=${this.lastDay} @input=${this.input(o=>this.lastDay=o)} />
+              </label>
+            </div>`:M`<label class="field">
+                <span class="field__label">${C("calendar.field.date")}</span>
+                <input class="input" type="date" required .value=${this.day} @input=${this.input(o=>this.day=o)} />
+              </label>
+              <div class="field-row field-row--even">
+                <label class="field">
+                  <span class="field__label">${C("calendar.field.from_time")}</span>
+                  <input class="input" type="time" required step="300" .value=${this.from} @input=${this.input(o=>this.from=o)} />
+                </label>
+                <label class="field">
+                  <span class="field__label">${C("calendar.field.to_time")}</span>
+                  <input class="input" type="time" required step="300" .value=${this.to} @input=${this.input(o=>this.to=o)} />
+                </label>
+              </div>`}
+
+        ${a?M`<fieldset class="field">
+                <legend class="field__label">${C("calendar.field.repeat")}</legend>
+                <div class="segments segments--wrap">
+                  ${v3.map(o=>M`<label class="segment">
+                      <input type="radio" name="repeat" .checked=${this.repeat===o} @change=${()=>this.repeat=o} />
+                      <span>${C(`calendar.repeat.${o}`)}</span>
+                    </label>`)}
+                </div>
+              </fieldset>
+              ${this.repeat!=="none"?M`<label class="field">
+                    <span class="field__label">${C("calendar.field.until")}</span>
+                    <input class="input input--short" type="date" min=${this.day} .value=${this.until} @input=${this.input(o=>this.until=o)} />
+                  </label>`:n}`:n}
+
+        <fieldset class="field">
+          <legend class="field__label">${C("calendar.field.who")}</legend>
+          <p class="help-text">${C("calendar.field.who_help")}</p>
+          <div class="member-picker">
+            ${this.store.members.map(o=>M`<button type="button" class="member-pick" aria-pressed=${this.who.includes(o.id)?"true":"false"} @click=${()=>p(o.id)}>
+                <fp-avatar .member=${o} size="m" ?active=${this.who.includes(o.id)}></fp-avatar>
+                <span>${o.name}</span>
+              </button>`)}
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">${C("calendar.field.location")}</span>
+          <input class="input" .value=${this.location} maxlength="200" @input=${this.input(o=>this.location=o)} />
+        </label>
+        <label class="field">
+          <span class="field__label">${C("calendar.field.notes")}</span>
+          <textarea class="input textarea" rows="3" maxlength="2000" .value=${this.notes} @input=${this.input(o=>this.notes=o)}></textarea>
+        </label>
+
+        ${this.summary.trim()&&t<r?M`<p class="error-text" role="alert">${C("calendar.error_end")}</p>`:n}
+        ${this.store.error?M`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:n}
+        <button class="btn btn--primary" ?disabled=${!i||this.busy}>${C("calendar.save")}</button>
+        ${H?M`<button type="button" class="btn btn--danger" @click=${this.deleteEvent}>${m(G)} ${C("calendar.delete")}</button>`:n}
+      </form>
+    </fp-sheet>`}};B.styles=[k,F,S`
+      :host { display: contents; }
+    `],d([h({attribute:!1})],B.prototype,"occurrence",2),d([h({attribute:!1})],B.prototype,"date",2),d([h({attribute:!1})],B.prototype,"memberId",2),d([s()],B.prototype,"summary",2),d([s()],B.prototype,"allDay",2),d([s()],B.prototype,"day",2),d([s()],B.prototype,"lastDay",2),d([s()],B.prototype,"from",2),d([s()],B.prototype,"to",2),d([s()],B.prototype,"repeat",2),d([s()],B.prototype,"until",2),d([s()],B.prototype,"who",2),d([s()],B.prototype,"location",2),d([s()],B.prototype,"notes",2),d([s()],B.prototype,"scope",2),d([s()],B.prototype,"busy",2);var s5={"tab.today":"Heute","tab.calendar":"Kalender","tab.meals":"Essen","tab.shopping":"Einkauf","tab.chores":"Aufgaben","profile.name":"Name","profile.avatar":"Tier","profile.color":"Farbe","profile.role":"Rolle","role.child":"Kind","role.adult":"Erwachsen","switcher.title":"Wer bist du?","switcher.you":"Du","family.title":"Familie","family.members":"Mitglieder","family.add_profile":"Profil hinzufügen","family.new_profile":"Neues Profil","family.edit_profile":"Profil bearbeiten","family.save":"Speichern","family.create":"Anlegen","family.delete":"Profil löschen","family.delete_confirm":"{name} wirklich löschen?","family.switch_profile":"Profil wechseln","shopping.title":"Einkauf","shopping.open_count":"{n} offen","shopping.input":"Was fehlt?","shopping.input_help":"Mit Menge: „2 l Milch“ oder „Milch 2 l“","shopping.add":"Hinzufügen","shopping.frequent":"Oft gekauft","shopping.matching":"Vorschläge","shopping.empty_title":"Die Liste ist leer","shopping.empty_text":"Schreib oben, was fehlt, oder tippe auf einen Vorschlag.","shopping.check":"{name} abhaken","shopping.uncheck":"{name} zurück auf die Liste","shopping.in_trolley":"Im Wagen","shopping.clear_checked":"Aus der Liste entfernen","shopping.share":"Liste teilen","shopping.copied":"Liste kopiert","shopping.edit":"Artikel bearbeiten","shopping.name":"Artikel","shopping.quantity":"Menge","shopping.quantity_example":"z. B. 2 l oder 500 g","shopping.category":"Wo im Laden?","shopping.save":"Speichern","shopping.delete":"Artikel löschen","shopping.forget":"Nicht mehr vorschlagen","shopping.error":"Die Änderung wurde nicht gespeichert. Die Liste zeigt wieder den gespeicherten Stand.","shopping.added_by":"von {name}","category.produce":"Obst & Gemüse","category.bakery":"Brot & Backwaren","category.dairy":"Milch, Käse & Eier","category.meat_fish":"Fleisch & Fisch","category.pantry":"Vorrat","category.frozen":"Tiefkühl","category.sweets":"Süßes & Snacks","category.drinks":"Getränke","category.toiletries":"Drogerie","category.household":"Haushalt","category.other":"Sonstiges","common.loading":"Wird geladen …","common.close":"Schließen","common.cancel":"Abbrechen","common.ok":"OK","role.adult_linked":"Erwachsen, angemeldet als {user}","role.adult_account":"Erwachsen, mit eigenem Benutzer","family.user":"Home-Assistant-Benutzer","family.user_none":"Kein Benutzer","family.user_help":"Mit verknüpftem Benutzer öffnet sich der Familienplaner direkt mit diesem Profil, und es darf die Familie verwalten. Kinder und das Wandtablet brauchen keinen.","family.name":"Name der Familie","family.rename":"Familie umbenennen","family.manage_hint":"Profile anlegen und ändern dürfen Erwachsene mit eigenem Home-Assistant-Benutzer.","family.error":"Das hat nicht geklappt: {message}","onboarding.title":"Willkommen im Familienplaner","onboarding.text":"Leg zuerst dein eigenes Profil an. Danach fügst du die anderen hinzu, auch Kinder ohne eigenen Benutzer.","onboarding.create":"Mein Profil anlegen","onboarding.wait_title":"Noch kein Erwachsener eingerichtet","onboarding.wait_text":"Ein Erwachsener muss den Familienplaner einmal mit seinem eigenen Benutzer öffnen und sein Profil anlegen.","switcher.pick":"Wer benutzt gerade dieses Gerät?","common.error":"Keine Verbindung zum Familienplaner: {message}","common.retry":"Neu laden","tab.family":"Familie","nav.label":"Bereiche","nav.menu":"Menü","shopping.assist_hint":"Auch per Sprache: „Setz Milch auf die Einkaufsliste“","calendar.title":"Kalender","calendar.new":"Neuer Termin","calendar.edit":"Termin bearbeiten","calendar.view.list":"Liste","calendar.view.week":"Woche","calendar.view.month":"Monat","calendar.all_day":"Ganztägig","calendar.from":"ab {time}","calendar.until":"bis {time}","calendar.today":"Heute","calendar.tomorrow":"Morgen","calendar.now":"Jetzt","calendar.empty_day":"Keine Termine.","calendar.empty_list":"In den nächsten Tagen steht nichts an.","calendar.more":"Weitere 30 Tage anzeigen","calendar.prev":"Zurück","calendar.next":"Weiter","calendar.back_today":"Zu heute","calendar.week_of":"Woche ab {date}","calendar.whole_family":"Ganze Familie","calendar.field.title":"Was?","calendar.field.title_example":"z. B. Fußballtraining","calendar.field.all_day":"Ganztägig","calendar.field.date":"Datum","calendar.field.start_date":"Erster Tag","calendar.field.end_date":"Letzter Tag","calendar.field.from_time":"Von","calendar.field.to_time":"Bis","calendar.field.repeat":"Wiederholen","calendar.repeat.none":"Nie","calendar.repeat.daily":"Täglich","calendar.repeat.weekly":"Wöchentlich","calendar.repeat.monthly":"Monatlich","calendar.repeat.yearly":"Jährlich","calendar.field.until":"Wiederholen bis (optional)","calendar.field.who":"Wer ist dabei?","calendar.field.who_help":"Niemand ausgewählt heißt: die ganze Familie.","calendar.field.location":"Ort (optional)","calendar.field.notes":"Notiz (optional)","calendar.save":"Termin speichern","calendar.delete":"Termin löschen","calendar.delete_confirm":"„{title}“ wirklich löschen?","calendar.error_end":"Das Ende liegt vor dem Beginn.","calendar.error":"Die Änderung wurde nicht gespeichert. Der Kalender zeigt wieder den gespeicherten Stand.","calendar.filter_all":"Alle","calendar.calendars":"Kalender auswählen","calendar.calendars_text":"Welche Kalender aus Home Assistant der Familienplaner zeigt, und wem sie gehören. Neue Termine landen im eigenen Kalender des Familienplaners.","calendar.calendars_none":"Noch keine Kalender in Home Assistant. Kalender von iCloud, Google oder anderen Diensten bindet ihr unter Einstellungen → Geräte & Dienste ein.","calendar.calendar_person":"Gehört zu","calendar.calendar_family":"Ganze Familie","calendar.calendar_holidays":"Als Feiertage zeigen","calendar.own":"Familienplaner","calendar.save_calendars":"Übernehmen","calendar.setup_hint":"Zeig hier auch eure Kalender aus Home Assistant an, zum Beispiel iCloud oder Feiertage.","calendar.setup":"Kalender auswählen","calendar.failed":"Nicht lesbar: {names}","calendar.loading":"Termine werden geladen …","calendar.read_only":"Aus dem Kalender „{name}“. Ändern geht in der App, zu der dieser Kalender gehört.","calendar.details":"Termin","calendar.scope":"Welche Termine?","calendar.scope.one":"Nur dieser","calendar.scope.future":"Dieser und alle folgenden","calendar.scope.all":"Alle","calendar.delete_confirm_scope":"„{title}“ löschen ({scope})?","calendar.repeats":"Wiederholt sich","greeting.morning":"Guten Morgen, {name}","greeting.day":"Hallo, {name}","greeting.evening":"Guten Abend, {name}","greeting.anonymous":"Hallo!","home.today":"Heute","home.nothing_today":"Heute ist noch nichts geplant.","home.shopping":"Einkaufsliste","home.list_empty":"Nichts offen.","home.to_list":"Zur Liste","home.weather_range":"Heute {min}° bis {max}°","home.events_count":"{n} Termine","home.to_calendar":"Zum Kalender","home.tomorrow":"Morgen","home.nothing_tomorrow":"Morgen ist noch nichts geplant.","meals.title":"Essen","meals.view.plan":"Wochenplan","meals.view.recipes":"Rezepte","plan.week_of":"Woche ab {date}","plan.prev_week":"Vorherige Woche","plan.next_week":"Nächste Woche","plan.this_week":"Diese Woche","plan.today":"Heute","plan.slot.lunch":"Mittag","plan.slot.dinner":"Abend","plan.plan_slot":"{slot} planen","plan.sheet_title":"{day}, {slot}","plan.pick_recipe":"Rezept wählen","plan.search":"Rezept suchen","plan.free_text":"Oder ohne Rezept","plan.free_text_example":"z. B. Reste oder Pizza","plan.servings":"Portionen","plan.save":"Eintragen","plan.remove":"Aus dem Plan nehmen","plan.show_recipe":"Rezept ansehen","plan.no_recipes":"Noch keine Rezepte – schreib einfach auf, was es gibt.","plan.week_to_shopping":"Zutaten der Woche auf die Einkaufsliste","recipes.search":"Rezept suchen","recipes.new":"Neues Rezept","recipes.empty_title":"Noch keine Rezepte","recipes.empty_text":"Leg euer erstes Lieblingsrezept an.","recipes.none_found":"Kein Rezept passt zu „{query}“.","recipes.minutes":"{n} Min.","recipes.servings_count":"{n} Portionen","recipes.ingredients":"Zutaten","recipes.steps":"Zubereitung","recipes.source":"Originalrezept öffnen","recipes.fewer":"Weniger Portionen","recipes.more":"Mehr Portionen","recipes.to_shopping":"Auf die Einkaufsliste","recipes.edit":"Bearbeiten","recipes.edit_title":"Rezept bearbeiten","recipes.delete":"Rezept löschen","recipes.delete_confirm":"„{title}“ wirklich löschen? Im Wochenplan bleibt nur der Name stehen.","recipes.field.title":"Name","recipes.field.emoji":"Bild","recipes.field.servings":"Portionen","recipes.field.minutes":"Zeit in Minuten","recipes.field.ingredients":"Zutaten","recipes.field.ingredients_help":"Eine Zutat pro Zeile, z. B. „200 g Mehl“ oder „1 Prise Salz“.","recipes.field.steps":"Zubereitung","recipes.field.steps_help":"Ein Schritt pro Zeile.","recipes.field.source":"Link zum Original (optional)","recipes.save":"Rezept speichern","recipes.error":"Das Rezept wurde nicht gespeichert. Versuche es noch einmal.","to_shopping.title":"Auf die Einkaufsliste","to_shopping.text":"Was ihr schon im Haus habt, hakt ihr aus.","to_shopping.already":"steht schon drauf","to_shopping.submit":"{n} Zutaten hinzufügen","to_shopping.nothing":"Ab heute ist diese Woche kein Essen mit Rezept geplant.","to_shopping.done":"{n} Zutaten stehen jetzt auf der Einkaufsliste.","recipes.import.label":"Rezept aus dem Internet übernehmen","recipes.import.placeholder":"Link einfügen, z. B. von Chefkoch","recipes.import.submit":"Übernehmen","recipes.import.busy":"Wird gelesen …","recipes.import.done":"Übernommen. Prüf kurz die Zutaten und speichere dann.","recipes.import.error.no_recipe":"Auf dieser Seite steht kein Rezept, das wir lesen können.","recipes.import.error.bad_url":"Dieser Link funktioniert nicht. Kopiere die Adresse der Rezeptseite.","recipes.import.error.fetch_failed":"Die Seite war nicht erreichbar. Versuche es später noch einmal.","recipes.favorite_add":"Als Lieblingsrezept markieren","recipes.favorite_remove":"Kein Lieblingsrezept mehr","recipes.filter.all":"Alle","recipes.filter.favorites":"Lieblinge","recipes.no_favorites":"Noch keine Lieblingsrezepte. Tippe in einem Rezept auf das Herz.","plan.last_planned":"Zuletzt am {date}","plan.never_planned":"Noch nie geplant","plan.missing":"{n} nicht auf der Liste","plan.all_on_list":"Alles auf der Liste","plan.add_missing":"Fehlende Zutaten auf die Liste","plan.copy_last_week":"Letzte Woche übernehmen","plan.copied":"{n} Essen aus der Vorwoche übernommen.","plan.copy_nothing":"Aus der Vorwoche passt nichts in freie Tage ab heute.","recipes.import.error.not_public":"Dieser Link führt nicht zu einer öffentlichen Seite im Internet.","recipes.import.error.too_large":"Diese Seite ist zu groß zum Lesen.","home.meals":"Essen heute","home.no_meals":"Heute ist noch kein Essen geplant.","home.to_meals":"Zum Wochenplan","chores.title":"Aufgaben","chores.new":"Neue Aufgabe","chores.view.today":"Heute","chores.view.week":"Woche","chores.view.all":"Alle","chores.filter_all":"Alle","chores.filter_label":"Aufgaben von","chores.stars":"{n} ⭐","chores.stars_label":"{name}: {n} Sterne diese Woche","chores.anyone":"Wer Zeit hat","chores.check":"{title} abhaken","chores.uncheck":"{title} doch nicht erledigt","chores.done_by":"Erledigt von {name}","chores.overdue":"Seit {date} offen","chores.today":"Heute","chores.tomorrow":"Morgen","chores.empty_today_title":"Nichts mehr zu tun","chores.empty_today_text":"Für heute ist alles erledigt.","chores.empty_title":"Noch keine Aufgaben","chores.empty_text":"Legt fest, wer was im Haushalt macht – einmal oder regelmäßig.","chores.empty_day":"Nichts zu tun.","chores.edit":"Aufgabe bearbeiten","chores.field.title":"Was ist zu tun?","chores.field.title_example":"z. B. Müll rausbringen","chores.field.emoji":"Bild","chores.field.who":"Wer?","chores.who.one":"Eine Person","chores.who.rotation":"Abwechselnd","chores.who.anyone":"Wer Zeit hat","chores.rotation_help":"Tippe die Personen in der Reihenfolge an, in der sie dran sind.","chores.field.repeat":"Wie oft?","chores.repeat.none":"Einmal","chores.repeat.daily":"Täglich","chores.repeat.weekly":"Wöchentlich","chores.repeat.monthly":"Monatlich","chores.field.weekdays":"An welchen Tagen?","chores.field.date_once":"Wann?","chores.field.date_start":"Ab wann?","chores.field.time":"Wann am Tag?","chores.time.any":"Jederzeit","chores.time.morning":"Morgens","chores.time.midday":"Mittags","chores.time.evening":"Abends","chores.board.anyone":"Für alle","chores.board.prev_day":"Vorheriger Tag","chores.board.next_day":"Nächster Tag","chores.board.back_today":"Zu heute","chores.board.new_for":"Neue Aufgabe für {name}","chores.board.empty":"Heute frei.","chores.field.stars":"Sterne als Belohnung","chores.fewer_stars":"Weniger Sterne","chores.more_stars":"Mehr Sterne","chores.save":"Aufgabe speichern","chores.delete":"Aufgabe löschen","chores.delete_confirm":"„{title}“ wirklich löschen? Schon gesammelte Sterne bleiben.","chores.error":"Die Änderung wurde nicht gespeichert. Die Liste zeigt wieder den gespeicherten Stand.","chores.repeat.desc.daily":"Jeden Tag","chores.repeat.desc.workdays":"Montag bis Freitag","chores.repeat.desc.weekly":"Jeden {days}","chores.repeat.desc.monthly":"Jeden Monat am {day}.","chores.repeat.desc.once":"Einmal am {date}","chores.view.rewards":"Belohnungen","rewards.balance":"{n} ⭐ gespart","rewards.new":"Neue Belohnung","rewards.edit":"Belohnung bearbeiten","rewards.field.title":"Was gibt es?","rewards.field.title_example":"z. B. Kinoabend","rewards.field.emoji":"Bild","rewards.field.member":"Wer sammelt dafür?","rewards.field.cost":"Wie viele Sterne?","rewards.progress":"{have} von {cost} ⭐","rewards.still_needed":"Noch {n} ⭐","rewards.ready":"Geschafft!","rewards.redeem":"Einlösen","rewards.redeem_confirm":"„{title}“ für {name} einlösen? {cost} Sterne werden abgezogen.","rewards.redeemed_on":"Eingelöst am {date}","rewards.history":"Schon eingelöst","rewards.empty_title":"Noch keine Belohnungen","rewards.empty_text":"Legt fest, wofür gesammelt wird – zum Beispiel ein Kinoabend für 50 Sterne.","rewards.empty_child":"Frag deine Eltern nach einer Belohnung, für die du sammeln kannst.","rewards.save":"Belohnung speichern","rewards.delete":"Belohnung löschen","rewards.delete_confirm":"„{title}“ wirklich löschen?","rewards.fewer":"Weniger Sterne","rewards.more":"Mehr Sterne","rewards.error":"Das hat nicht geklappt. Die Anzeige zeigt wieder den gespeicherten Stand.","boxes.title":"Kita-Boxen","boxes.empty_title":"Noch kein Plan für die Kita-Boxen","boxes.empty_text":"Importiere euren Plan als Excel-Datei. Wochen, Boxen, Kinder und Wochentage werden erkannt.","boxes.import":"Excel-Plan importieren","boxes.reimport":"Neuen Plan importieren","boxes.plan_week":"{plan}, Woche {week} von {weeks}","boxes.this_week_is":"Diese Woche ist","boxes.week_n":"Woche {n}","boxes.for_day":"Für {day}","boxes.today":"heute","boxes.tomorrow":"morgen","boxes.new":"neu","boxes.all_kids":"Alle Kinder","boxes.nothing":"Für diesen Tag steht nichts im Plan.","boxes.no_plan_season":"Für diesen Monat gibt es keinen Plan.","boxes.holiday":"{name}: gesetzlicher Feiertag","boxes.edit_for":"Für {name} ändern","boxes.edit_title":"{box} für {name}, {day}","boxes.edit_help":"Eine Sache pro Zeile. Ein ★ markiert etwas Neues.","boxes.save":"Speichern","boxes.rules":"Packregeln und Tipps","boxes.shop_next_week":"Für nächste Woche einkaufen","boxes.error":"Das hat nicht geklappt. Die Ansicht zeigt wieder den gespeicherten Stand.","boxes.import.title":"Excel-Plan importieren","boxes.import.file":"Datei auswählen (.xlsx)","boxes.import.reading":"Wird gelesen …","boxes.import.error_file":"Diese Datei konnte nicht gelesen werden. Speichere sie in Excel oder Numbers als .xlsx und versuche es noch einmal.","boxes.import.error_layout":"In dieser Datei wurde kein Plan gefunden. Erwartet wird pro Blatt eine Zeile „Woche 1“, darunter eine Zeile mit Box, Kind und den Wochentagen.","boxes.import.found":"Gefunden","boxes.import.plan_line":"{season}, {weeks}-Wochen-Rhythmus","boxes.import.season":"{from} bis {to}","boxes.import.all_year":"ganzjährig","boxes.import.kids":"Wer ist wer?","boxes.import.skip":"Nicht übernehmen","boxes.import.with_notes":"Packregeln und Tipps übernehmen","boxes.import.replace":"Der bisherige Plan wird ersetzt.","boxes.import.submit":"Importieren","chores.not_enough":"Noch nicht genug Sterne.","meals.view.boxes":"Kita-Boxen","home.chores":"Aufgaben","home.chores_more":"Alle {n} Aufgaben ansehen","home.to_chores":"Zu den Aufgaben","home.no_chores":"Heute stehen keine Aufgaben an.","home.boxes":"Kita-Boxen","home.boxes_for":"für {day}","home.to_boxes":"Zu den Kita-Boxen","boxes.shop_added":"Die Zutaten für nächste Woche stehen zur Auswahl.","boxes.shop_nothing":"Für nächste Woche steht nichts im Plan.","boxes.import.no_profile":"Lege die Kinder vorher als Profile an, damit die Boxen ihnen zugeordnet werden."},h0={"tab.today":"Today","tab.calendar":"Calendar","tab.meals":"Meals","tab.shopping":"Shopping","tab.chores":"Chores","profile.name":"Name","profile.avatar":"Animal","profile.color":"Colour","profile.role":"Role","role.child":"Child","role.adult":"Adult","switcher.title":"Who are you?","switcher.you":"You","family.title":"Family","family.members":"Members","family.add_profile":"Add profile","family.new_profile":"New profile","family.edit_profile":"Edit profile","family.save":"Save","family.create":"Add","family.delete":"Delete profile","family.delete_confirm":"Really delete {name}?","family.switch_profile":"Switch profile","shopping.title":"Shopping","shopping.open_count":"{n} to get","shopping.input":"What do we need?","shopping.input_help":"With amount: “2 l milk” or “milk 2 l”","shopping.add":"Add","shopping.frequent":"Often bought","shopping.matching":"Suggestions","shopping.empty_title":"The list is empty","shopping.empty_text":"Type what you need above or tap a suggestion.","shopping.check":"Tick off {name}","shopping.uncheck":"Put {name} back on the list","shopping.in_trolley":"In the trolley","shopping.clear_checked":"Remove from list","shopping.share":"Share list","shopping.copied":"List copied","shopping.edit":"Edit item","shopping.name":"Item","shopping.quantity":"Amount","shopping.quantity_example":"e.g. 2 l or 500 g","shopping.category":"Where in the shop?","shopping.save":"Save","shopping.delete":"Delete item","shopping.forget":"Stop suggesting this","shopping.error":"The change wasn’t saved. The list shows the saved state again.","shopping.added_by":"by {name}","category.produce":"Fruit & veg","category.bakery":"Bread & bakery","category.dairy":"Dairy & eggs","category.meat_fish":"Meat & fish","category.pantry":"Pantry","category.frozen":"Frozen","category.sweets":"Sweets & snacks","category.drinks":"Drinks","category.toiletries":"Toiletries","category.household":"Household","category.other":"Other","common.loading":"Loading …","common.close":"Close","common.cancel":"Cancel","common.ok":"OK","role.adult_linked":"Adult, signed in as {user}","role.adult_account":"Adult, with own user","family.user":"Home Assistant user","family.user_none":"No user","family.user_help":"With a linked user the family planner opens straight with this profile, and the profile may manage the family. Children and the wall tablet don’t need one.","family.name":"Family name","family.rename":"Rename family","family.manage_hint":"Adults with their own Home Assistant user can add and change profiles.","family.error":"That didn’t work: {message}","onboarding.title":"Welcome to the family planner","onboarding.text":"First create your own profile. Then add the others, children without their own user too.","onboarding.create":"Create my profile","onboarding.wait_title":"No adult set up yet","onboarding.wait_text":"An adult has to open the family planner once with their own user and create their profile.","switcher.pick":"Who is using this device right now?","common.error":"No connection to the family planner: {message}","common.retry":"Reload","tab.family":"Family","nav.label":"Sections","nav.menu":"Menu","shopping.assist_hint":"Also by voice: “Add milk to the shopping list”","calendar.title":"Calendar","calendar.new":"New event","calendar.edit":"Edit event","calendar.view.list":"List","calendar.view.week":"Week","calendar.view.month":"Month","calendar.all_day":"All day","calendar.from":"from {time}","calendar.until":"until {time}","calendar.today":"Today","calendar.tomorrow":"Tomorrow","calendar.now":"Now","calendar.empty_day":"No events.","calendar.empty_list":"Nothing coming up.","calendar.more":"Show 30 more days","calendar.prev":"Back","calendar.next":"Next","calendar.back_today":"Back to today","calendar.week_of":"Week from {date}","calendar.whole_family":"Whole family","calendar.field.title":"What?","calendar.field.title_example":"e.g. football practice","calendar.field.all_day":"All day","calendar.field.date":"Date","calendar.field.start_date":"First day","calendar.field.end_date":"Last day","calendar.field.from_time":"From","calendar.field.to_time":"To","calendar.field.repeat":"Repeat","calendar.repeat.none":"Never","calendar.repeat.daily":"Daily","calendar.repeat.weekly":"Weekly","calendar.repeat.monthly":"Monthly","calendar.repeat.yearly":"Yearly","calendar.field.until":"Repeat until (optional)","calendar.field.who":"Who’s involved?","calendar.field.who_help":"Nobody selected means: the whole family.","calendar.field.location":"Place (optional)","calendar.field.notes":"Note (optional)","calendar.save":"Save event","calendar.delete":"Delete event","calendar.delete_confirm":"Really delete “{title}”?","calendar.error_end":"The end is before the start.","calendar.error":"The change wasn’t saved. The calendar shows the saved state again.","calendar.filter_all":"Everyone","calendar.calendars":"Choose calendars","calendar.calendars_text":"Which Home Assistant calendars the family planner shows, and whose they are. New events go to the family planner’s own calendar.","calendar.calendars_none":"No calendars in Home Assistant yet. Add iCloud, Google or other calendars under Settings → Devices & services.","calendar.calendar_person":"Belongs to","calendar.calendar_family":"Whole family","calendar.calendar_holidays":"Show as holidays","calendar.own":"Family planner","calendar.save_calendars":"Apply","calendar.setup_hint":"Also show your Home Assistant calendars here, for example iCloud or public holidays.","calendar.setup":"Choose calendars","calendar.failed":"Couldn’t read: {names}","calendar.loading":"Loading events …","calendar.read_only":"From the calendar “{name}”. Change it in the app this calendar belongs to.","calendar.details":"Event","calendar.scope":"Which events?","calendar.scope.one":"Only this one","calendar.scope.future":"This and all following","calendar.scope.all":"All","calendar.delete_confirm_scope":"Delete “{title}” ({scope})?","calendar.repeats":"Repeats","greeting.morning":"Good morning, {name}","greeting.day":"Hi, {name}","greeting.evening":"Good evening, {name}","greeting.anonymous":"Hello!","home.today":"Today","home.nothing_today":"Nothing planned yet today.","home.shopping":"Shopping list","home.list_empty":"Nothing to get.","home.to_list":"Go to list","home.weather_range":"Today {min}° to {max}°","home.events_count":"{n} events","home.to_calendar":"Go to calendar","home.tomorrow":"Tomorrow","home.nothing_tomorrow":"Nothing planned yet for tomorrow.","meals.title":"Meals","meals.view.plan":"Week plan","meals.view.recipes":"Recipes","plan.week_of":"Week from {date}","plan.prev_week":"Previous week","plan.next_week":"Next week","plan.this_week":"This week","plan.today":"Today","plan.slot.lunch":"Lunch","plan.slot.dinner":"Dinner","plan.plan_slot":"Plan {slot}","plan.sheet_title":"{day}, {slot}","plan.pick_recipe":"Pick a recipe","plan.search":"Search recipes","plan.free_text":"Or without a recipe","plan.free_text_example":"e.g. leftovers or pizza","plan.servings":"Servings","plan.save":"Add to plan","plan.remove":"Remove from plan","plan.show_recipe":"Show recipe","plan.no_recipes":"No recipes yet – just write down what you’re having.","plan.week_to_shopping":"Add this week’s ingredients to the list","recipes.search":"Search recipes","recipes.new":"New recipe","recipes.empty_title":"No recipes yet","recipes.empty_text":"Add your first favourite recipe.","recipes.none_found":"No recipe matches “{query}”.","recipes.minutes":"{n} min","recipes.servings_count":"{n} servings","recipes.ingredients":"Ingredients","recipes.steps":"Method","recipes.source":"Open original recipe","recipes.fewer":"Fewer servings","recipes.more":"More servings","recipes.to_shopping":"Add to shopping list","recipes.edit":"Edit","recipes.edit_title":"Edit recipe","recipes.delete":"Delete recipe","recipes.delete_confirm":"Really delete “{title}”? The meal plan keeps only its name.","recipes.field.title":"Name","recipes.field.emoji":"Picture","recipes.field.servings":"Servings","recipes.field.minutes":"Time in minutes","recipes.field.ingredients":"Ingredients","recipes.field.ingredients_help":"One ingredient per line, e.g. “200 g flour” or “1 pinch salt”.","recipes.field.steps":"Method","recipes.field.steps_help":"One step per line.","recipes.field.source":"Link to the original (optional)","recipes.save":"Save recipe","recipes.error":"The recipe wasn’t saved. Please try again.","to_shopping.title":"Add to shopping list","to_shopping.text":"Untick what you already have at home.","to_shopping.already":"already on the list","to_shopping.submit":"Add {n} ingredients","to_shopping.nothing":"No meals with a recipe are planned for the rest of this week.","to_shopping.done":"{n} ingredients are now on the shopping list.","recipes.import.label":"Import a recipe from the web","recipes.import.placeholder":"Paste a link","recipes.import.submit":"Import","recipes.import.busy":"Reading …","recipes.import.done":"Imported. Check the ingredients, then save.","recipes.import.error.no_recipe":"This page has no recipe we can read.","recipes.import.error.bad_url":"This link doesn’t work. Copy the address of the recipe page.","recipes.import.error.fetch_failed":"The page couldn’t be reached. Please try again later.","recipes.favorite_add":"Mark as favourite","recipes.favorite_remove":"Remove from favourites","recipes.filter.all":"All","recipes.filter.favorites":"Favourites","recipes.no_favorites":"No favourites yet. Tap the heart in a recipe.","plan.last_planned":"Last on {date}","plan.never_planned":"Never planned","plan.missing":"{n} not on the list","plan.all_on_list":"All on the list","plan.add_missing":"Add missing ingredients","plan.copy_last_week":"Copy last week","plan.copied":"Copied {n} meals from last week.","plan.copy_nothing":"Nothing from last week fits into free days from today on.","recipes.import.error.not_public":"This link doesn’t lead to a public page on the internet.","recipes.import.error.too_large":"This page is too large to read.","home.meals":"Meals today","home.no_meals":"No meals planned yet today.","home.to_meals":"Go to meal plan","chores.title":"Chores","chores.new":"New chore","chores.view.today":"Today","chores.view.week":"Week","chores.view.all":"All","chores.filter_all":"All","chores.filter_label":"Chores of","chores.stars":"{n} ⭐","chores.stars_label":"{name}: {n} stars this week","chores.anyone":"Whoever has time","chores.check":"Tick off {title}","chores.uncheck":"Mark {title} as not done","chores.done_by":"Done by {name}","chores.overdue":"Open since {date}","chores.today":"Today","chores.tomorrow":"Tomorrow","chores.empty_today_title":"Nothing left to do","chores.empty_today_text":"Everything’s done for today.","chores.empty_title":"No chores yet","chores.empty_text":"Decide who does what around the house – once or regularly.","chores.empty_day":"Nothing to do.","chores.edit":"Edit chore","chores.field.title":"What needs doing?","chores.field.title_example":"e.g. take out the bins","chores.field.emoji":"Picture","chores.field.who":"Who?","chores.who.one":"One person","chores.who.rotation":"Take turns","chores.who.anyone":"Whoever has time","chores.rotation_help":"Tap people in the order they take their turn.","chores.field.repeat":"How often?","chores.repeat.none":"Once","chores.repeat.daily":"Daily","chores.repeat.weekly":"Weekly","chores.repeat.monthly":"Monthly","chores.field.weekdays":"On which days?","chores.field.date_once":"When?","chores.field.date_start":"Starting when?","chores.field.time":"When in the day?","chores.time.any":"Any time","chores.time.morning":"Morning","chores.time.midday":"Midday","chores.time.evening":"Evening","chores.board.anyone":"For everyone","chores.board.prev_day":"Previous day","chores.board.next_day":"Next day","chores.board.back_today":"Back to today","chores.board.new_for":"New chore for {name}","chores.board.empty":"Day off.","chores.field.stars":"Stars as a reward","chores.fewer_stars":"Fewer stars","chores.more_stars":"More stars","chores.save":"Save chore","chores.delete":"Delete chore","chores.delete_confirm":"Really delete “{title}”? Stars already earned stay.","chores.error":"The change wasn’t saved. The list shows the saved state again.","chores.repeat.desc.daily":"Every day","chores.repeat.desc.workdays":"Monday to Friday","chores.repeat.desc.weekly":"Every {days}","chores.repeat.desc.monthly":"Monthly on the {day}th","chores.repeat.desc.once":"Once on {date}","chores.view.rewards":"Rewards","rewards.balance":"{n} ⭐ saved","rewards.new":"New reward","rewards.edit":"Edit reward","rewards.field.title":"What’s the reward?","rewards.field.title_example":"e.g. movie night","rewards.field.emoji":"Picture","rewards.field.member":"Who is saving up?","rewards.field.cost":"How many stars?","rewards.progress":"{have} of {cost} ⭐","rewards.still_needed":"{n} ⭐ to go","rewards.ready":"Made it!","rewards.redeem":"Redeem","rewards.redeem_confirm":"Redeem “{title}” for {name}? {cost} stars will be deducted.","rewards.redeemed_on":"Redeemed on {date}","rewards.history":"Already redeemed","rewards.empty_title":"No rewards yet","rewards.empty_text":"Decide what to save up for – a movie night for 50 stars, say.","rewards.empty_child":"Ask your parents for a reward to save up for.","rewards.save":"Save reward","rewards.delete":"Delete reward","rewards.delete_confirm":"Really delete “{title}”?","rewards.fewer":"Fewer stars","rewards.more":"More stars","rewards.error":"That didn’t work. The screen shows the saved state again.","boxes.title":"Lunchboxes","boxes.empty_title":"No lunchbox plan yet","boxes.empty_text":"Import your plan as an Excel file. Weeks, boxes, children and weekdays are recognised.","boxes.import":"Import Excel plan","boxes.reimport":"Import a new plan","boxes.plan_week":"{plan}, week {week} of {weeks}","boxes.this_week_is":"This week is","boxes.week_n":"Week {n}","boxes.for_day":"For {day}","boxes.today":"today","boxes.tomorrow":"tomorrow","boxes.new":"new","boxes.all_kids":"All children","boxes.nothing":"Nothing in the plan for this day.","boxes.no_plan_season":"There’s no plan for this month.","boxes.holiday":"{name}: public holiday","boxes.edit_for":"Change for {name}","boxes.edit_title":"{box} for {name}, {day}","boxes.edit_help":"One thing per line. A ★ marks something new.","boxes.save":"Save","boxes.rules":"Packing rules and tips","boxes.shop_next_week":"Shop for next week","boxes.error":"That didn’t work. The view shows the saved state again.","boxes.import.title":"Import Excel plan","boxes.import.file":"Choose file (.xlsx)","boxes.import.reading":"Reading …","boxes.import.error_file":"This file couldn’t be read. Save it as .xlsx in Excel or Numbers and try again.","boxes.import.error_layout":"No plan found in this file. Each sheet needs a row “Woche 1” followed by a row with box, child and the weekdays.","boxes.import.found":"Found","boxes.import.plan_line":"{season}, {weeks}-week rhythm","boxes.import.season":"{from} to {to}","boxes.import.all_year":"all year","boxes.import.kids":"Who is who?","boxes.import.skip":"Don’t import","boxes.import.with_notes":"Import packing rules and tips","boxes.import.replace":"This replaces the current plan.","boxes.import.submit":"Import","chores.not_enough":"Not enough stars yet.","meals.view.boxes":"Lunchboxes","home.chores":"Chores","home.chores_more":"See all {n} chores","home.to_chores":"Go to chores","home.no_chores":"No chores today.","home.boxes":"Lunchboxes","home.boxes_for":"for {day}","home.to_boxes":"Go to lunchboxes","boxes.shop_added":"The things for next week are ready to pick.","boxes.shop_nothing":"Nothing is planned for next week.","boxes.import.no_profile":"Create profiles for the children first so the boxes can be assigned to them."};function m5(e){let V=e.startsWith("de")?s5:h0;return(C,H)=>{let L=V[C]??s5[C]??C;return H?L.replace(/\{(\w+)\}/g,(r,t)=>String(H[t]??"")):L}}var D9=Object.keys(s5);var Z3="family_planner.active_member",S0=()=>{try{return localStorage.getItem(Z3)}catch{return null}},f0=e=>{try{localStorage.setItem(Z3,e)}catch{}},u3=(e,V)=>e&&typeof e=="object"&&"message"in e&&typeof e.message=="string"&&e.message?e.message:V,g0=300*1e3,P2=class{constructor(){this.hosts=new Set;this.calendarRequest=0;this.activeId=S0()}attach(V){this.hosts.add(V)}detach(V){this.hosts.delete(V)}notify(){for(let V of this.hosts)V.requestUpdate()}connect(V){this.hass=V,!this.unsubscribe&&(this.unsubscribe=V.connection.subscribeMessage(C=>this.handle(C),{type:"family_planner/subscribe"}),this.unsubscribe.catch(C=>{this.unsubscribe=void 0,this.fatal=u3(C,"Der Familienplaner ist nicht erreichbar"),this.notify()}))}disconnect(){let V=this.unsubscribe;this.unsubscribe=void 0,V?.then(C=>C()).catch(()=>{})}handle(V){V.type==="snapshot"?(this.data=V.data,this.session=V.session,this.fatal=void 0):V.type==="session"?this.session=V.session:this.data&&(V.collection==="family"?this.data={...this.data,family:V.item}:this.data={...this.data,[V.collection]:this.apply(V.collection,V)},(V.collection==="events"||V.collection==="family")&&this.reloadCalendar()),this.notify()}apply(V,C){let H=this.data[V],L=i=>"key"in i?i.key:i.id;if(C.op==="delete")return H.filter(i=>L(i)!==C.key);let r=H.findIndex(i=>L(i)===C.key);if(r===-1)return[...H,C.item];let t=[...H];return t[r]=C.item,t}async call(V,C={}){if(this.hass)try{return await this.hass.callWS({type:`family_planner/${V}`,...C})}catch(H){throw this.error=u3(H,"Unbekannter Fehler"),this.notify(),H}}dismissError(){this.error=void 0,this.notify()}get members(){return this.data?.members??[]}member(V){return V?this.members.find(C=>C.id===V):void 0}get me(){return this.member(this.session?.member_id)}get active(){return this.member(this.activeId)??this.me}get needsProfile(){return this.members.length>0&&!this.active}setActive(V){this.activeId=V,f0(V),this.notify()}get canManage(){if(!this.session?.can_manage)return!1;let V=this.active;return!V||V.role==="adult"}get hasAdult(){return this.members.some(V=>V.role==="adult")}saveFamily(V){return this.call("family/save",{name:V})}async saveMember(V){let{id:C,...H}=V,L=await this.call("member/save",{...H,...C?{member_id:C}:{}});return L&&!this.activeId&&L.user_id===this.session?.user_id&&this.setActive(L.id),L}deleteMember(V){return this.call("member/delete",{member_id:V})}users(){return this.call("users")}get shopping(){return this.data?.shopping_items??[]}get suggestions(){return this.data?.shopping_suggestions??[]}addText(V){return this.call("shopping/add",{text:V,by:this.active?.id??null})}addEntries(V,C="replace"){return this.call("shopping/add",{entries:V,mode:C,by:this.active?.id??null})}updateItem(V,C){return this.call("shopping/update",{item_id:V,...C})}toggle(V){let C=!V.checked;return this.handle({type:"change",collection:"shopping_items",op:"upsert",key:V.id,item:{...V,checked:C,checked_at:C?new Date().toISOString():null,checked_by:C?this.active?.id??null:null}}),this.call("shopping/check",{item_id:V.id,checked:C,by:this.active?.id??null}).catch(()=>{this.handle({type:"change",collection:"shopping_items",op:"upsert",key:V.id,item:V})})}removeItem(V){return this.call("shopping/delete",{item_ids:[V]})}clearChecked(){return this.call("shopping/clear_checked")}forgetSuggestion(V){return this.call("shopping/forget_suggestion",{key:V})}calendarSources(){let V=this.hass?.states,C=r=>String(V?.[r]?.attributes.friendly_name??r),H=[],L=this.data?.own_calendar;L&&H.push({entityId:L,name:C(L),memberId:null,holiday:!1,own:!0});for(let r of this.data?.family.calendars??[])r.entity_id===L||V&&!V[r.entity_id]||H.push({entityId:r.entity_id,name:C(r.entity_id),memberId:r.member_id,holiday:r.holidays,own:!1});return H}event(V){return V?this.data?.events.find(C=>C.id===V):void 0}loadCalendar(V,C){let H=this.calendar,L=H&&H.from.getTime()===V.getTime()&&H.to.getTime()===C.getTime();if(L&&(H.loading||Date.now()-H.loadedAt<g0))return;let r=this.hass;if(!r||!this.data)return;let t=++this.calendarRequest;this.calendar={from:V,to:C,items:L?H.items:[],loading:!0,failed:[],loadedAt:Date.now()},this.notify();let i=`start=${encodeURIComponent(V.toISOString())}&end=${encodeURIComponent(C.toISOString())}`,a=this.data.events,p=this.calendarSources();Promise.all(p.map(async o=>{try{return(await r.callApi("GET",`calendars/${o.entityId}?${i}`)).map(l=>m3(o.entityId,l,{own:o.own,holiday:o.holiday,memberIds:o.own?a.find(v=>v.id===l.uid)?.member_ids??[]:o.memberId?[o.memberId]:[]}))}catch{return o.entityId}})).then(o=>{t===this.calendarRequest&&(this.calendar={from:V,to:C,items:o.flatMap(A=>typeof A=="string"?[]:A),loading:!1,failed:o.filter(A=>typeof A=="string"),loadedAt:Date.now()},this.notify())})}reloadCalendar(){let V=this.calendar;V&&(this.calendar={...V,loadedAt:0,loading:!1},this.loadCalendar(V.from,V.to))}saveEvent(V,C){return this.call("event/save",{...V,...C?{event_id:C.id,scope:C.scope??"all"}:{},...C?.occurrence?{occurrence:C.occurrence}:{}})}deleteEvent(V,C,H){return this.call("event/delete",{event_id:V,scope:H,...C?{occurrence:C}:{}})}saveCalendars(V){return this.call("calendar/settings",{calendars:V})}get recipes(){return this.data?.recipes??[]}recipe(V){return V?this.recipes.find(C=>C.id===V):void 0}get plan(){return this.data?.meal_plan??[]}saveRecipe(V){let{id:C,...H}=V;return this.call("recipe/save",{...H,...C?{recipe_id:C}:{},by:this.active?.id??null})}deleteRecipe(V){return this.call("recipe/delete",{recipe_id:V})}setFavorite(V,C){return this.call("recipe/favorite",{recipe_id:V,favorite:C})}importRecipe(V){return this.hass?this.hass.callWS({type:"family_planner/recipe/import",url:V}):Promise.reject(new Error("offline"))}setPlanEntry(V,C,H){return this.call("plan/set",{date:V,slot:C,recipe_id:H.recipeId??null,title:H.title??null,servings:H.servings??null,by:this.active?.id??null})}removePlanEntry(V){return this.call("plan/remove",{entry_id:V})}async copyWeek(V,C){return(await this.call("plan/copy_week",{from_monday:V,to_monday:C,by:this.active?.id??null}))?.copied??0}get chores(){return this.data?.chores??[]}get completions(){return this.data?.completions??[]}get rewards(){return this.data?.rewards??[]}chore(V){return V?this.chores.find(C=>C.id===V):void 0}balance(V){return t3(V,this.data?.family.star_carry??{},this.completions,this.rewards)}saveChore(V){let{id:C,...H}=V;return this.call("chore/save",{...H,...C?{chore_id:C}:{},by:this.active?.id??null})}deleteChore(V){return this.call("chore/delete",{chore_id:V})}setDone(V,C,H,L){let r=`${V.id}|${C}`,t=this.completions.find(a=>a.key===r),i=this.active?.id??null;if(H){let a={key:r,chore_id:V.id,due_date:C,completed_by:L??i,completed_at:new Date().toISOString(),stars:V.stars};this.handle({type:"change",collection:"completions",op:"upsert",key:r,item:a})}else this.handle({type:"change",collection:"completions",op:"delete",key:r});return this.call("chore/done",{chore_id:V.id,due_date:C,done:H,by:i}).catch(()=>{this.handle(t?{type:"change",collection:"completions",op:"upsert",key:r,item:t}:{type:"change",collection:"completions",op:"delete",key:r})})}saveReward(V){let{id:C,...H}=V;return this.call("reward/save",{...H,...C?{reward_id:C}:{}})}deleteReward(V){return this.call("reward/delete",{reward_id:V})}redeemReward(V){return this.call("reward/redeem",{reward_id:V,by:this.active?.id??null})}get lunchboxPlans(){return this.data?.lunchbox_plans??[]}get lunchboxItems(){return this.data?.lunchbox_items??[]}importLunchboxes(V,C){return this.call("lunchbox/import",{plans:V,notes:C})}saveLunchboxCell(V,C){let{id:H,...L}=V;return this.call("lunchbox/cell",H?{item_id:H,items:C}:{...L,items:C})}setLunchboxCycle(V){return this.call("lunchbox/cycle",{cycle_start:V})}};var h3=S`
+  :host {
+    --bg: var(--primary-background-color, #f4f5f7);
+    --surface: var(--card-background-color, #ffffff);
+    --surface-2: var(--secondary-background-color, #e9ebef);
+    --ink: var(--primary-text-color, #1e2228);
+    --ink-soft: var(--secondary-text-color, #5d6470);
+    --border: var(--divider-color, #e6e8ec);
+    --border-strong: var(--disabled-text-color, #a9aeb6);
+    --accent: var(--primary-color, #03a9f4);
+    --accent-soft: color-mix(in srgb, var(--primary-color, #03a9f4) 14%, transparent);
+    --on-accent: var(--text-primary-color, #ffffff);
+    --on-color: #1e2a28;
+    --danger: var(--error-color, #d93f3f);
+    --holiday: var(--error-color, #d93f3f);
+    /* Cards get a hairline instead of depth, like the rest of Home Assistant */
+    --shadow-sm: 0 0 0 1px var(--divider-color, #e6e8ec);
+    --shadow-md: 0 0 0 1px var(--divider-color, #e6e8ec);
+    --area-calendar: color-mix(in srgb, #4a90d9 16%, var(--card-background-color, #fff));
+    --area-meals: color-mix(in srgb, #e8701e 16%, var(--card-background-color, #fff));
+    --area-shopping: color-mix(in srgb, #2f9e6e 16%, var(--card-background-color, #fff));
+    --area-chores: color-mix(in srgb, #8a6fd1 16%, var(--card-background-color, #fff));
+
+    --font-display: var(--ha-font-family-body, Roboto, "Noto Sans", system-ui, sans-serif);
+    --font-text: var(--ha-font-family-body, Roboto, "Noto Sans", system-ui, sans-serif);
+    --fs-small: 0.8125rem;
+    --fs-body: 1rem;
+    --fs-large: 1.125rem;
+    --fs-title: 1.375rem;
+    --fs-hero: 1.75rem;
+
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+    --sp-7: 48px;
+
+    --r-card: var(--ha-card-border-radius, 16px);
+    --r-field: 12px;
+    --r-pill: 999px;
+    --stroke: 1px;
+    --target: 48px;
+    --tabbar-h: 68px;
+  }
+`;var B2=()=>({name:"",avatar:"🐰",color:"sky",role:"child",user_id:null}),S3=e=>({id:e.id,name:e.name,avatar:e.avatar,color:e.color,role:e.role,user_id:e.user_id});function T2(e,V,C,H){let L=t=>C({...V,...t}),r=H.users??[];return M`
+    <div class="profile-preview"><fp-avatar .member=${V} size="xl"></fp-avatar></div>
+
+    <label class="field">
+      <span class="field__label">${e("profile.name")}</span>
+      <input
+        class="input"
+        .value=${V.name}
+        maxlength="40"
+        autocomplete="given-name"
+        @input=${t=>L({name:t.target.value})}
+      />
+    </label>
+
+    <fieldset class="field">
+      <legend class="field__label">${e("profile.avatar")}</legend>
+      <div class="avatar-grid">
+        ${X5.map(t=>M`<label class="avatar-option">
+            <input type="radio" name="avatar" .checked=${V.avatar===t} @change=${()=>L({avatar:t})} aria-label=${t} />
+            <span aria-hidden="true">${t}</span>
+          </label>`)}
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend class="field__label">${e("profile.color")}</legend>
+      <div class="color-row">
+        ${h2.map(t=>M`<label class="color-option" style="--member:${t.hex}">
+            <input type="radio" name="color" .checked=${V.color===t.id} @change=${()=>L({color:t.id})} aria-label=${t.id} />
+            <span aria-hidden="true"></span>
+          </label>`)}
+      </div>
+    </fieldset>
+
+    ${H.manage?M`
+          <label class="field">
+            <span class="field__label">${e("family.user")}</span>
+            <select
+              class="input"
+              @change=${t=>{let i=t.target.value||null;L({user_id:i,role:i?"adult":V.role})}}
+            >
+              <option value="" ?selected=${!V.user_id}>${e("family.user_none")}</option>
+              ${r.map(t=>M`<option
+                  value=${t.id}
+                  ?selected=${V.user_id===t.id}
+                  ?disabled=${H.takenUsers?.has(t.id)&&V.user_id!==t.id}
+                >
+                  ${t.name}
+                </option>`)}
+            </select>
+            <span class="help-text">${e("family.user_help")}</span>
+          </label>
+          ${V.user_id?n:M`<fieldset class="field">
+                <legend class="field__label">${e("profile.role")}</legend>
+                <div class="segments">
+                  ${["child","adult"].map(t=>M`<label class="segment">
+                      <input type="radio" name="role" .checked=${V.role===t} @change=${()=>L({role:t})} />
+                      <span>${e(`role.${t}`)}</span>
+                    </label>`)}
+                </div>
+              </fieldset>`}
+        `:n}
+  `}var f3={today:r5,calendar:X1,meals:H2,shopping:j,chores:Y1},b0=900,z=class extends W{constructor(){super(...arguments);this.narrow=!1;this.wide=!1;this.localTab="today";this.switcherOpen=!1;this.switcherKey=0;this.onboarding={...B2(),role:"adult"};this.store=new P2;this.resize=new ResizeObserver(([C])=>this.wide=C.contentRect.width>=b0);this.t=m5("de")}connectedCallback(){super.connectedCallback(),this.store.attach(this),this.resize.observe(this),this.hass&&this.store.connect(this.hass)}disconnectedCallback(){super.disconnectedCallback(),this.store.detach(this),this.resize.disconnect(),this.store.disconnect()}willUpdate(C){if(C.has("hass")&&this.hass){let H=this.hass.locale?.language??this.hass.language??"de";(!C.get("hass")||C.get("hass")?.language!==this.hass.language)&&(this.t=m5(H)),this.store.connect(this.hass)}this.toggleAttribute("wide",this.wide)}get tab(){if(!this.route)return this.localTab;let C=this.route.path.split("/").filter(Boolean)[0],H=Object.entries(S2).find(([,L])=>L===C);return H?H[0]:"today"}go(C){this.localTab=C,this.route&&this.panel&&(history.pushState(null,"",`/${this.panel.url_path}/${S2[C]}`),window.dispatchEvent(new CustomEvent("location-changed",{detail:{replace:!1}}))),window.scrollTo(0,0)}tabButtons(C){let H=this.tab;return X2.map(L=>{let r=H===L;return C==="tabs"?M`<button type="button" class="tabs__btn" aria-current=${r?"page":"false"} @click=${()=>this.go(L)}>
+          ${m(f3[L])}<span>${this.t(`tab.${L}`)}</span>
+        </button>`:M`<button type="button" class="tabbar__btn" aria-current=${r?"page":"false"} @click=${()=>this.go(L)}>
+        <span class="tabbar__icon">${m(f3[L])}</span>
+        <span>${this.t(`tab.${L}`)}</span>
+      </button>`})}view(){let C=this.tab,H={store:this.store,t:this.t};return C==="today"?M`<fp-today-view
+        .store=${H.store}
+        .t=${H.t}
+        @navigate=${L=>this.go(X2.find(r=>S2[r]===L.detail)??"today")}
+      ></fp-today-view>`:C==="shopping"?M`<fp-shopping-view .store=${H.store} .t=${H.t}></fp-shopping-view>`:C==="meals"?M`<fp-meals-view .store=${H.store} .t=${H.t} ?wide=${this.wide}></fp-meals-view>`:C==="calendar"?M`<fp-calendar-view .store=${H.store} .t=${H.t} ?wide=${this.wide}></fp-calendar-view>`:C==="family"?M`<fp-family-view .store=${H.store} .t=${H.t} @switch-profile=${()=>this.switcherOpen=!0}></fp-family-view>`:M`<fp-chores-view .store=${H.store} .t=${H.t} ?wide=${this.wide}></fp-chores-view>`}switcher(){if(!this.switcherOpen&&!this.store.needsProfile)return n;let C=this.t,H=this.store,L=H.needsProfile;return H1(this.switcherKey,M`
+      <fp-sheet
+        .heading=${C("switcher.title")}
+        .closeLabel=${C("common.close")}
+        @closed=${()=>{this.switcherOpen=!1,this.switcherKey++}}
+      >
+        ${L?M`<p class="help-text">${C("switcher.pick")}</p>`:n}
+        <div class="switcher-grid">
+          ${H.members.map(r=>M`<button
+              type="button"
+              class="switcher-btn"
+              aria-pressed=${H.active?.id===r.id?"true":"false"}
+              @click=${()=>{H.setActive(r.id),this.renderRoot.querySelector("fp-sheet")?.close()}}
+            >
+              <fp-avatar .member=${r} size="l" ?active=${H.active?.id===r.id}></fp-avatar>
+              <span class="switcher-btn__name">${r.name}</span>
+              ${r.id===H.me?.id?M`<span class="switcher-btn__hint">${C("switcher.you")}</span>`:n}
+            </button>`)}
+        </div>
+      </fp-sheet>
+    `)}welcome(){let C=this.t;return M`<div class="welcome stack stack--wide">
+      <header class="stack">
+        <h1>${C("onboarding.title")}</h1>
+        <p class="help-text">${C("onboarding.text")}</p>
+      </header>
+      <form
+        class="stack"
+        @submit=${async H=>{H.preventDefault(),this.onboarding.name.trim()&&await this.store.saveMember({...this.onboarding,name:this.onboarding.name.trim(),role:"adult"}).catch(()=>{})}}
+      >
+        ${T2(C,this.onboarding,H=>this.onboarding=H,{manage:!1})}
+        ${this.store.error?M`<p class="error-text" role="alert">${C("family.error",{message:this.store.error})}</p>`:n}
+        <button class="btn btn--primary" ?disabled=${!this.onboarding.name.trim()}>${C("onboarding.create")}</button>
+      </form>
+    </div>`}render(){let C=this.t,H=this.store,L=M`<span class="menu"><ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button></span>`;if(H.fatal)return M`<div class="topbar">${L}</div>
+        <div class="placeholder">
+          <h2>${C("common.error",{message:H.fatal})}</h2>
+          <button class="btn" @click=${()=>location.reload()}>${C("common.retry")}</button>
+        </div>`;if(!H.data)return M`<div class="topbar">${L}</div>
+        <div class="loading" role="status"><span aria-hidden="true">🦊</span>${C("common.loading")}</div>`;if(!H.hasAdult)return M`<div class="topbar">${L}<h1 class="topbar__family">${H.data.family.name}</h1></div>
+        ${this.welcome()}`;let r=H.active;return M`
+      <div class="topbar">
+        ${this.narrow?L:n}
+        <h1 class="topbar__family">${H.data.family.name}</h1>
+        ${this.wide?M`<nav class="tabs" aria-label=${C("nav.label")}>${this.tabButtons("tabs")}</nav>`:n}
+        <button
+          type="button"
+          class="topbar__me"
+          @click=${()=>this.go("family")}
+          aria-label=${`${C("tab.family")} – ${r?.name??""}`}
+          aria-current=${this.tab==="family"?"page":"false"}
+        >
+          ${r?M`<fp-avatar .member=${r} size="s" ?active=${this.tab==="family"}></fp-avatar>`:n}
+        </button>
+      </div>
+      <main class="content ${["calendar","today","meals","chores"].includes(this.tab)?"content--wide":""}">${this.view()}</main>
+      ${this.wide?n:M`<nav class="tabbar" aria-label=${C("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
+      ${this.switcher()}
+    `}};z.styles=[h3,k,S`
+      :host {
+        display: block;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-text);
+      }
+      /* Header like the other panels (and "Heizung"): card colour, hairline, title, section switch */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: var(--sp-3) var(--sp-5);
+        min-height: 56px;
+        padding: var(--sp-2) var(--sp-5);
+        background: var(--app-header-background-color, var(--surface));
+        color: var(--app-header-text-color, var(--ink));
+        border-bottom: 1px solid var(--border);
+      }
+      .menu:has(:not(:defined)) { display: none; }
+      .menu { margin-left: calc(-1 * var(--sp-3)); }
+      .topbar__family {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .topbar__me {
+        padding: 2px;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+      }
+
+      /* Wide: section switch in the header */
+      .tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: 12px; background: var(--surface-2); }
+      .tabs__btn {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp-2);
+        min-height: 38px;
+        padding: 0 var(--sp-4);
+        border: 0;
+        border-radius: 9px;
+        background: none;
+        color: var(--ink-soft);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tabs__btn svg { width: 20px; height: 20px; }
+      .tabs__btn[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+      .tabs__btn[aria-current="page"] svg { color: var(--accent); }
+
+      .content {
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: var(--sp-2) var(--sp-4) var(--sp-7);
+        min-height: calc(100vh - 56px - var(--tabbar-h));
+        container: planner / inline-size;
+      }
+      .content--wide { max-width: 1400px; }
+
+      /* Narrow: tab bar at the bottom, big targets for children */
+      .tabbar {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        min-height: var(--tabbar-h);
+        padding: var(--sp-1) var(--sp-2) env(safe-area-inset-bottom);
+        border-top: 1px solid var(--border);
+        background: var(--app-header-background-color, var(--surface));
+      }
+      .tabbar__btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        border: 0;
+        background: none;
+        color: var(--ink-soft);
+        font: inherit;
+        font-weight: 500;
+        font-size: var(--fs-small);
+        cursor: pointer;
+      }
+      .tabbar__icon {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 32px;
+        border-radius: var(--r-pill);
+      }
+      .tabbar__icon svg { width: 24px; height: 24px; }
+      .tabbar__btn[aria-current="page"] { color: var(--ink); font-weight: 600; }
+      .tabbar__btn[aria-current="page"] svg { color: var(--accent); }
+      .tabbar__btn[aria-current="page"] .tabbar__icon { background: var(--accent-soft); }
+
+      .loading {
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: var(--sp-3);
+        min-height: 70vh;
+        color: var(--ink-soft);
+        font-family: var(--font-display);
+        font-weight: 500;
+      }
+      .loading span { font-size: 56px; animation: bob 1.2s ease-in-out infinite; }
+      .welcome { max-width: 560px; margin: 0 auto; padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+      .welcome h1 { font-size: var(--fs-hero); }
+    `],d([h({attribute:!1})],z.prototype,"hass",2),d([h({type:Boolean})],z.prototype,"narrow",2),d([h({attribute:!1})],z.prototype,"route",2),d([h({attribute:!1})],z.prototype,"panel",2),d([s()],z.prototype,"wide",2),d([s()],z.prototype,"localTab",2),d([s()],z.prototype,"switcherOpen",2),d([s()],z.prototype,"switcherKey",2),d([s()],z.prototype,"onboarding",2);var V1=class extends w{constructor(){super(...arguments);this.busy=!1;this.renaming=!1;this.familyName=""}roleLabel(C){if(C.role==="child")return this.t("role.child");let H=this.users?.find(L=>L.id===C.user_id);return C.user_id?H&&H.name!==C.name?this.t("role.adult_linked",{user:H.name}):this.t("role.adult_account"):this.t("role.adult")}updated(){this.store.canManage&&this.users===void 0&&(this.users=[],this.store.users().then(C=>this.users=C??[],()=>{}))}canEdit(C){return this.store.canManage||C.id===this.store.me?.id}closeSheet(){this.renderRoot.querySelector("fp-sheet")?.close()}async save(C){if(C.preventDefault(),!!this.draft?.name.trim()){this.busy=!0;try{await this.store.saveMember({...this.draft,name:this.draft.name.trim()}),this.closeSheet()}catch{}finally{this.busy=!1}}}async deleteProfile(){let C=this.draft;if(!(!C?.id||!confirm(this.t("family.delete_confirm",{name:C.name}))))try{await this.store.deleteMember(C.id),this.closeSheet()}catch{}}async rename(C){if(C.preventDefault(),!!this.familyName.trim())try{await this.store.saveFamily(this.familyName.trim()),this.closeSheet()}catch{}}profileSheet(){let C=this.draft;if(!C)return n;let H=this.t,L=!C.id,r=this.store.canManage,t=new Set(this.store.members.map(i=>i.user_id).filter(i=>!!i));return M`
+      <fp-sheet
+        .heading=${H(L?"family.new_profile":"family.edit_profile")}
+        .closeLabel=${H("common.close")}
+        @closed=${()=>this.draft=void 0}
+      >
+        <form class="stack" @submit=${this.save}>
+          ${T2(H,C,i=>this.draft=i,{users:this.users,takenUsers:t,manage:r})}
+          ${this.store.error?M`<p class="error-text" role="alert">${H("family.error",{message:this.store.error})}</p>`:n}
+          <button class="btn btn--primary" ?disabled=${!C.name.trim()||this.busy}>
+            ${H(L?"family.create":"family.save")}
+          </button>
+          ${!L&&r&&C.id!==this.store.me?.id?M`<button type="button" class="btn btn--danger" @click=${this.deleteProfile}>${m(G)} ${H("family.delete")}</button>`:n}
+        </form>
+      </fp-sheet>
+    `}renameSheet(){if(!this.renaming)return n;let C=this.t;return M`
+      <fp-sheet .heading=${C("family.rename")} .closeLabel=${C("common.close")} @closed=${()=>this.renaming=!1}>
+        <form class="stack" @submit=${this.rename}>
+          <label class="field">
+            <span class="field__label">${C("family.name")}</span>
+            <input class="input" .value=${this.familyName} maxlength="40" @input=${H=>this.familyName=H.target.value} />
+          </label>
+          <button class="btn btn--primary" ?disabled=${!this.familyName.trim()}>${C("family.save")}</button>
+        </form>
+      </fp-sheet>
+    `}openSheet(C){this.store.dismissError(),this.draft=C}render(){let C=this.t,H=this.store;return M`
+      <div class="stack stack--wide">
+        <header class="family-head">
+          <h1>${H.data?.family.name}</h1>
+          ${H.canManage?M`<button
+                type="button"
+                class="icon-btn"
+                aria-label=${C("family.rename")}
+                @click=${()=>{this.familyName=H.data?.family.name??"",this.renaming=!0}}
+              >
+                ${m(P1)}
+              </button>`:n}
+        </header>
+
+        <section class="stack">
+          <h2 class="section-title">${C("family.members")}</h2>
+          <ul class="member-list">
+            ${H.members.map(L=>M`<li class="member-row">
+                <fp-avatar .member=${L} size="m"></fp-avatar>
+                <span class="member-row__text">
+                  <strong>${L.name}</strong>
+                  <span>${this.roleLabel(L)}</span>
+                </span>
+                ${this.canEdit(L)?M`<button type="button" class="icon-btn" aria-label=${`${C("family.edit_profile")}: ${L.name}`} @click=${()=>this.openSheet(S3(L))}>
+                      ${m(P1)}
+                    </button>`:n}
+              </li>`)}
+          </ul>
+          ${H.canManage?M`<button type="button" class="btn" @click=${()=>this.openSheet(B2())}>${m($)} ${C("family.add_profile")}</button>`:M`<p class="help-text">${C("family.manage_hint")}</p>`}
+          <button type="button" class="btn btn--quiet" @click=${()=>this.dispatchEvent(new CustomEvent("switch-profile",{bubbles:!0,composed:!0}))}>
+            ${m(J2)} ${C("family.switch_profile")}
+          </button>
+        </section>
+      </div>
+      ${this.profileSheet()} ${this.renameSheet()}
+    `}};V1.styles=[k,S`
+      :host { display: block; }
+      .family-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); padding-top: var(--sp-4); }
+      .family-head h1 { font-size: var(--fs-hero); font-weight: 600; }
+    `],d([s()],V1.prototype,"draft",2),d([s()],V1.prototype,"users",2),d([s()],V1.prototype,"busy",2),d([s()],V1.prototype,"renaming",2),d([s()],V1.prototype,"familyName",2);var y0={montag:1,mo:1,monday:1,dienstag:2,di:2,tuesday:2,mittwoch:3,mi:3,wednesday:3,donnerstag:4,do:4,thursday:4,freitag:5,fr:5,friday:5,samstag:6,sa:6,saturday:6,sonntag:7,so:7,sunday:7},g3=["januar","februar","märz","april","mai","juni","juli","august","september","oktober","november","dezember"],b3=e=>String(e??"").trim(),v5=e=>b3(e).split(/\r?\n/).map(V=>V.trim()).filter(Boolean);function O0(e){let V=[...e.toLowerCase().matchAll(new RegExp(`\\b(${g3.join("|")})\\b`,"g"))].map(C=>g3.indexOf(C[1])+1);return V.length>=2?{from:V[0],to:V[1]}:null}function y3(e){let V=[],C=[],H=new Set;for(let L of e){let r=L.rows.map(l=>l.map(b3)),t=r.map((l,v)=>({i:v,m:(l[0]??"").match(/^Woche\s+(\d+)/i)})).filter(l=>l.m!==null);if(t.length===0){let l=r.filter(v=>v.some(Boolean)).map(v=>v.filter(Boolean).join(" – "));l.length&&C.push(l.join(`
+`));continue}let i=r[0]?.[0]||L.name,a=r.slice(1,t[0].i).map(l=>l[0]).filter(Boolean),p=O0(a.join(" ")),o=[],A=[];for(let{i:l,m:v}of t){let f=Number(v[1]),u=r[l+1]??[],x=u.map((O,_)=>({c:_,day:y0[O.toLowerCase()]})).filter(O=>O.day),g=u.findIndex(O=>/^(kind|name|wer)$/i.test(O)),b="";for(let O=l+2;O<r.length;O++){let _=r[O]??[];if(!_.some(Boolean)||/^Woche\s+\d+/i.test(_[0]??""))break;if(_[0]&&(b=_[0]),!b)continue;A.includes(b)||A.push(b);let a1=g>=0?_[g]:"";a1&&H.add(a1);for(let{c:v1,day:_1}of x){let k5=v5(_[v1]??"");k5.length&&o.push({week:f,weekday:_1,box:b,boxOrder:A.indexOf(b),kid:a1||null,items:k5})}}}V.push({name:i.replace(/\s+[–-]\s+.*$/,"").replace(/^(kita-?boxen|brotdosen|lunchbox(en)?)\s+/i,"").trim().slice(0,80)||L.name,fromMonth:p?.from??null,toMonth:p?.to??null,cycleWeeks:Math.min(8,Math.max(...o.map(l=>l.week),1)),notes:a.join(`
+`),entries:o})}return{plans:V,notes:C.join(`
+
+`),kids:[...H]}}var w0=(e,V)=>e.from_month==null||e.to_month==null?!0:e.from_month<=e.to_month?V>=e.from_month&&V<=e.to_month:V>=e.from_month||V<=e.to_month;function I1(e,V){let C=V.getMonth()+1;return e.find(H=>H.from_month!=null&&w0(H,C))??e.find(H=>H.from_month==null)??null}function F2(e,V){return(Math.floor(e2(T(y(e.cycle_start)),T(V))/7)%e.cycle_weeks+e.cycle_weeks)%e.cycle_weeks+1}var c5=(e,V)=>c(Z(T(e),-7*(V-1)));function i2(e,V,C){if(!e)return[];let H=F2(e,C),L=d1(C),r=V.filter(i=>i.plan_id===e.id&&i.week===H&&i.weekday===L).sort((i,a)=>i.box_order-a.box_order);return[...new Set(r.map(i=>i.box))].map(i=>{let a=r.filter(p=>p.box===i);return{box:i,boxOrder:a[0].box_order,rows:a}})}function R2(e=new Date){let V=new Date(e);for(V.setHours(0,0,0,0),e.getHours()>=13&&(V=Z(V,1));d1(V)>5;)V=Z(V,1);return V}function D2(e){let V=[];for(let C of e){let H=C.items.join(`
+`),L=V.find(r=>r.key===H);L?L.rows.push(C):V.push({key:H,items:C.items,rows:[C]})}return V}var a2=e=>({text:e.replace(/\s*★\s*/g," ").trim(),isNew:e.includes("★")}),k0=/(?:-|(?<=e)n)?(?:spalten|würfel|stücke|sticks|streifen|scheiben)$/i;function O3(e){let V=new Map,C=H=>{let L=H.replace(/^gefr\.\s*/i,"gefriergetr. ").replace(k0,"").trim();L.length>1&&!V.has(L.toLowerCase())&&V.set(L.toLowerCase(),L)};for(let H of e.flat()){let L=a2(H).text.replace(/^topping-förmchen:\s*/i,"").replace(/\((?:geviertelt|z\. ?B\.[^)]*)\)/gi,"").replace(/^[½¼¾\d\s]+/,"").replace(/^(?:mit|kleine?n?)\s+/i,"").trim(),r=L.match(/^.+?\(([^)]*\+[^)]*)\)$/);if(r){r[1].split("+").forEach(C);continue}L.split(/\s+mit\s+|\s*\+\s*/i).forEach(C)}return[...V.values()]}var k3=new TextDecoder("utf-8"),_0=20*1024*1024;async function $0(e){let V=new Blob([e]).stream().pipeThrough(new DecompressionStream("deflate-raw"));return new Uint8Array(await new Response(V).arrayBuffer())}async function P0(e){let V=new DataView(e),C=new Uint8Array(e),H=-1;for(let a=e.byteLength-22;a>=Math.max(0,e.byteLength-65557);a--)if(V.getUint32(a,!0)===101010256){H=a;break}if(H<0)throw new Error("not_xlsx");let L=V.getUint16(H+10,!0),r=V.getUint32(H+16,!0),t=new Map,i=0;for(let a=0;a<L;a++){if(r+46>e.byteLength||V.getUint32(r,!0)!==33639248)throw new Error("not_xlsx");let p=V.getUint16(r+10,!0),o=V.getUint32(r+20,!0),A=V.getUint16(r+28,!0),l=V.getUint16(r+30,!0),v=V.getUint16(r+32,!0),f=V.getUint32(r+42,!0),u=k3.decode(C.subarray(r+46,r+46+A));if(r+=46+A+l+v,!u.endsWith(".xml")&&!u.endsWith(".rels"))continue;let x=V.getUint16(f+26,!0),g=V.getUint16(f+28,!0),b=f+30+x+g,O=C.subarray(b,b+o),_=p===0?O:p===8?await $0(O):null;if(_){if(i+=_.byteLength,i>_0)throw new Error("not_xlsx");t.set(u,_)}}return t}var B0={amp:"&",lt:"<",gt:">",quot:'"',apos:"'"},x5=e=>e.replace(/&(#x?[0-9a-f]+|\w+);/gi,(V,C)=>{if(C[0]==="#"){let H=C[1].toLowerCase()==="x"?parseInt(C.slice(2),16):parseInt(C.slice(1),10);return Number.isFinite(H)&&H<=1114111?String.fromCodePoint(H):V}return B0[C]??V}),w3=e=>[...e.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map(V=>x5(V[1])).join("");function T0(e){let V=0;for(let C of e.match(/^[A-Z]+/)[0])V=V*26+(C.charCodeAt(0)-64);return V-1}async function _3(e){let V=await P0(e),C=a=>V.has(a)?k3.decode(V.get(a)):null,H=[...(C("xl/sharedStrings.xml")??"").matchAll(/<si>([\s\S]*?)<\/si>/g)].map(a=>w3(a[1])),L=C("xl/workbook.xml"),r=C("xl/_rels/workbook.xml.rels")??"";if(!L)throw new Error("not_xlsx");let t=new Map([...r.matchAll(/<Relationship\b[^>]*>/g)].map(([a])=>[a.match(/Id="([^"]+)"/)?.[1],a.match(/Target="([^"]+)"/)?.[1]])),i=[];for(let[a]of L.matchAll(/<sheet\b[^>]*>/g)){let p=x5(a.match(/name="([^"]*)"/)?.[1]??""),o=t.get(a.match(/r:id="([^"]+)"/)?.[1]);if(!o)continue;let A=C(o.startsWith("/")?o.slice(1):`xl/${o}`);if(!A)continue;let l=[];for(let[,v,f]of A.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)){let u=Number(v.match(/r="(\d+)"/)?.[1])-1;if(!(u>=0&&u<5e3))continue;let x=[];for(let[,g,b=""]of f.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){let O=g.match(/r="([A-Z]+\d+)"/)?.[1];if(!O)continue;let _=T0(O);if(_>100)continue;let a1=g.match(/t="(\w+)"/)?.[1],v1=b.match(/<v>([\s\S]*?)<\/v>/)?.[1],_1="";a1==="s"?_1=H[Number(v1)]??"":a1==="inlineStr"?_1=w3(b):v1!==void 0&&(_1=x5(v1)),x[_]=_1}l[u]=Array.from(x,g=>g??"")}i.push({name:p,rows:Array.from(l,v=>v??[])})}return i}var E2=S`
 .home { display: flex; flex-direction: column; gap: var(--sp-5); padding-top: var(--sp-3); }
 .home-head {
   display: flex;
@@ -2149,32 +2454,562 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .clock { font-weight: 500; }
 .agenda__what strong { font-size: var(--fs-body); }
 .agenda fp-avatar { flex: none; }
-`;var X2=10,T3={"clear-night":"🌙",cloudy:"☁️",exceptional:"⚠️",fog:"🌫️",hail:"🧊",lightning:"🌩️","lightning-rainy":"⛈️",partlycloudy:"⛅",pouring:"🌧️",rainy:"🌦️",snowy:"❄️","snowy-rainy":"🌨️",sunny:"☀️",windy:"💨","windy-variant":"💨"};function $3(e){return e<11?"greeting.morning":e<18?"greeting.day":"greeting.evening"}var m1=class extends y{constructor(){super(...arguments);this.now=new Date}connectedCallback(){super.connectedCallback(),this.timer=window.setInterval(()=>this.now=new Date,3e4)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this.timer),this.stopForecast()}get weatherEntity(){let C=this.store.hass?.states??{};return Object.keys(C).filter(V=>V.startsWith("weather.")).sort()[0]}stopForecast(){this.unsubscribeForecast?.then(C=>C()).catch(()=>{}),this.unsubscribeForecast=void 0,this.forecastEntity=void 0}ensureForecast(C){let V=this.store.hass;!V||C===this.forecastEntity||(this.stopForecast(),C&&(this.forecastEntity=C,this.unsubscribeForecast=V.connection.subscribeMessage(L=>this.forecast=L.forecast,{type:"weather/subscribe_forecast",entity_id:C,forecast_type:"daily"}),this.unsubscribeForecast.catch(()=>this.forecast=void 0)))}willUpdate(){let C=R(this.now);this.store.loadCalendar(C,g(C,2)),this.ensureForecast(this.weatherEntity)}go(C){this.dispatchEvent(new CustomEvent("navigate",{detail:C,bubbles:!0,composed:!0}))}weather(){let C=this.weatherEntity,V=C?this.store.hass?.states?.[C]:void 0;if(!V||V.state==="unavailable"||V.state==="unknown")return a;let L=V.attributes.temperature,r=V.attributes.temperature_unit??"°",M=this.forecast?.find(n=>c(new Date(n.datetime))===c(this.now))??this.forecast?.[0],o=this.store.hass?.formatEntityState?.(V)??V.state,d=n=>Math.round(n);return t`
-      <p class="weather" title=${o}>
-        <span aria-hidden="true">${T3[V.state]??"🌡️"}</span>
-        ${L!==void 0?t`<strong>${d(L)}${r.startsWith("°")?"°":` ${r}`}</strong>`:a}
-        <span>${o}</span>
+
+.checklist { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.checklist li + li { border-top: 1px solid var(--border); }
+.checklist__row {
+  display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 52px;
+  padding: var(--sp-2) 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.checklist__box {
+  display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px;
+  border: 2px solid var(--border-strong); color: transparent; transition: background-color 150ms ease-out;
+}
+.checklist__box svg { width: 16px; height: 16px; }
+.checklist__emoji { flex: none; font-size: 22px; line-height: 1; }
+.checklist__title { flex: 1; min-width: 0; font-weight: 500; font-size: var(--fs-body); }
+.checklist__anyone { color: var(--ink-soft); font-size: var(--fs-small); font-weight: 500; }
+.checklist__row--done .checklist__box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.checklist__row--done .checklist__title { color: var(--ink-soft); text-decoration: line-through; }
+.mini-boxes { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
+.mini-boxes li { display: flex; flex-direction: column; gap: var(--sp-1); }
+.mini-boxes strong { font-weight: 600; }
+.mini-boxes__row { display: flex; align-items: flex-start; gap: var(--sp-2); color: var(--ink-soft); font-size: 0.9375rem; }
+.mini-boxes__who { display: flex; flex: none; }
+.mini-boxes__who fp-avatar + fp-avatar { margin-left: -8px; }
+`;var B3=[k,F,p1,E2,B1],F0=(e,V)=>M`<ul class="box-items">
+    ${e.map(C=>{let{text:H,isNew:L}=a2(C);return M`<li>${H}${L?M`<span class="new-chip">${V}</span>`:n}</li>`})}
+  </ul>`,$3=e=>M`<div class="rules__text">
+    ${e.split(`
+`).map(V=>{if(!V.trim())return n;if(!V.includes(" – ")&&V.length<=60)return M`<h4 class="rules__heading">${V}</h4>`;let[C,...H]=V.split(" – ");return M`<p>${H.length?M`<strong class="rules__topic">${C}</strong> – ${H.join(" – ")}`:V}</p>`})}
+  </div>`,m1=class extends w{constructor(){super(...arguments);this.wide=!1;this.day=R2()}get language(){return this.store.hass?.language??"de"}dayLabel(C){let H=R(new Date);return c(C)===c(H)?this.t("boxes.today"):c(C)===c(Z(H,1))?this.t("boxes.tomorrow"):new Intl.DateTimeFormat(this.language,{weekday:"long"}).format(C)}holiday(C){let H=T(this.day);this.store.loadCalendar(H,Z(H,7));let L=R(C),r=Z(L,1);return this.store.calendar?.items.find(t=>t.holiday&&t.start<r&&t.end>L)?.title??null}shopNextWeek(){let C=this.store,H=Z(T(this.day),7),L=Array.from({length:5},(i,a)=>Z(H,a)).flatMap(i=>i2(I1(C.lunchboxPlans,i),C.lunchboxItems,i).flatMap(a=>a.rows.map(p=>p.items))),r=O3(L);if(!r.length){this.dispatchEvent(new CustomEvent("message",{detail:this.t("boxes.shop_nothing"),bubbles:!0,composed:!0}));return}let t=r.map(i=>({name:i,amount:null,unit:null}));this.dispatchEvent(new CustomEvent("open-sheet",{detail:{type:"shopping",ingredients:t},bubbles:!0,composed:!0}))}dayBoxes(C){let H=this.t,L=this.store,r=I1(L.lunchboxPlans,C),t=i2(r,L.lunchboxItems,C);if(!t.length)return M`<p class="help-text">${H("boxes.nothing")}</p>`;let i=a=>L.member(a)?.name??H("boxes.all_kids");return t.map(({box:a,rows:p})=>M`<section class="box-card">
+        <h3 class="box-card__title">${a}</h3>
+        ${D2(p).map(o=>M`<div class="box-group">
+            <span class="box-group__who">
+              ${o.rows.map(A=>L.member(A.member_id)).filter(A=>!!A).map(A=>M`<fp-avatar .member=${A} size="xs"></fp-avatar>`)}
+              <span>${o.rows.map(A=>i(A.member_id)).join(" & ")}</span>
+            </span>
+            ${F0(o.items,H("boxes.new"))}
+            ${L.canManage?M`<div class="box-group__edit">
+                  ${o.rows.map(A=>M`<button
+                      type="button"
+                      @click=${()=>this.sheet={type:"cell",item:A,title:H("boxes.edit_title",{box:a,name:i(A.member_id),day:this.dayLabel(C)})}}
+                    >
+                      ${H("boxes.edit_for",{name:i(A.member_id)})}
+                    </button>`)}
+                </div>`:n}
+          </div>`)}
+      </section>`)}render(){let C=this.t,H=this.store,L=H.lunchboxPlans;if(!L.length)return M`<div class="placeholder placeholder--compact">
+          <span class="placeholder__icon tile--meals" aria-hidden="true">🍱</span>
+          <h2>${C("boxes.empty_title")}</h2>
+          <p>${C("boxes.empty_text")}</p>
+          ${H.canManage?M`<button type="button" class="btn btn--primary" @click=${()=>this.sheet={type:"import"}}>${m(J1)} ${C("boxes.import")}</button>`:n}
+        </div>
+        ${this.sheetElement()}`;let r=this.day,t=T(r),i=I1(L,r),a=i?F2(i,r):null,p=this.holiday(r),o=H.data?.family.lunchbox_notes??"",A=i?F2(i,new Date):1;return M`<div class="boxes-head">
+        ${i?M`<p class="count-chip">${C("boxes.plan_week",{plan:i.name,week:a,weeks:i.cycle_weeks})}</p>`:n}
+        ${i&&i.cycle_weeks>1&&H.canManage?M`<label class="boxes-week">
+              <span>${C("boxes.this_week_is")}</span>
+              <select @change=${l=>H.setLunchboxCycle(c5(new Date,Number(l.target.value))).catch(()=>{})}>
+                ${Array.from({length:i.cycle_weeks},(l,v)=>v+1).map(l=>M`<option value=${l} ?selected=${A===l}>${C("boxes.week_n",{n:l})}</option>`)}
+              </select>
+            </label>`:n}
+      </div>
+      <div class="day-picker">
+        <button type="button" class="icon-btn" aria-label=${C("calendar.prev")} @click=${()=>this.day=Z(t,-7)}>${m(t1)}</button>
+        <div class="day-picker__days" role="radiogroup" aria-label=${C("boxes.title")}>
+          ${Array.from({length:5},(l,v)=>Z(t,v)).map(l=>{let v=c(l)===c(r);return M`<button type="button" role="radio" aria-checked=${v?"true":"false"} class="day-chip ${v?"day-chip--active":""}" @click=${()=>this.day=l}>
+              <span>${new Intl.DateTimeFormat(this.language,{weekday:"short"}).format(l)}</span>
+              <strong>${l.getDate()}</strong>
+            </button>`})}
+        </div>
+        <button type="button" class="icon-btn" aria-label=${C("calendar.next")} @click=${()=>this.day=Z(t,7)}>${m(E)}</button>
+      </div>
+      <h2 class="group__title">${C("boxes.for_day",{day:this.dayLabel(r)})}</h2>
+      ${p?M`<p class="notice notice--holiday">${C("boxes.holiday",{name:p})}</p>`:n}
+      ${i?M`<div class=${this.wide?"box-columns":"stack"}>${this.dayBoxes(r)}</div>`:M`<p class="help-text">${C("boxes.no_plan_season")}</p>`}
+      <div class="btn-row">
+        <button type="button" class="btn" @click=${this.shopNextWeek}>${m(j)} ${C("boxes.shop_next_week")}</button>
+        ${H.canManage?M`<button type="button" class="btn btn--quiet" @click=${()=>this.sheet={type:"import"}}>${m(J1)} ${C("boxes.reimport")}</button>`:n}
+      </div>
+      ${i?.notes||o?M`<details class="rules">
+            <summary>${C("boxes.rules")}</summary>
+            ${i?.notes?$3(i.notes):n} ${o?$3(o):n}
+          </details>`:n}
+      ${this.sheetElement()}`}sheetElement(){let C=this.sheet;if(!C)return n;let H=()=>this.sheet=void 0;return C.type==="import"?H1("import",M`<fp-lunchbox-import .store=${this.store} .t=${this.t} @closed=${H}></fp-lunchbox-import>`):H1(C.item.id,M`<fp-lunchbox-cell .store=${this.store} .t=${this.t} .item=${C.item} .heading=${C.title} @closed=${H}></fp-lunchbox-cell>`)}};m1.styles=[...B3,S`:host { display: flex; flex-direction: column; gap: var(--sp-4); }`],d([h({type:Boolean})],m1.prototype,"wide",2),d([s()],m1.prototype,"day",2),d([s()],m1.prototype,"sheet",2);var o2=class extends w{close(){this.renderRoot.querySelector("fp-sheet")?.close()}};o2.styles=[...B3,S`:host { display: contents; }`];var g1=class extends o2{constructor(){super(...arguments);this.heading="";this.text=""}connectedCallback(){super.connectedCallback(),this.text=this.item.items.join(`
+`)}async save(C){C.preventDefault();try{await this.store.saveLunchboxCell({id:this.item.id},v5(this.text).slice(0,20)),this.close()}catch{}}render(){let C=this.t;return M`<fp-sheet .heading=${this.heading} .closeLabel=${C("common.close")}>
+      <form class="stack" @submit=${this.save}>
+        <label class="field">
+          <span class="help-text">${C("boxes.edit_help")}</span>
+          <textarea class="input cell-editor" rows="6" .value=${this.text} @input=${H=>this.text=H.target.value}></textarea>
+        </label>
+        <button class="btn btn--primary">${C("boxes.save")}</button>
+      </form>
+    </fp-sheet>`}};d([h({attribute:!1})],g1.prototype,"item",2),d([h({attribute:!1})],g1.prototype,"heading",2),d([s()],g1.prototype,"text",2);var P3=(e,V)=>new Intl.DateTimeFormat(V,{month:"long"}).format(new Date(2024,e-1,1)),i1=class extends o2{constructor(){super(...arguments);this.status=null;this.kidMap={};this.thisWeek=1;this.withNotes=!0}get language(){return this.store.hass?.language??"de"}async readFile(C){let H=C.target.files?.[0];if(H){this.status="reading";try{if(H.size>5*1024*1024)throw new Error("too_large");let L=y3(await _3(await H.arrayBuffer()));if(!L.plans.length){this.status="error_layout",this.parsed=void 0;return}let r=this.store.members;this.kidMap=Object.fromEntries(L.kids.map(t=>[t,r.find(i=>i.name.toLowerCase()===t.toLowerCase())?.id??""])),this.parsed=L,this.status=null}catch{this.status="error_file",this.parsed=void 0}}}async submit(){let C=this.parsed;if(!C)return;this.status="busy";let H=new Date;try{await this.store.importLunchboxes(C.plans.map(L=>({name:L.name,from_month:L.fromMonth,to_month:L.toMonth,cycle_weeks:L.cycleWeeks,cycle_start:c5(H,(this.thisWeek-1)%L.cycleWeeks+1),notes:L.notes||null,items:L.entries.map(r=>({week:r.week,weekday:r.weekday,box:r.box.slice(0,60),box_order:Math.min(r.boxOrder,50),member_id:r.kid&&this.kidMap[r.kid]||null,items:r.items.slice(0,20).map(t=>t.slice(0,120))}))})),this.withNotes?C.notes.slice(0,2e4):""),this.close()}catch{this.status=null}}render(){let C=this.t,H=this.store,L=this.parsed,r=L?Math.max(...L.plans.map(t=>t.cycleWeeks)):1;return M`<fp-sheet .heading=${C("boxes.import.title")} .closeLabel=${C("common.close")}>
+      <div class="stack">
+        <label class="file-pick">
+          ${m(J1)}
+          <span>${C(this.status==="reading"?"boxes.import.reading":"boxes.import.file")}</span>
+          <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" @change=${this.readFile} />
+        </label>
+        ${this.status==="error_file"||this.status==="error_layout"?M`<p class="error-text" role="alert">${C(`boxes.import.${this.status}`)}</p>`:n}
+        ${L?M`<section class="import-summary">
+                <h3>${C("boxes.import.found")}</h3>
+                <ul class="plain-list">
+                  ${L.plans.map(t=>M`<li>
+                      <strong>${t.name}</strong>
+                      ${C("boxes.import.plan_line",{season:t.fromMonth&&t.toMonth?C("boxes.import.season",{from:P3(t.fromMonth,this.language),to:P3(t.toMonth,this.language)}):C("boxes.import.all_year"),weeks:t.cycleWeeks})}
+                    </li>`)}
+                </ul>
+              </section>
+              ${L.kids.length?M`<fieldset class="field">
+                    <legend class="field__label">${C("boxes.import.kids")}</legend>
+                    ${H.members.length?n:M`<p class="help-text">${C("boxes.import.no_profile")}</p>`}
+                    ${L.kids.map(t=>M`<label class="map-row">
+                        <span class="map-row__kid">${t}</span>
+                        <select @change=${i=>this.kidMap={...this.kidMap,[t]:i.target.value}}>
+                          <option value="" ?selected=${!this.kidMap[t]}>${C("boxes.import.skip")}</option>
+                          ${H.members.map(i=>M`<option value=${i.id} ?selected=${this.kidMap[t]===i.id}>${i.name}</option>`)}
+                        </select>
+                      </label>`)}
+                  </fieldset>`:n}
+              ${r>1?M`<fieldset class="field">
+                    <legend class="field__label">${C("boxes.this_week_is")}</legend>
+                    <div class="segments">
+                      ${Array.from({length:r},(t,i)=>i+1).map(t=>M`<label class="segment">
+                          <input type="radio" name="this-week" .checked=${this.thisWeek===t} @change=${()=>this.thisWeek=t} />
+                          <span>${C("boxes.week_n",{n:t})}</span>
+                        </label>`)}
+                    </div>
+                  </fieldset>`:n}
+              ${L.notes?M`<label class="check-row">
+                    <input type="checkbox" .checked=${this.withNotes} @change=${t=>this.withNotes=t.target.checked} />
+                    <span>${C("boxes.import.with_notes")}</span>
+                  </label>`:n}
+              ${H.lunchboxPlans.length?M`<p class="help-text"><strong>${C("boxes.import.replace")}</strong></p>`:n}
+              <button type="button" class="btn btn--primary" ?disabled=${this.status==="busy"} @click=${this.submit}>${C("boxes.import.submit")}</button>`:n}
+      </div>
+    </fp-sheet>`}};d([s()],i1.prototype,"parsed",2),d([s()],i1.prototype,"status",2),d([s()],i1.prototype,"kidMap",2),d([s()],i1.prototype,"thisWeek",2),d([s()],i1.prototype,"withNotes",2);var R0={g:["g","gr","gramm"],kg:["kg","kilo"],ml:["ml"],l:["l","liter"],EL:["el","essl","esslöffel","tbsp"],TL:["tl","teel","teelöffel","tsp"],Prise:["prise","prisen","pinch"],Msp:["msp","messerspitze"],Stück:["stück","stk","st"],x:["x"],Dose:["dose","dosen","can"],Bund:["bund","bunch"],Zehe:["zehe","zehen","clove","cloves"],Packung:["packung","packungen","pck","pkg"],Becher:["becher"],Glas:["glas","gläser"],Tasse:["tasse","tassen","cup","cups"],Scheibe:["scheibe","scheiben","slice","slices"],Flasche:["flasche","flaschen"],Beutel:["beutel"],Netz:["netz"],Tüte:["tüte","tüten"]},D3=new Map(Object.entries(R0).flatMap(([e,V])=>V.map(C=>[C,e]))),E3=[...D3.keys()].sort((e,V)=>V.length-e.length).join("|"),u5=new Set(["EL","TL","Prise","Msp"]),I2={"½":.5,"¼":.25,"¾":.75,"⅓":1/3,"⅔":2/3},I3="(\\d+\\s*[½¼¾⅓⅔]|\\d+\\s+\\d+/\\d+|\\d+/\\d+|\\d+(?:[.,]\\d+)?|[½¼¾⅓⅔])",D0=new RegExp(`^${I3}\\s*(?:(${E3})\\.?(?=\\s|$))?\\s*(.+)$`,"i"),E0=new RegExp(`^(.+?)\\s+${I3}\\s*(?:(${E3})\\.?)?$`,"i");function T3(e){let V=e.replace(/\s+/g," ").trim(),C=V.match(/^(\d+) ?([½¼¾⅓⅔])$/);if(C)return Number(C[1])+I2[C[2]];if(I2[V])return I2[V];if(C=V.match(/^(?:(\d+) )?(\d+)\/(\d+)$/),C)return Number(C[3])===0?null:(C[1]?Number(C[1]):0)+Number(C[2])/Number(C[3]);let H=Number(V.replace(",","."));return V!==""&&Number.isFinite(H)?H:null}var F3=e=>e?D3.get(e.toLowerCase().replace(/\.$/,""))??e:null;function Z5(e){let V=e.trim().replace(/\s+/g," ").replace(/^[-–•*]\s*/,"");if(!V)return null;let C=V.match(D0);return C&&C[3].trim()?{amount:T3(C[1]),unit:F3(C[2]),name:C[3].trim()}:(C=V.match(E0),C?{amount:T3(C[2]),unit:F3(C[3]),name:C[1].trim()}:{amount:null,unit:null,name:V})}function I0(e){if(e===null)return"";let V=Math.floor(e),C=e-V;if(e<10){let H=Object.entries(I2).find(([,L])=>Math.abs(C-L)<.02);if(H)return V?`${V} ${H[0]}`:H[0]}return new Intl.NumberFormat("de-DE",{maximumFractionDigits:e>=100?0:1}).format(e)}var R3={Zehe:"Zehen",Dose:"Dosen",Packung:"Packungen",Tasse:"Tassen",Scheibe:"Scheiben",Flasche:"Flaschen",Prise:"Prisen",Tüte:"Tüten"};function N1(e,V){let C=I0(e);return C?V?V==="x"?`${C}x`:`${C} ${e!==null&&e>1&&R3[V]?R3[V]:V}`:C:V||null}function h5(e){let V=Z5(e);return V?{name:V.name,quantity:N1(V.amount,V.unit)}:{name:"",quantity:null}}var n2=["lunch","dinner"],S5=["🍝","🍲","🍛","🍜","🥘","🍕","🍔","🌮","🥗","🥞","🍳","🥪","🍚","🐟","🍗","🥩","🥦","🥔","🍰","🥣"];function N3(e){return[...e].sort((V,C)=>Number(C.is_favorite)-Number(V.is_favorite)||(V.is_favorite&&C.is_favorite?(V.last_planned_on??"").localeCompare(C.last_planned_on??""):0)||V.title.localeCompare(C.title))}var W3=e=>e.split(`
+`).map(Z5).filter(V=>V!==null).map(V=>({amount:V.amount,unit:V.unit,name:V.name.slice(0,80)})),f5=e=>[N1(e.amount,e.unit),e.name].filter(Boolean).join(" "),z3=e=>e.map(f5).join(`
+`),U3=(e,V)=>V==="kg"?[e*1e3,"g"]:V==="l"?[e*1e3,"ml"]:[e,V],G3=(e,V)=>V==="g"&&e>=1e3?[e/1e3,"kg"]:V==="ml"&&e>=1e3?[e/1e3,"l"]:[e,V];function A2(e,V,C){let H=C/V;return e.map(L=>{if(L.amount===null)return L;let[r,t]=G3(...U3(L.amount*H,L.unit));return{...L,amount:r,unit:t}})}var N0=new Set(["salz","pfeffer","wasser","öl","olivenöl","zucker","salt","pepper","water","oil"]),g5=e=>u5.has(e.unit??"")||N0.has(e.name.toLowerCase()),Q3=e=>e.replace(/\s*[,(].*$/,"").trim()||e;function b5(e){let V=new Map;for(let C of e.flat()){let H=Q3(C.name),[L,r]=C.amount===null?[null,C.unit]:U3(C.amount,C.unit),t=`${H.toLowerCase()}|${r??""}`,i=V.get(t);i?i.amount!==null&&L!==null&&(i.amount+=L):V.set(t,{name:H,amount:L,unit:r})}return[...V.values()].map(C=>{if(C.amount===null)return C;let[H,L]=G3(C.amount,C.unit);return{...C,amount:H,unit:L}})}var W0=new Set([null,"Stück","x","Dose","Packung","Becher","Glas","Flasche","Bund","Beutel","Netz","Tüte"]);function y5(e){let V=Q3(e.name);if(u5.has(e.unit??""))return{name:V,quantity:null};let C=e.amount!==null&&W0.has(e.unit)?Math.ceil(e.amount-.01):e.amount;return{name:V,quantity:N1(C,e.unit)}}function N2(e,V,C){let H=new Set(C.map(L=>L.name.toLowerCase()));return b5([A2(e.ingredients,e.servings,V??e.servings)]).filter(L=>!g5(L)&&!H.has(L.name.toLowerCase()))}var z0=[["🍝",/spaghetti|pasta|nudel|lasagne|tortellini|penne|spätzle|maultasche/],["🍕",/pizza|flammkuchen/],["🍲",/suppe|eintopf|chili/],["🥗",/salat|bowl/],["🍛",/curry|dal|risotto/],["🍰",/kuchen|torte|muffin|brownie/],["🥞",/pfannkuchen|pancake|crêpe|waffel/],["🐟",/fisch|lachs|forelle|thunfisch/],["🍗",/hähnchen|huhn|hühnchen|chicken|pute/],["🍔",/burger/],["🌮",/taco|wrap|burrito/],["🍚",/reis/],["🥔",/kartoffel|gratin|pommes/],["🍳",/ei |eier|omelett|rührei/],["🥦",/gemüse|brokkoli|auflauf/]],j3=e=>z0.find(([,V])=>V.test(` ${e.toLowerCase()} `))?.[0]??"🍲";var U0=[k,F,p1,S`:host { display: contents; }`],O1=class extends w{close(){this.renderRoot.querySelector("fp-sheet")?.close()}open(V){this.dispatchEvent(new CustomEvent("open-sheet",{detail:V,bubbles:!0,composed:!0}))}say(V){this.dispatchEvent(new CustomEvent("message",{detail:V,bubbles:!0,composed:!0}))}get language(){return this.store.hass?.language??"de"}stepper(V,C,H){let L=this.t;return M`<div class="stepper" role="group" aria-label=${H}>
+      <button type="button" class="icon-btn" ?disabled=${V<=1} aria-label=${L("recipes.fewer")} @click=${()=>C(Math.max(1,V-1))}>${m(C2)}</button>
+      <output class="stepper__value" aria-live="polite">${V}</output>
+      <button type="button" class="icon-btn" ?disabled=${V>=50} aria-label=${L("recipes.more")} @click=${()=>C(Math.min(50,V+1))}>${m($)}</button>
+    </div>`}};O1.styles=U0;var X=class extends O1{constructor(){super(...arguments);this.date="";this.slot="dinner";this.recipeId=null;this.freeText="";this.query="";this.servings=4}connectedCallback(){super.connectedCallback(),this.recipeId=this.entry?.recipe_id??null,this.freeText=this.entry&&!this.entry.recipe_id?this.entry.title:"",this.servings=this.entry?.servings??this.store.recipe(this.recipeId)?.servings??4}async save(C){C.preventDefault();let H=this.store.recipe(this.recipeId);try{await this.store.setPlanEntry(this.date,this.slot,H?{recipeId:H.id,servings:this.servings}:{title:this.freeText.trim()}),this.close()}catch{}}render(){let C=this.t,H=this.store,L=new Intl.DateTimeFormat(this.language,{weekday:"long",day:"numeric",month:"long"}).format(y(this.date)),r=H.recipe(this.recipeId),t=this.query.trim().toLowerCase(),i=N3(H.recipes.filter(l=>!t||l.title.toLowerCase().includes(t))),a=new Intl.DateTimeFormat(this.language,{day:"numeric",month:"numeric"}),p=H.recipe(this.entry?.recipe_id),o=p&&this.entry?N2(p,this.entry.servings,H.shopping):[],A=!!r||!!this.freeText.trim();return M`<fp-sheet .heading=${C("plan.sheet_title",{day:L,slot:C(`plan.slot.${this.slot}`)})} .closeLabel=${C("common.close")}>
+      <form class="stack" @submit=${this.save}>
+        ${H.recipes.length?M`<fieldset class="field">
+              <legend class="field__label">${C("plan.pick_recipe")}</legend>
+              ${H.recipes.length>6?M`<input class="input" type="search" .value=${this.query} placeholder=${C("plan.search")} aria-label=${C("plan.search")} @input=${l=>this.query=l.target.value} />`:n}
+              <div class="pick-list">
+                ${i.map(l=>M`<label class="pick-option">
+                    <input
+                      type="radio"
+                      name="recipe"
+                      .checked=${this.recipeId===l.id}
+                      @change=${()=>{this.recipeId=l.id,this.freeText="",this.entry?.servings||(this.servings=l.servings)}}
+                    />
+                    <span>
+                      <span class="pick-option__emoji" aria-hidden="true">${l.emoji}</span>
+                      <span class="pick-option__text">
+                        ${l.title}
+                        <small>${l.is_favorite?"❤️ ":""}${l.last_planned_on?C("plan.last_planned",{date:a.format(y(l.last_planned_on))}):C("plan.never_planned")}</small>
+                      </span>
+                    </span>
+                  </label>`)}
+              </div>
+            </fieldset>`:M`<p class="help-text">${C("plan.no_recipes")}</p>`}
+        ${r?M`<div class="field"><span class="field__label">${C("plan.servings")}</span>${this.stepper(this.servings,l=>this.servings=l,C("plan.servings"))}</div>`:n}
+        <label class="field">
+          <span class="field__label">${C("plan.free_text")}</span>
+          <input
+            class="input"
+            .value=${this.freeText}
+            maxlength="100"
+            placeholder=${C("plan.free_text_example")}
+            @input=${l=>{this.freeText=l.target.value,this.freeText&&(this.recipeId=null)}}
+          />
+        </label>
+        <button class="btn btn--primary" ?disabled=${!A}>${C("plan.save")}</button>
+        ${o.length>0&&this.entry&&this.entry.date>=c(new Date)?M`<button type="button" class="btn" @click=${()=>this.open({type:"shopping",ingredients:o})}>${C("plan.add_missing")} (${o.length})</button>`:n}
+        <div class="btn-row btn-row--center">
+          ${p?M`<button type="button" class="btn btn--small" @click=${()=>this.open({type:"detail",id:p.id,servings:this.entry?.servings})}>${C("plan.show_recipe")}</button>`:n}
+          ${this.entry?M`<button
+                type="button"
+                class="btn btn--small btn--danger"
+                @click=${()=>{this.store.removePlanEntry(this.entry.id).catch(()=>{}),this.close()}}
+              >
+                ${C("plan.remove")}
+              </button>`:n}
+        </div>
+      </form>
+    </fp-sheet>`}};d([h({attribute:!1})],X.prototype,"date",2),d([h({attribute:!1})],X.prototype,"slot",2),d([h({attribute:!1})],X.prototype,"entry",2),d([s()],X.prototype,"recipeId",2),d([s()],X.prototype,"freeText",2),d([s()],X.prototype,"query",2),d([s()],X.prototype,"servings",2);var b1=class extends O1{constructor(){super(...arguments);this.recipeId="";this.initialServings=null;this.servings=4}connectedCallback(){super.connectedCallback(),this.servings=this.initialServings??this.store.recipe(this.recipeId)?.servings??4}render(){let C=this.t,H=this.store.recipe(this.recipeId);if(!H)return n;let L=A2(H.ingredients,H.servings,this.servings),r=(H.instructions??"").split(`
+`).map(t=>t.trim()).filter(Boolean);return M`<fp-sheet .heading=${H.title} .closeLabel=${C("common.close")}>
+      <div class="stack stack--wide">
+        <div class="recipe-hero">
+          <span class="recipe-hero__emoji" aria-hidden="true">${H.emoji}</span>
+          ${H.prep_minutes?M`<span class="recipe-hero__meta">${m(V2)} ${C("recipes.minutes",{n:H.prep_minutes})}</span>`:n}
+          <button
+            type="button"
+            class="icon-btn heart ${H.is_favorite?"heart--on":""}"
+            aria-pressed=${H.is_favorite?"true":"false"}
+            aria-label=${C(H.is_favorite?"recipes.favorite_remove":"recipes.favorite_add")}
+            @click=${()=>this.store.setFavorite(H.id,!H.is_favorite).catch(()=>{})}
+          >
+            ${m(H.is_favorite?L5:e5)}
+          </button>
+        </div>
+        <section class="stack">
+          <div class="section-head">
+            <h3 class="section-title">${C("recipes.ingredients")}</h3>
+            ${this.stepper(this.servings,t=>this.servings=t,C("plan.servings"))}
+          </div>
+          <p class="help-text">${C("recipes.servings_count",{n:this.servings})}</p>
+          <ul class="ingredient-list">
+            ${L.map(t=>M`<li><span class="ingredient-list__qty">${N1(t.amount,t.unit)}</span><span>${t.name}</span></li>`)}
+          </ul>
+        </section>
+        ${r.length?M`<section class="stack"><h3 class="section-title">${C("recipes.steps")}</h3><ol class="steps">${r.map(t=>M`<li>${t}</li>`)}</ol></section>`:n}
+        ${H.source_url?M`<a class="link-btn" href=${H.source_url} target="_blank" rel="noreferrer noopener">${m(M5)} ${C("recipes.source")}</a>`:n}
+        <div class="stack">
+          <button type="button" class="btn btn--primary" ?disabled=${L.length===0} @click=${()=>this.open({type:"shopping",ingredients:L})}>
+            ${m(j)} ${C("recipes.to_shopping")}
+          </button>
+          <button type="button" class="btn btn--quiet" @click=${()=>this.open({type:"editor",id:H.id})}>${m(P1)} ${C("recipes.edit")}</button>
+        </div>
+      </div>
+    </fp-sheet>`}};d([h({attribute:!1})],b1.prototype,"recipeId",2),d([h({attribute:!1})],b1.prototype,"initialServings",2),d([s()],b1.prototype,"servings",2);var N=class extends O1{constructor(){super(...arguments);this.recipeId=null;this.summary="";this.emoji=S5[0];this.servings=4;this.minutes="";this.ingredientText="";this.instructions="";this.sourceUrl="";this.busy=!1;this.importUrl="";this.importState=null;this.input=C=>H=>C(H.target.value)}connectedCallback(){super.connectedCallback();let C=this.store.recipe(this.recipeId);C&&(this.summary=C.title,this.emoji=C.emoji,this.servings=C.servings,this.minutes=C.prep_minutes?String(C.prep_minutes):"",this.ingredientText=z3(C.ingredients),this.instructions=C.instructions??"",this.sourceUrl=C.source_url??"")}async importRecipe(){this.importState="busy";try{let C=await this.store.importRecipe(this.importUrl.trim());this.summary=C.title,this.emoji=j3(C.title),C.servings&&(this.servings=C.servings),this.minutes=C.prep_minutes?String(C.prep_minutes):"",this.ingredientText=C.ingredients.join(`
+`),this.instructions=C.steps.join(`
+`),this.sourceUrl=C.source_url,this.importState="done"}catch(C){let H=C.code??"fetch_failed";this.importState=["no_recipe","bad_url","not_public","too_large"].includes(H)?H:"fetch_failed"}}async save(C){if(C.preventDefault(),!!this.summary.trim()){this.busy=!0;try{let H=Number(this.minutes),L=await this.store.saveRecipe({...this.recipeId?{id:this.recipeId}:{},title:this.summary.trim(),emoji:this.emoji,servings:this.servings,prep_minutes:H>=1&&H<=1440?Math.round(H):null,ingredients:W3(this.ingredientText),instructions:this.instructions.trim()||null,source_url:/^https?:\/\//.test(this.sourceUrl.trim())?this.sourceUrl.trim():null});L&&this.open({type:"detail",id:L.id})}catch{}finally{this.busy=!1}}}async deleteRecipe(){let C=this.store.recipe(this.recipeId);if(!(!C||!confirm(this.t("recipes.delete_confirm",{title:C.title}))))try{await this.store.deleteRecipe(C.id),this.close()}catch{}}render(){let C=this.t,H=this.store.recipe(this.recipeId);return M`<fp-sheet .heading=${C(H?"recipes.edit_title":"recipes.new")} .closeLabel=${C("common.close")}>
+      <form class="stack" @submit=${this.save}>
+        ${H?n:M`<div class="field import-box">
+              <label class="field__label" for="recipe-import">${C("recipes.import.label")}</label>
+              <div class="shopping-input">
+                <input id="recipe-import" class="input" type="url" inputmode="url" .value=${this.importUrl} placeholder=${C("recipes.import.placeholder")} @input=${this.input(L=>this.importUrl=L)} />
+                <button type="button" class="btn btn--small" ?disabled=${!this.importUrl.trim()||this.importState==="busy"} @click=${this.importRecipe}>
+                  ${m(t5)} ${C(this.importState==="busy"?"recipes.import.busy":"recipes.import.submit")}
+                </button>
+              </div>
+              ${this.importState==="done"?M`<p class="help-text" role="status">${C("recipes.import.done")}</p>`:n}
+              ${this.importState&&!["busy","done"].includes(this.importState)?M`<p class="error-text" role="alert">${C(`recipes.import.error.${this.importState}`)}</p>`:n}
+            </div>`}
+        <label class="field">
+          <span class="field__label">${C("recipes.field.title")}</span>
+          <input class="input" .value=${this.summary} maxlength="100" required @input=${this.input(L=>this.summary=L)} />
+        </label>
+        <fieldset class="field">
+          <legend class="field__label">${C("recipes.field.emoji")}</legend>
+          <div class="avatar-grid">
+            ${S5.map(L=>M`<label class="avatar-option">
+                <input type="radio" name="emoji" .checked=${this.emoji===L} @change=${()=>this.emoji=L} aria-label=${L} />
+                <span aria-hidden="true">${L}</span>
+              </label>`)}
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field"><span class="field__label">${C("recipes.field.servings")}</span>${this.stepper(this.servings,L=>this.servings=L,C("recipes.field.servings"))}</div>
+          <label class="field">
+            <span class="field__label">${C("recipes.field.minutes")}</span>
+            <input class="input input--short" type="number" inputmode="numeric" min="1" max="1440" .value=${this.minutes} @input=${this.input(L=>this.minutes=L)} />
+          </label>
+        </div>
+        <label class="field">
+          <span class="field__label">${C("recipes.field.ingredients")}</span>
+          <span class="help-text" id="ingredients-help">${C("recipes.field.ingredients_help")}</span>
+          <textarea class="input textarea" rows="7" aria-describedby="ingredients-help" .value=${this.ingredientText} @input=${this.input(L=>this.ingredientText=L)}></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">${C("recipes.field.steps")}</span>
+          <span class="help-text" id="steps-help">${C("recipes.field.steps_help")}</span>
+          <textarea class="input textarea" rows="6" maxlength="10000" aria-describedby="steps-help" .value=${this.instructions} @input=${this.input(L=>this.instructions=L)}></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">${C("recipes.field.source")}</span>
+          <input class="input" type="url" inputmode="url" maxlength="500" placeholder="https://" .value=${this.sourceUrl} @input=${this.input(L=>this.sourceUrl=L)} />
+        </label>
+        ${this.store.error?M`<p class="error-text" role="alert">${C("recipes.error")}</p>`:n}
+        <button class="btn btn--primary" ?disabled=${!this.summary.trim()||this.busy}>${C("recipes.save")}</button>
+        ${H?M`<button type="button" class="btn btn--danger" @click=${this.deleteRecipe}>${m(G)} ${C("recipes.delete")}</button>`:n}
+      </form>
+    </fp-sheet>`}};d([h({attribute:!1})],N.prototype,"recipeId",2),d([s()],N.prototype,"summary",2),d([s()],N.prototype,"emoji",2),d([s()],N.prototype,"servings",2),d([s()],N.prototype,"minutes",2),d([s()],N.prototype,"ingredientText",2),d([s()],N.prototype,"instructions",2),d([s()],N.prototype,"sourceUrl",2),d([s()],N.prototype,"busy",2),d([s()],N.prototype,"importUrl",2),d([s()],N.prototype,"importState",2);var y1=class extends O1{constructor(){super(...arguments);this.ingredients=[];this.selected=new Set;this.busy=!1}get openNames(){return new Set(this.store.shopping.filter(C=>!C.checked).map(C=>C.name.toLowerCase()))}connectedCallback(){super.connectedCallback();let C=this.openNames;this.selected=new Set(this.ingredients.flatMap((H,L)=>g5(H)||C.has(H.name.toLowerCase())?[]:[L]))}toggle(C){let H=new Set(this.selected);H.has(C)?H.delete(C):H.add(C),this.selected=H}async submit(){let C=this.ingredients.filter((H,L)=>this.selected.has(L)).map(y5);this.busy=!0;try{await this.store.addEntries(C,"merge"),this.say(this.t("to_shopping.done",{n:C.length})),this.close()}catch{}finally{this.busy=!1}}render(){let C=this.t,H=this.openNames;return M`<fp-sheet .heading=${C("to_shopping.title")} .closeLabel=${C("common.close")}>
+      <div class="stack">
+        ${this.ingredients.length===0?M`<p class="help-text">${C("to_shopping.nothing")}</p>`:M`<p class="help-text">${C("to_shopping.text")}</p>
+              <ul class="item-list">
+                ${this.ingredients.map((L,r)=>{let t=y5(L);return M`<li class="item ${this.selected.has(r)?"":"item--skipped"}">
+                    <button type="button" class="check" aria-pressed=${this.selected.has(r)?"true":"false"} aria-label=${f5(L)} @click=${()=>this.toggle(r)}>${m(U)}</button>
+                    <span class="item__body item__body--static">
+                      <span class="item__name">${t.name}</span>
+                      ${t.quantity?M`<span class="item__qty">${t.quantity}</span>`:n}
+                      ${H.has(L.name.toLowerCase())?M`<span class="item__note">${C("to_shopping.already")}</span>`:n}
+                    </span>
+                  </li>`})}
+              </ul>
+              <button type="button" class="btn btn--primary" ?disabled=${this.selected.size===0||this.busy} @click=${this.submit}>
+                ${C("to_shopping.submit",{n:this.selected.size})}
+              </button>`}
+        <button type="button" class="btn btn--quiet" @click=${()=>this.close()}>${C("common.cancel")}</button>
+      </div>
+    </fp-sheet>`}};d([h({attribute:!1})],y1.prototype,"ingredients",2),d([s()],y1.prototype,"selected",2),d([s()],y1.prototype,"busy",2);var K3="family_planner.meals_view",G0=()=>{try{let e=localStorage.getItem(K3);return e==="recipes"||e==="boxes"?e:"plan"}catch{return"plan"}},K=class extends w{constructor(){super(...arguments);this.wide=!1;this.view=G0();this.weekStart=T(new Date);this.query="";this.onlyFavorites=!1}setView(C){this.view=C;try{localStorage.setItem(K3,C)}catch{}}say(C){this.message=C,clearInterval(this.messageTimer),this.messageTimer=window.setTimeout(()=>this.message=void 0,4e3)}get language(){return this.store.hass?.language??"de"}entriesBetween(C,H){let L=c(C),r=c(Z(C,H-1));return this.store.plan.filter(t=>t.date>=L&&t.date<=r)}missingCount(C,H,L){return!H||C.date<L||H.ingredients.length===0?null:N2(H,C.servings,this.store.shopping).length}listStatus(C){return C===null?n:C===0?M`<span class="list-status list-status--ok">${m(U)} ${this.t("plan.all_on_list")}</span>`:M`<span class="list-status">${m(j)} ${this.t("plan.missing",{n:C})}</span>`}weekIngredients(C,H){return b5(C.filter(L=>L.date>=H&&this.store.recipe(L.recipe_id)).map(L=>{let r=this.store.recipe(L.recipe_id);return A2(r.ingredients,r.servings,L.servings??r.servings)}))}async copyLastWeek(){try{let C=await this.store.copyWeek(c(Z(this.weekStart,-7)),c(this.weekStart));this.say(C?this.t("plan.copied",{n:C}):this.t("plan.copy_nothing"))}catch{}}planView(){let C=this.t,H=c(new Date),L=T(new Date),r=Array.from({length:7},(u,x)=>Z(this.weekStart,x)),t=this.entriesBetween(this.weekStart,7),i=this.entriesBetween(Z(this.weekStart,-7),7),a=new Intl.DateTimeFormat(this.language,{weekday:"long"}),p=new Intl.DateTimeFormat(this.language,{day:"numeric",month:"numeric"}),o=C("plan.week_of",{date:new Intl.DateTimeFormat(this.language,{day:"numeric",month:"long"}).format(this.weekStart)}),A=(u,x)=>t.find(g=>g.date===u&&g.slot===x),l=(u,x)=>this.sheet={type:"slot",date:u,slot:x,entry:A(u,x)},v=M`<div class="week-grid" role="table" aria-label=${o}>
+      <div class="week-grid__corner" role="columnheader"></div>
+      ${r.map(u=>{let x=c(u);return M`<div role="columnheader" class="week-grid__day ${x===H?"week-grid__day--today":""} ${x<H?"week-grid__day--past":""}">
+          <strong>${a.format(u)}</strong><span>${p.format(u)}</span>
+          ${x===H?M`<span class="badge">${C("plan.today")}</span>`:n}
+        </div>`})}
+      ${n2.map(u=>{let x=C(`plan.slot.${u}`);return M`<div role="rowheader" class="week-grid__slot">${x}</div>
+          ${r.map(g=>{let b=c(g),O=A(b,u),_=this.store.recipe(O?.recipe_id),a1=["week-cell",O?"week-cell--filled":"week-cell--empty",b===H?"week-cell--today":"",b<H?"week-cell--past":""].join(" "),v1=O?`${a.format(g)}, ${x}: ${O.title}`:`${a.format(g)}: ${C("plan.plan_slot",{slot:x})}`;return M`<button type="button" role="cell" class=${a1} aria-label=${v1} @click=${()=>l(b,u)}>
+              ${O?M`<span class="week-cell__emoji" aria-hidden="true">${_?.emoji??"🍽️"}</span>
+                    <span class="week-cell__title">${O.title}</span>
+                    <span class="week-cell__meta">
+                      ${_?M`<span>${C("recipes.servings_count",{n:O.servings??_.servings})}</span>`:n}
+                      ${this.listStatus(this.missingCount(O,_,H))}
+                    </span>`:m($)}
+            </button>`})}`})}
+    </div>`,f=M`<ol class="day-list">
+      ${r.map(u=>{let x=c(u);return M`<li class="day ${x===H?"day--today":""} ${x<H?"day--past":""}">
+          <h3 class="day__head">
+            <span>${a.format(u)}</span><span class="day__date">${p.format(u)}</span>
+            ${x===H?M`<span class="badge">${C("plan.today")}</span>`:n}
+          </h3>
+          ${n2.map(g=>{let b=A(x,g),O=this.store.recipe(b?.recipe_id),_=C(`plan.slot.${g}`);return M`<button type="button" class="slot ${b?"":"slot--empty"}" @click=${()=>l(x,g)}>
+              <span class="slot__label">${_}</span>
+              ${b?M`<span class="slot__meal">
+                    <span class="slot__emoji" aria-hidden="true">${O?.emoji??"🍽️"}</span>
+                    <span class="slot__text"><span class="slot__title">${b.title}</span>${this.listStatus(this.missingCount(b,O,H))}</span>
+                  </span>`:M`<span class="slot__meal slot__meal--empty">${m($)} ${C("plan.plan_slot",{slot:_})}</span>`}
+            </button>`})}
+        </li>`})}
+    </ol>`;return M`<div class="stack">
+      <div class="week-nav">
+        <button type="button" class="icon-btn" aria-label=${C("plan.prev_week")} @click=${()=>this.weekStart=Z(this.weekStart,-7)}>${m(t1)}</button>
+        <div class="week-nav__label">
+          <strong>${o}</strong>
+          ${c(this.weekStart)===c(L)?n:M`<button type="button" class="link-btn" @click=${()=>this.weekStart=L}>${C("plan.this_week")}</button>`}
+        </div>
+        <button type="button" class="icon-btn" aria-label=${C("plan.next_week")} @click=${()=>this.weekStart=Z(this.weekStart,7)}>${m(E)}</button>
+      </div>
+      ${this.wide?v:f}
+      <div class="btn-row">
+        <button type="button" class="btn" @click=${()=>this.sheet={type:"shopping",ingredients:this.weekIngredients(t,H)}}>
+          ${m(j)} ${C("plan.week_to_shopping")}
+        </button>
+        ${i.length>0&&c(r[6])>=H?M`<button type="button" class="btn btn--quiet" @click=${this.copyLastWeek}>${m(H5)} ${C("plan.copy_last_week")}</button>`:n}
+      </div>
+    </div>`}recipesView(){let C=this.t,H=this.store.recipes;if(H.length===0)return M`<div class="placeholder placeholder--compact">
+        <span class="placeholder__icon tile--meals" aria-hidden="true">📖</span>
+        <h2>${C("recipes.empty_title")}</h2>
+        <p>${C("recipes.empty_text")}</p>
+        <button type="button" class="btn btn--primary" @click=${()=>this.sheet={type:"editor",id:null}}>${m($)} ${C("recipes.new")}</button>
+      </div>`;let L=this.query.trim().toLowerCase(),r=H.filter(t=>(!L||t.title.toLowerCase().includes(L))&&(!this.onlyFavorites||t.is_favorite)).sort((t,i)=>Number(i.is_favorite)-Number(t.is_favorite)||t.title.localeCompare(i.title));return M`<div class="stack">
+      <div class="shopping-input">
+        <input class="input" type="search" .value=${this.query} placeholder=${C("recipes.search")} aria-label=${C("recipes.search")} @input=${t=>this.query=t.target.value} />
+        <button type="button" class="icon-btn icon-btn--primary" aria-label=${C("recipes.new")} @click=${()=>this.sheet={type:"editor",id:null}}>${m($)}</button>
+      </div>
+      <div class="segments segments--inline" role="radiogroup" aria-label=${C("recipes.filter.all")}>
+        ${[!1,!0].map(t=>M`<label class="segment">
+            <input type="radio" name="recipe-filter" .checked=${this.onlyFavorites===t} @change=${()=>this.onlyFavorites=t} />
+            <span>${t?`❤️ ${C("recipes.filter.favorites")}`:C("recipes.filter.all")}</span>
+          </label>`)}
+      </div>
+      ${r.length===0?M`<p class="help-text">${this.onlyFavorites&&!L?C("recipes.no_favorites"):C("recipes.none_found",{query:this.query})}</p>`:n}
+      <ul class="recipe-grid">
+        ${Q(r,t=>t.id,t=>M`<li>
+            <button type="button" class="recipe-card" @click=${()=>this.sheet={type:"detail",id:t.id}}>
+              <span class="recipe-card__emoji" aria-hidden="true">${t.emoji}</span>
+              ${t.is_favorite?M`<span class="recipe-card__heart" aria-label=${C("recipes.filter.favorites")}>❤️</span>`:n}
+              <span class="recipe-card__title">${t.title}</span>
+              ${t.prep_minutes?M`<span class="recipe-card__meta">${m(V2)} ${C("recipes.minutes",{n:t.prep_minutes})}</span>`:n}
+            </button>
+          </li>`)}
+      </ul>
+    </div>`}render(){let C=this.t,H=this.store;return M`<div class="stack stack--wide">
+        <header class="page-head"><h1>${C("meals.title")}</h1></header>
+        <div class="segments" role="radiogroup" aria-label=${C("meals.title")}>
+          ${["plan","recipes","boxes"].map(L=>M`<label class="segment">
+              <input type="radio" name="meals-view" .checked=${this.view===L} @change=${()=>this.setView(L)} />
+              <span>${C(`meals.view.${L}`)}</span>
+            </label>`)}
+        </div>
+        ${this.message?M`<div class="notice" role="status"><p>${this.message}</p></div>`:n}
+        ${H.error?M`<div class="notice notice--error" role="alert">
+              <p>${C("recipes.error")} (${H.error})</p>
+              <button type="button" class="btn btn--small" @click=${()=>H.dismissError()}>${C("common.ok")}</button>
+            </div>`:n}
+        ${this.view==="plan"?this.planView():this.view==="recipes"?this.recipesView():M`<fp-lunchbox-view
+                .store=${H}
+                .t=${C}
+                ?wide=${this.wide}
+                @open-sheet=${L=>this.sheet=L.detail}
+                @message=${L=>this.say(L.detail)}
+              ></fp-lunchbox-view>`}
+      </div>
+      ${this.sheetElement()}`}sheetElement(){let C=this.sheet;if(!C)return n;let H=this.store,L=this.t,r={open:a=>this.sheet=a.detail,message:a=>this.say(a.detail),closed:()=>this.sheet=void 0},t=JSON.stringify([C.type,"id"in C?C.id:"date"in C?`${C.date}${C.slot}`:Date.now()]),i;return C.type==="slot"?i=M`<fp-plan-slot-sheet .store=${H} .t=${L} .date=${C.date} .slot=${C.slot} .entry=${C.entry} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-plan-slot-sheet>`:C.type==="detail"?i=M`<fp-recipe-detail .store=${H} .t=${L} .recipeId=${C.id} .initialServings=${C.servings??null} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-recipe-detail>`:C.type==="editor"?i=M`<fp-recipe-editor .store=${H} .t=${L} .recipeId=${C.id} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-recipe-editor>`:i=M`<fp-to-shopping-sheet .store=${H} .t=${L} .ingredients=${C.ingredients} @open-sheet=${r.open} @message=${r.message} @closed=${r.closed}></fp-to-shopping-sheet>`,H1(t,i)}};K.styles=[k,F,p1,S`:host { display: block; }`],d([h({type:Boolean})],K.prototype,"wide",2),d([s()],K.prototype,"view",2),d([s()],K.prototype,"weekStart",2),d([s()],K.prototype,"sheet",2),d([s()],K.prototype,"message",2),d([s()],K.prototype,"query",2),d([s()],K.prototype,"onlyFavorites",2);var w1=[{id:"produce",emoji:"🥕"},{id:"bakery",emoji:"🥖"},{id:"dairy",emoji:"🧀"},{id:"meat_fish",emoji:"🥩"},{id:"pantry",emoji:"🥫"},{id:"frozen",emoji:"🧊"},{id:"sweets",emoji:"🍫"},{id:"drinks",emoji:"🧃"},{id:"toiletries",emoji:"🧴"},{id:"household",emoji:"🧽"},{id:"other",emoji:"🛒"}],W1=e=>(w1.find(V=>V.id===e)??w1[w1.length-1]).emoji,O5=e=>{let V=w1.findIndex(C=>C.id===e);return V===-1?w1.length:V};var Q0=10,J=class extends w{constructor(){super(...arguments);this.input="";this.copied=!1;this.editName="";this.editQuantity="";this.editCategory="other"}get open(){return this.store.shopping.filter(C=>!C.checked).sort((C,H)=>C.created_at.localeCompare(H.created_at))}get trolley(){return this.store.shopping.filter(C=>C.checked).sort((C,H)=>(H.checked_at??"").localeCompare(C.checked_at??""))}groups(C){let H=new Map;for(let L of C)H.set(L.category,[...H.get(L.category)??[],L]);return[...H.entries()].sort(([L],[r])=>O5(L)-O5(r))}chips(C,H){let L=new Set(C.map(t=>t.name.toLowerCase())),r=t=>H&&t.key.startsWith(H)?1:0;return this.store.suggestions.filter(t=>!L.has(t.key)&&(!H||t.key.includes(H))).sort((t,i)=>r(i)-r(t)||i.use_count-t.use_count).slice(0,Q0)}submit(C){C.preventDefault();let H=this.input.trim();H&&(this.input="",this.store.addText(H).catch(()=>{this.input=H}))}pickChip(C){let{quantity:H}=h5(this.input);this.input="",this.store.addEntries([{name:C.name,quantity:H,category:C.category}]).catch(()=>{})}async share(C){let H=[this.t("shopping.title"),...C.flatMap(([L,r])=>["",`${W1(L)} ${this.t(`category.${L}`)}`,...r.map(t=>`– ${t.name}${t.quantity?` (${t.quantity})`:""}`)])].join(`
+`);if(navigator.share){navigator.share({text:H}).catch(()=>{});return}try{await navigator.clipboard.writeText(H),this.copied=!0,setTimeout(()=>this.copied=!1,2e3)}catch{}}edit(C){this.editing=C,this.editName=C.name,this.editQuantity=C.quantity??"",this.editCategory=C.category}closeSheet(){this.renderRoot.querySelector("fp-sheet")?.close()}saveEdit(C){C.preventDefault();let H=this.editing;!H||!this.editName.trim()||(this.store.updateItem(H.id,{name:this.editName.trim(),quantity:this.editQuantity.trim()||null,category:this.editCategory}).catch(()=>{}),this.closeSheet())}row(C,H){let L=this.t;return M`
+      <li class="item ${C.checked?"item--checked":""}">
+        <button
+          type="button"
+          class="check"
+          aria-pressed=${C.checked?"true":"false"}
+          aria-label=${L(C.checked?"shopping.uncheck":"shopping.check",{name:C.name})}
+          @click=${()=>this.store.toggle(C)}
+        >
+          ${m(U)}
+        </button>
+        <button type="button" class="item__body" @click=${()=>this.edit(C)}>
+          <span class="item__name">${C.name}</span>
+          ${C.quantity?M`<span class="item__qty">${C.quantity}</span>`:n}
+        </button>
+        ${H?M`<span class="item__who" title=${L("shopping.added_by",{name:H.name})}>
+              <fp-avatar .member=${H} size="xs"></fp-avatar>
+            </span>`:n}
+      </li>
+    `}editSheet(){let C=this.t,H=this.editing;if(!H)return n;let L=this.store.suggestions.some(r=>r.key===H.name.toLowerCase());return M`
+      <fp-sheet .heading=${C("shopping.edit")} .closeLabel=${C("common.close")} @closed=${()=>this.editing=void 0}>
+        <form class="stack" @submit=${this.saveEdit}>
+          <label class="field">
+            <span class="field__label">${C("shopping.name")}</span>
+            <input class="input" .value=${this.editName} maxlength="80" @input=${r=>this.editName=r.target.value} />
+          </label>
+          <label class="field">
+            <span class="field__label">${C("shopping.quantity")}</span>
+            <input
+              class="input"
+              .value=${this.editQuantity}
+              maxlength="30"
+              placeholder=${C("shopping.quantity_example")}
+              @input=${r=>this.editQuantity=r.target.value}
+            />
+          </label>
+          <fieldset class="field">
+            <legend class="field__label">${C("shopping.category")}</legend>
+            <div class="category-grid">
+              ${w1.map(r=>M`
+                  <label class="category-option">
+                    <input type="radio" name="category" .checked=${this.editCategory===r.id} @change=${()=>this.editCategory=r.id} />
+                    <span><span aria-hidden="true">${r.emoji}</span>${C(`category.${r.id}`)}</span>
+                  </label>
+                `)}
+            </div>
+          </fieldset>
+          <button class="btn btn--primary" ?disabled=${!this.editName.trim()}>${C("shopping.save")}</button>
+          <div class="btn-row btn-row--center">
+            <button
+              type="button"
+              class="btn btn--danger btn--small"
+              @click=${()=>{this.store.removeItem(H.id).catch(()=>{}),this.closeSheet()}}
+            >
+              ${m(G)} ${C("shopping.delete")}
+            </button>
+            ${L?M`<button
+                  type="button"
+                  class="btn btn--quiet btn--small"
+                  @click=${()=>{this.store.forgetSuggestion(H.name.toLowerCase()).catch(()=>{}),this.closeSheet()}}
+                >
+                  ${m(a5)} ${C("shopping.forget")}
+                </button>`:n}
+          </div>
+        </form>
+      </fp-sheet>
+    `}render(){let C=this.t,H=this.store,L=this.open,r=this.trolley,t=this.groups(L),i=h5(this.input).name.toLowerCase(),a=this.chips(L,i);return M`
+      <div class="stack stack--wide">
+        <header class="page-head">
+          <div>
+            <h1>${C("shopping.title")}</h1>
+            ${L.length?M`<p class="page-head__info">${C("shopping.open_count",{n:L.length})}</p>`:n}
+          </div>
+          ${L.length?M`<button
+                type="button"
+                class="icon-btn"
+                @click=${()=>this.share(t)}
+                aria-label=${this.copied?C("shopping.copied"):C("shopping.share")}
+              >
+                ${m(this.copied?U:i5)}
+              </button>`:n}
+        </header>
+
+        <div class="stack">
+          <form class="shopping-input" @submit=${this.submit}>
+            <input
+              class="input"
+              .value=${this.input}
+              placeholder=${C("shopping.input")}
+              aria-label=${C("shopping.input")}
+              aria-describedby="shopping-help"
+              enterkeyhint="done"
+              autocomplete="off"
+              maxlength="100"
+              @input=${p=>this.input=p.target.value}
+            />
+            <button class="icon-btn icon-btn--primary" ?disabled=${!this.input.trim()} aria-label=${C("shopping.add")}>
+              ${m($)}
+            </button>
+          </form>
+          <p id="shopping-help" class="help-text">${C("shopping.input_help")}</p>
+
+          ${a.length?M`<div class="chips" role="group" aria-label=${C(i?"shopping.matching":"shopping.frequent")}>
+                ${Q(a,p=>p.key,p=>M`<button type="button" class="chip" @click=${()=>this.pickChip(p)}>
+                    <span aria-hidden="true">${W1(p.category)}</span>${p.name}
+                  </button>`)}
+              </div>`:n}
+        </div>
+
+        ${H.error?M`<div class="notice notice--error" role="alert">
+              <p>${C("shopping.error")}</p>
+              <button type="button" class="btn btn--small" @click=${()=>H.dismissError()}>${C("common.ok")}</button>
+            </div>`:n}
+
+        ${L.length===0?M`<div class="placeholder placeholder--compact">
+              <span class="placeholder__icon tile--shopping" aria-hidden="true">🛒</span>
+              <h2>${C("shopping.empty_title")}</h2>
+              <p>${C("shopping.empty_text")}</p>
+              <p class="help-text">${C("shopping.assist_hint")}</p>
+            </div>`:n}
+
+        ${t.map(([p,o])=>M`
+            <section class="group">
+              <h2 class="group__title"><span aria-hidden="true">${W1(p)}</span>${C(`category.${p}`)}</h2>
+              <ul class="item-list">
+                ${Q(o,A=>A.id,A=>this.row(A,H.member(A.added_by)))}
+              </ul>
+            </section>
+          `)}
+
+        ${r.length?M`<section class="group group--trolley">
+              <h2 class="group__title"><span aria-hidden="true">🛒</span>${C("shopping.in_trolley")} (${r.length})</h2>
+              <ul class="item-list">
+                ${Q(r,p=>p.id,p=>this.row(p,H.member(p.checked_by)))}
+              </ul>
+              <button type="button" class="btn btn--small" @click=${()=>H.clearChecked().catch(()=>{})}>
+                ${m(G)} ${C("shopping.clear_checked")}
+              </button>
+            </section>`:n}
+      </div>
+      ${this.editSheet()}
+    `}};J.styles=[k,S`
+      :host { display: block; }
+    `],d([s()],J.prototype,"input",2),d([s()],J.prototype,"editing",2),d([s()],J.prototype,"copied",2),d([s()],J.prototype,"editName",2),d([s()],J.prototype,"editQuantity",2),d([s()],J.prototype,"editCategory",2);var w5=10,q3=8,j0={"clear-night":"🌙",cloudy:"☁️",exceptional:"⚠️",fog:"🌫️",hail:"🧊",lightning:"🌩️","lightning-rainy":"⛈️",partlycloudy:"⛅",pouring:"🌧️",rainy:"🌦️",snowy:"❄️","snowy-rainy":"🌨️",sunny:"☀️",windy:"💨","windy-variant":"💨"};function K0(e){return e<11?"greeting.morning":e<18?"greeting.day":"greeting.evening"}var k1=class extends w{constructor(){super(...arguments);this.now=new Date}connectedCallback(){super.connectedCallback(),this.timer=window.setInterval(()=>this.now=new Date,3e4)}disconnectedCallback(){super.disconnectedCallback(),clearInterval(this.timer),this.stopForecast()}get weatherEntity(){let C=this.store.hass?.states??{};return Object.keys(C).filter(H=>H.startsWith("weather.")).sort()[0]}stopForecast(){this.unsubscribeForecast?.then(C=>C()).catch(()=>{}),this.unsubscribeForecast=void 0,this.forecastEntity=void 0}ensureForecast(C){let H=this.store.hass;!H||C===this.forecastEntity||(this.stopForecast(),C&&(this.forecastEntity=C,this.unsubscribeForecast=H.connection.subscribeMessage(L=>this.forecast=L.forecast,{type:"weather/subscribe_forecast",entity_id:C,forecast_type:"daily"}),this.unsubscribeForecast.catch(()=>this.forecast=void 0)))}willUpdate(){let C=R(this.now);this.store.loadCalendar(C,Z(C,2)),this.ensureForecast(this.weatherEntity)}go(C){this.dispatchEvent(new CustomEvent("navigate",{detail:C,bubbles:!0,composed:!0}))}weather(){let C=this.weatherEntity,H=C?this.store.hass?.states?.[C]:void 0;if(!H||H.state==="unavailable"||H.state==="unknown")return n;let L=H.attributes.temperature,r=H.attributes.temperature_unit??"°",t=this.forecast?.find(o=>c(new Date(o.datetime))===c(this.now))??this.forecast?.[0],a=this.store.hass?.formatEntityState?.(H)??H.state,p=o=>Math.round(o);return M`
+      <p class="weather" title=${a}>
+        <span aria-hidden="true">${j0[H.state]??"🌡️"}</span>
+        ${L!==void 0?M`<strong>${p(L)}${r.startsWith("°")?"°":` ${r}`}</strong>`:n}
+        <span>${a}</span>
       </p>
-      ${M?.temperature!==void 0&&M.templow!==void 0?t`<p class="weather__range">${this.t("home.weather_range",{min:d(M.templow),max:d(M.temperature)})}</p>`:a}
-    `}agenda(C,V,L){let r=this.t,M=this.store.hass?.language??"de";return C.length?t`<ul class="agenda">
-      ${C.map(i=>{let o=this.store.member(i.memberIds[0]),d=M2(i,this.now)&&c(V)===c(this.now);return t`<li
-          class="agenda__item ${d?"agenda__item--now":""} ${i.holiday?"agenda__item--holiday":""}"
-          style=${o&&!i.holiday?`--event-color:${o1(o.color)}`:""}
+      ${t?.temperature!==void 0&&t.templow!==void 0?M`<p class="weather__range">${this.t("home.weather_range",{min:p(t.templow),max:p(t.temperature)})}</p>`:n}
+    `}agenda(C,H,L){let r=this.t,t=this.store.hass?.language??"de";return C.length?M`<ul class="agenda">
+      ${C.map(i=>{let a=this.store.member(i.memberIds[0]),p=$2(i,this.now)&&c(H)===c(this.now);return M`<li
+          class="agenda__item ${p?"agenda__item--now":""} ${i.holiday?"agenda__item--holiday":""}"
+          style=${a&&!i.holiday?`--event-color:${C1(a.color)}`:""}
         >
           <span class="agenda__when">
-            ${i.allDay?r("calendar.all_day"):R1(i,V,r,M).split(" – ")[0]}
-            ${d?t`<small>${r("calendar.now")}</small>`:a}
+            ${i.allDay?r("calendar.all_day"):M2(i,H,r,t).split(" – ")[0]}
+            ${p?M`<small>${r("calendar.now")}</small>`:n}
           </span>
           <span class="agenda__what">
             <strong>${i.title}</strong>
-            ${i.location?t`<span>${i.location}</span>`:a}
+            ${i.location?M`<span>${i.location}</span>`:n}
           </span>
-          ${o?t`<fp-avatar .member=${o} size="s"></fp-avatar>`:t`<span></span>`}
+          ${a?M`<fp-avatar .member=${a} size="s"></fp-avatar>`:M`<span></span>`}
         </li>`})}
-    </ul>`:t`<p class="panel__empty">${L}</p>`}render(){let C=this.t,V=this.store,L=V.hass?.language??"de",r=this.now,M=R(r),i=g(M,1),o=V.calendar?.items??[],d=u1(o.filter(v=>Z1(v,M))),n=r.getHours()>=17,p=u1(o.filter(v=>Z1(v,i))),m=V.shopping.filter(v=>!v.checked).sort((v,f)=>v.created_at.localeCompare(f.created_at)),x=V.active,h=c(r),u=D1.flatMap(v=>{let f=V.plan.find(k=>k.date===h&&k.slot===v);return f?[{slot:v,entry:f,recipe:V.recipe(f.recipe_id)}]:[]});return t`<div class="home">
+    </ul>`:M`<p class="panel__empty">${L}</p>`}render(){let C=this.t,H=this.store,L=H.hass?.language??"de",r=this.now,t=R(r),i=Z(t,1),a=H.calendar?.items??[],p=R1(a.filter(x=>D1(x,t))),o=r.getHours()>=17,A=R1(a.filter(x=>D1(x,i))),l=H.shopping.filter(x=>!x.checked).sort((x,g)=>x.created_at.localeCompare(g.created_at)),v=H.active,f=c(r),u=n2.flatMap(x=>{let g=H.plan.find(b=>b.date===f&&b.slot===x);return g?[{slot:x,entry:g,recipe:H.recipe(g.recipe_id)}]:[]});return M`<div class="home">
       <header class="home-head">
         <div class="home-head__hello">
-          <h1>${x?C($3(r.getHours()),{name:x.name}):C("greeting.anonymous")}</h1>
+          <h1>${v?C(K0(r.getHours()),{name:v.name}):C("greeting.anonymous")}</h1>
           <p>${new Intl.DateTimeFormat(L,{weekday:"long",day:"numeric",month:"long"}).format(r)}</p>
         </div>
         <div class="home-head__now">
@@ -2186,59 +3021,110 @@ button, input, select, textarea { font: inherit; color: inherit; }
       </header>
 
       <div class="family-row family-row--compact" role="group" aria-label=${C("switcher.title")}>
-        ${V.members.map(v=>t`<button type="button" class="family-row__btn" aria-pressed=${x?.id===v.id?"true":"false"} @click=${()=>V.setActive(v.id)}>
-            <fp-avatar .member=${v} size="m" ?active=${x?.id===v.id}></fp-avatar>
-            <span>${v.name}</span>
+        ${H.members.map(x=>M`<button type="button" class="family-row__btn" aria-pressed=${v?.id===x.id?"true":"false"} @click=${()=>H.setActive(x.id)}>
+            <fp-avatar .member=${x} size="m" ?active=${v?.id===x.id}></fp-avatar>
+            <span>${x.name}</span>
           </button>`)}
       </div>
 
       <div class="home-grid">
         <section class="panel">
           <header class="panel__head">
-            <span class="panel__icon tile--calendar" aria-hidden="true">${s(_1)}</span>
+            <span class="panel__icon tile--calendar" aria-hidden="true">${m(X1)}</span>
             <h2>${C("home.today")}</h2>
-            ${d.length?t`<span class="count-chip">${C("home.events_count",{n:d.length})}</span>`:a}
+            ${p.length?M`<span class="count-chip">${C("home.events_count",{n:p.length})}</span>`:n}
           </header>
-          ${this.agenda(d,M,C("home.nothing_today"))}
-          ${n?t`<h3 class="group__title">${C("home.tomorrow")}</h3>
-                ${this.agenda(p,i,C("home.nothing_tomorrow"))}`:a}
-          <button type="button" class="panel__more" @click=${()=>this.go("kalender")}>${C("home.to_calendar")} ${s(j)}</button>
+          ${this.agenda(p,t,C("home.nothing_today"))}
+          ${o?M`<h3 class="group__title">${C("home.tomorrow")}</h3>
+                ${this.agenda(A,i,C("home.nothing_tomorrow"))}`:n}
+          <button type="button" class="panel__more" @click=${()=>this.go("kalender")}>${C("home.to_calendar")} ${m(E)}</button>
         </section>
 
         <section class="panel">
           <header class="panel__head">
-            <span class="panel__icon tile--meals" aria-hidden="true">${s(T1)}</span>
+            <span class="panel__icon tile--meals" aria-hidden="true">${m(H2)}</span>
             <h2>${C("home.meals")}</h2>
           </header>
-          ${u.length===0?t`<p class="panel__empty">${C("home.no_meals")}</p>`:t`<ul class="agenda">
-                ${u.map(({slot:v,entry:f,recipe:k})=>t`<li class="agenda__item agenda__item--meal">
-                    <span class="agenda__when">${C(`plan.slot.${v}`)}</span>
+          ${u.length===0?M`<p class="panel__empty">${C("home.no_meals")}</p>`:M`<ul class="agenda">
+                ${u.map(({slot:x,entry:g,recipe:b})=>M`<li class="agenda__item agenda__item--meal">
+                    <span class="agenda__when">${C(`plan.slot.${x}`)}</span>
                     <span class="agenda__what">
-                      <strong>${f.title}</strong>
-                      ${k?t`<span>${C("recipes.servings_count",{n:f.servings??k.servings})}</span>`:a}
+                      <strong>${g.title}</strong>
+                      ${b?M`<span>${C("recipes.servings_count",{n:g.servings??b.servings})}</span>`:n}
                     </span>
-                    <span class="agenda__emoji" aria-hidden="true">${k?.emoji??"🍽️"}</span>
+                    <span class="agenda__emoji" aria-hidden="true">${b?.emoji??"🍽️"}</span>
                   </li>`)}
               </ul>`}
-          <button type="button" class="panel__more" @click=${()=>this.go("essen")}>${C("home.to_meals")} ${s(j)}</button>
+          <button type="button" class="panel__more" @click=${()=>this.go("essen")}>${C("home.to_meals")} ${m(E)}</button>
         </section>
+
+        ${this.choresPanel(c(t))} ${this.boxesPanel(r)}
 
         <section class="panel">
           <header class="panel__head">
-            <span class="panel__icon tile--shopping" aria-hidden="true">${s(z)}</span>
+            <span class="panel__icon tile--shopping" aria-hidden="true">${m(j)}</span>
             <h2>${C("home.shopping")}</h2>
-            ${m.length?t`<span class="count-chip">${C("shopping.open_count",{n:m.length})}</span>`:a}
+            ${l.length?M`<span class="count-chip">${C("shopping.open_count",{n:l.length})}</span>`:n}
           </header>
-          ${m.length===0?t`<p class="panel__empty">${C("home.list_empty")}</p>`:t`<ul class="tag-list">
-                ${m.slice(0,X2).map(v=>t`<li class="tag"><span aria-hidden="true">${g1(v.category)}</span>${v.name}</li>`)}
-                ${m.length>X2?t`<li class="tag tag--more">+${m.length-X2}</li>`:a}
+          ${l.length===0?M`<p class="panel__empty">${C("home.list_empty")}</p>`:M`<ul class="tag-list">
+                ${l.slice(0,w5).map(x=>M`<li class="tag"><span aria-hidden="true">${W1(x.category)}</span>${x.name}</li>`)}
+                ${l.length>w5?M`<li class="tag tag--more">+${l.length-w5}</li>`:n}
               </ul>`}
-          <button type="button" class="panel__more" @click=${()=>this.go("einkauf")}>${C("home.to_list")} ${s(j)}</button>
+          <button type="button" class="panel__more" @click=${()=>this.go("einkauf")}>${C("home.to_list")} ${m(E)}</button>
         </section>
       </div>
-    </div>`}};m1.styles=[b,D,K5,Z`
+    </div>`}choresPanel(C){let H=this.t,L=this.store,r=r2(C,L.chores,L.completions,new Set(L.members.map(i=>i.id)),!0),t=r.filter(i=>i.completion).length;return M`<section class="panel">
+      <header class="panel__head">
+        <span class="panel__icon tile--chores" aria-hidden="true">${m(Y1)}</span>
+        <h2>${H("home.chores")}</h2>
+        ${r.length?M`<span class="count-chip">${t}/${r.length}</span>`:n}
+      </header>
+      ${r.length===0?M`<p class="panel__empty">${H("home.no_chores")}</p>`:M`<ul class="checklist">
+            ${r.slice(0,q3).map(i=>{let a=L.member(i.completion?.completed_by??i.assigneeId),p=!!i.completion;return M`<li>
+                <button
+                  type="button"
+                  class="checklist__row ${p?"checklist__row--done":""}"
+                  aria-pressed=${p?"true":"false"}
+                  aria-label=${H(p?"chores.uncheck":"chores.check",{title:i.chore.title})}
+                  @click=${()=>L.setDone(i.chore,i.date,!p,i.assigneeId).catch(()=>{})}
+                >
+                  <span class="checklist__box" aria-hidden="true">${m(U)}</span>
+                  <span class="checklist__emoji" aria-hidden="true">${i.chore.emoji}</span>
+                  <span class="checklist__title">${i.chore.title}</span>
+                  ${a?M`<fp-avatar .member=${a} size="xs"></fp-avatar>`:M`<span class="checklist__anyone">${H("chores.anyone")}</span>`}
+                </button>
+              </li>`})}
+          </ul>`}
+      <button type="button" class="panel__more" @click=${()=>this.go("aufgaben")}>
+        ${r.length>q3?H("home.chores_more",{n:r.length}):H("home.to_chores")} ${m(E)}
+      </button>
+    </section>`}boxesPanel(C){let H=this.t,L=this.store,r=R2(C),t=i2(I1(L.lunchboxPlans,r),L.lunchboxItems,r);if(!t.length)return n;let i=R(C),a=c(r)===c(i)?H("boxes.today"):c(r)===c(Z(i,1))?H("boxes.tomorrow"):new Intl.DateTimeFormat(L.hass?.language??"de",{weekday:"long"}).format(r);return M`<section class="panel">
+      <header class="panel__head">
+        <span class="panel__icon tile--meals" aria-hidden="true">${m(V5)}</span>
+        <h2>${H("home.boxes")}</h2>
+        <span class="count-chip">${H("home.boxes_for",{day:a})}</span>
+      </header>
+      <ul class="mini-boxes">
+        ${t.map(({box:p,rows:o})=>M`<li>
+            <strong>${p}</strong>
+            ${D2(o).map(A=>M`<span class="mini-boxes__row">
+                <span class="mini-boxes__who">
+                  ${A.rows.map(l=>L.member(l.member_id)).filter(l=>!!l).map(l=>M`<fp-avatar .member=${l} size="xs"></fp-avatar>`)}
+                </span>
+                <span>${A.items.map(l=>a2(l).text).join(", ")}</span>
+              </span>`)}
+          </li>`)}
+      </ul>
+      <button
+        type="button"
+        class="panel__more"
+        @click=${()=>{try{localStorage.setItem("family_planner.meals_view","boxes")}catch{}this.go("essen")}}
+      >
+        ${H("home.to_boxes")} ${m(E)}
+      </button>
+    </section>`}};k1.styles=[k,F,E2,S`
       :host { display: block; }
-    `],A([l()],m1.prototype,"now",2),A([l()],m1.prototype,"forecast",2);_("fp-avatar",Y);_("fp-sheet",C1);_("fp-shopping-view",W);_("fp-family-view",G);_("fp-calendar-view",w);_("fp-today-view",m1);_("fp-meals-view",E);_("fp-plan-slot-sheet",N);_("fp-recipe-detail",n1);_("fp-recipe-editor",P);_("fp-to-shopping-sheet",d1);_("fp-event-editor",O);_("fp-calendar-settings",A1);_("family-planner-panel",F);c5("FAMILIENPLANER");
+    `],d([s()],k1.prototype,"now",2),d([s()],k1.prototype,"forecast",2);P("fp-avatar",o1);P("fp-sheet",A1);P("fp-shopping-view",J);P("fp-family-view",V1);P("fp-calendar-view",I);P("fp-today-view",k1);P("fp-meals-view",K);P("fp-plan-slot-sheet",X);P("fp-recipe-detail",b1);P("fp-recipe-editor",N);P("fp-to-shopping-sheet",y1);P("fp-event-editor",B);P("fp-calendar-settings",f1);P("fp-chores-view",Y);P("fp-chore-editor",D);P("fp-reward-editor",q);P("fp-lunchbox-view",m1);P("fp-lunchbox-cell",g1);P("fp-lunchbox-import",i1);P("family-planner-panel",z);J5("FAMILIENPLANER");
 /*! Bundled license information:
 
 @lit/reactive-element/css-tag.js:

@@ -20,7 +20,12 @@ from homeassistant.util import dt as dt_util
 from .const import (
     CATEGORIES,
     DOMAIN,
+    COMPLETIONS_KEEP_DAYS,
+    MAX_CHORES,
     MAX_EVENTS,
+    MAX_LUNCHBOX_ITEMS,
+    MAX_LUNCHBOX_PLANS,
+    MAX_REWARDS,
     MAX_RECIPES,
     MAX_SHOPPING_ITEMS,
     MAX_SUGGESTIONS,
@@ -28,12 +33,25 @@ from .const import (
     SLOTS,
     STORAGE_VERSION,
 )
+from .logic.chores import assignee_for
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
 from .logic.shopping import capitalize, guess_category, normalize
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
-COLLECTIONS = ("members", "shopping_items", "shopping_suggestions", "events", "recipes", "meal_plan")
+COLLECTIONS = (
+    "members",
+    "shopping_items",
+    "shopping_suggestions",
+    "events",
+    "recipes",
+    "meal_plan",
+    "chores",
+    "completions",
+    "rewards",
+    "lunchbox_plans",
+    "lunchbox_items",
+)
 
 type Change = dict[str, Any]
 type Listener = Callable[[Change], None]
@@ -70,7 +88,13 @@ class PlannerStore:
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
         self._listeners: set[Listener] = set()
         # calendars: Home Assistant calendars shown in the panel, each optionally belonging to a member
-        self.family: dict[str, Any] = {"name": family_name, "calendars": []}
+        # star_carry: stars of completions older than the kept history, per member
+        self.family: dict[str, Any] = {
+            "name": family_name,
+            "calendars": [],
+            "star_carry": {},
+            "lunchbox_notes": "",
+        }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
 
     # ─── Loading, saving, listening ────────────────────────────────────────
@@ -85,6 +109,15 @@ class PlannerStore:
         # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
         oldest = (dt_util.now().date() - timedelta(days=PLAN_KEEP_DAYS)).isoformat()
         self.data["meal_plan"] = {k: e for k, e in self.data["meal_plan"].items() if e["date"] >= oldest}
+        # Old completions only count as stars any more: fold them into the carry
+        cutoff = (dt_util.now().date() - timedelta(days=COMPLETIONS_KEEP_DAYS)).isoformat()
+        carry = dict(self.family.get("star_carry", {}))
+        for key, c in list(self.data["completions"].items()):
+            if c["due_date"] < cutoff:
+                if c.get("completed_by"):
+                    carry[c["completed_by"]] = carry.get(c["completed_by"], 0) + c.get("stars", 0)
+                del self.data["completions"][key]
+        self.family["star_carry"] = carry
 
     def _serialize(self) -> dict[str, Any]:
         return {"family": self.family, **self.data}
@@ -559,3 +592,222 @@ class PlannerStore:
             self.async_set_plan_entry(target, entry["slot"], recipe_id, entry["title"], entry["servings"], by)
             copied += 1
         return copied
+
+    # ─── Chores ────────────────────────────────────────────────────────────
+
+    @property
+    def chores(self) -> dict[str, dict[str, Any]]:
+        return self.data["chores"]
+
+    @property
+    def completions(self) -> dict[str, dict[str, Any]]:
+        return self.data["completions"]
+
+    @property
+    def rewards(self) -> dict[str, dict[str, Any]]:
+        return self.data["rewards"]
+
+    def _chore(self, chore_id: str) -> dict[str, Any]:
+        chore = self.chores.get(chore_id)
+        if chore is None:
+            raise PlannerError("not_found", "Aufgabe nicht gefunden")
+        return chore
+
+    @callback
+    def async_save_chore(self, fields: dict[str, Any], by: str | None = None) -> dict[str, Any]:
+        old = self.chores.get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Aufgabe nicht gefunden")
+        if old is None and len(self.chores) >= MAX_CHORES:
+            raise PlannerError("too_many", "Zu viele Aufgaben")
+        date.fromisoformat(fields["start_date"])
+        repeat = fields["repeat"]
+        weekdays = sorted(set(fields.get("weekdays", []))) if repeat == "weekly" else []
+        if repeat == "weekly" and not weekdays:
+            raise PlannerError("invalid", "Mindestens ein Wochentag")
+        rotation = [m for m in dict.fromkeys(fields.get("rotation", [])) if m in self.members]
+        if fields.get("rotation") and len(rotation) < 2:
+            raise PlannerError("invalid", "Eine Reihum-Aufgabe braucht mindestens zwei Personen")
+        chore = {
+            "id": old["id"] if old else _new_id(),
+            "title": fields["title"].strip(),
+            "emoji": fields["emoji"],
+            "repeat": repeat,
+            "weekdays": weekdays,
+            "start_date": fields["start_date"],
+            "time_of_day": fields.get("time_of_day"),
+            "assignee_id": None if rotation else self.known_member(fields.get("assignee_id")),
+            "rotation": rotation,
+            "stars": fields["stars"],
+            "created_by": old["created_by"] if old else self.known_member(by),
+            "created_at": old["created_at"] if old else _now(),
+        }
+        return self._upsert("chores", chore["id"], chore)
+
+    @callback
+    def async_delete_chore(self, chore_id: str) -> None:
+        """Earned stars stay: the completions keep their stars, only the chore goes."""
+        self._chore(chore_id)
+        self._delete("chores", chore_id)
+
+    @callback
+    def async_set_done(self, chore_id: str, due_date: str, done: bool, by: str | None = None) -> dict[str, Any] | None:
+        chore = self._chore(chore_id)
+        date.fromisoformat(due_date)
+        key = f"{chore_id}|{due_date}"
+        if not done:
+            self._delete("completions", key)
+            return None
+        if key in self.completions:
+            return self.completions[key]
+        # Whose turn it was gets the stars; for "anyone" chores, whoever ticks it off
+        assignee = assignee_for(chore, due_date, set(self.members))
+        completion = {
+            "key": key,
+            "chore_id": chore_id,
+            "due_date": due_date,
+            "completed_by": assignee or self.known_member(by),
+            "completed_at": _now(),
+            # A completion keeps what it was worth back then
+            "stars": chore["stars"],
+        }
+        return self._upsert("completions", key, completion)
+
+    def balance(self, member_id: str) -> int:
+        """Stars saved up: earned minus redeemed rewards."""
+        earned = self.family.get("star_carry", {}).get(member_id, 0) + sum(
+            c["stars"] for c in self.completions.values() if c.get("completed_by") == member_id
+        )
+        spent = sum(r["cost"] for r in self.rewards.values() if r["member_id"] == member_id and r.get("redeemed_at"))
+        return earned - spent
+
+    def _reward(self, reward_id: str) -> dict[str, Any]:
+        reward = self.rewards.get(reward_id)
+        if reward is None:
+            raise PlannerError("not_found", "Belohnung nicht gefunden")
+        return reward
+
+    @callback
+    def async_save_reward(self, fields: dict[str, Any]) -> dict[str, Any]:
+        old = self.rewards.get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Belohnung nicht gefunden")
+        if old and old.get("redeemed_at"):
+            raise PlannerError("invalid", "Eingelöste Belohnungen bleiben, wie sie sind")
+        if old is None and len(self.rewards) >= MAX_REWARDS:
+            raise PlannerError("too_many", "Zu viele Belohnungen")
+        if fields["member_id"] not in self.members:
+            raise PlannerError("not_found", "Profil nicht gefunden")
+        reward = {
+            "id": old["id"] if old else _new_id(),
+            "title": fields["title"].strip(),
+            "emoji": fields["emoji"],
+            "member_id": fields["member_id"],
+            "cost": fields["cost"],
+            "redeemed_at": None,
+            "redeemed_by": None,
+            "created_at": old["created_at"] if old else _now(),
+        }
+        return self._upsert("rewards", reward["id"], reward)
+
+    @callback
+    def async_delete_reward(self, reward_id: str) -> None:
+        reward = self._reward(reward_id)
+        if reward.get("redeemed_at"):
+            raise PlannerError("invalid", "Eingelöste Belohnungen bleiben in der Liste")
+        self._delete("rewards", reward_id)
+
+    @callback
+    def async_redeem_reward(self, reward_id: str, by: str | None = None) -> dict[str, Any]:
+        reward = self._reward(reward_id)
+        if reward.get("redeemed_at"):
+            raise PlannerError("invalid", "Schon eingelöst")
+        if self.balance(reward["member_id"]) < reward["cost"]:
+            raise PlannerError("not_enough", "Noch nicht genug Sterne")
+        return self._upsert(
+            "rewards", reward_id, {**reward, "redeemed_at": _now(), "redeemed_by": self.known_member(by)}
+        )
+
+    # ─── Lunchboxes (Kita-Boxen) ───────────────────────────────────────────
+
+    @callback
+    def async_import_lunchboxes(self, plans: list[dict[str, Any]], notes: str) -> None:
+        """Replaces all plans at once (an Excel import)."""
+        items = [i for p in plans for i in p["items"]]
+        if len(plans) > MAX_LUNCHBOX_PLANS or len(items) > MAX_LUNCHBOX_ITEMS:
+            raise PlannerError("too_many", "Der Plan ist zu groß")
+        for key in list(self.data["lunchbox_items"]):
+            self._delete("lunchbox_items", key)
+        for key in list(self.data["lunchbox_plans"]):
+            self._delete("lunchbox_plans", key)
+        for p in plans:
+            plan_id = _new_id()
+            self._upsert(
+                "lunchbox_plans",
+                plan_id,
+                {
+                    "id": plan_id,
+                    "name": p["name"].strip(),
+                    "from_month": p.get("from_month"),
+                    "to_month": p.get("to_month"),
+                    "cycle_weeks": p["cycle_weeks"],
+                    "cycle_start": p["cycle_start"],
+                    "notes": (p.get("notes") or "").strip() or None,
+                    "created_at": _now(),
+                },
+            )
+            for i in p["items"]:
+                item_id = _new_id()
+                self._upsert(
+                    "lunchbox_items",
+                    item_id,
+                    {
+                        "id": item_id,
+                        "plan_id": plan_id,
+                        "week": i["week"],
+                        "weekday": i["weekday"],
+                        "box": i["box"].strip(),
+                        "box_order": i["box_order"],
+                        "member_id": self.known_member(i.get("member_id")),
+                        "items": [x.strip() for x in i["items"] if x.strip()],
+                    },
+                )
+        self.family = {**self.family, "lunchbox_notes": notes.strip()}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_save_lunchbox_cell(self, fields: dict[str, Any]) -> dict[str, Any] | None:
+        """What goes into one box for one child on one day of the rhythm; no lines = empty."""
+        items = [x.strip() for x in fields["items"] if x.strip()]
+        old = self.data["lunchbox_items"].get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Feld nicht gefunden")
+        if old:
+            if not items:
+                self._delete("lunchbox_items", old["id"])
+                return None
+            return self._upsert("lunchbox_items", old["id"], {**old, "items": items})
+        if fields["plan_id"] not in self.data["lunchbox_plans"]:
+            raise PlannerError("not_found", "Plan nicht gefunden")
+        if not items:
+            return None
+        if len(self.data["lunchbox_items"]) >= MAX_LUNCHBOX_ITEMS:
+            raise PlannerError("too_many", "Der Plan ist zu groß")
+        item = {
+            "id": _new_id(),
+            "plan_id": fields["plan_id"],
+            "week": fields["week"],
+            "weekday": fields["weekday"],
+            "box": fields["box"].strip(),
+            "box_order": fields["box_order"],
+            "member_id": self.known_member(fields.get("member_id")),
+            "items": items,
+        }
+        return self._upsert("lunchbox_items", item["id"], item)
+
+    @callback
+    def async_set_lunchbox_cycle(self, cycle_start: str) -> None:
+        """"This week is week N": the rhythm of all plans moves together."""
+        date.fromisoformat(cycle_start)
+        for plan in list(self.data["lunchbox_plans"].values()):
+            self._upsert("lunchbox_plans", plan["id"], {**plan, "cycle_start": cycle_start})

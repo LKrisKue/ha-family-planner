@@ -12,6 +12,8 @@ export {
   mdiClose,
   mdiContentCopy,
   mdiDelete,
+  mdiFileExcel,
+  mdiFoodApple,
   mdiHeart,
   mdiHeartOutline,
   mdiHome,

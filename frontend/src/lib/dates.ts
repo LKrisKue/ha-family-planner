@@ -47,3 +47,13 @@ export function fromInputs(date: string, time: string): Date {
   d.setHours(h, m, 0, 0);
   return d;
 }
+
+/** ISO weekday: Monday 1 … Sunday 7 */
+export const isoWeekday = (d: Date): number => d.getDay() || 7;
+
+/** Whole days from a to b (DST-safe) */
+export function daysBetween(a: Date, b: Date): number {
+  const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+  const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+  return Math.round((ub - ua) / 86400000);
+}

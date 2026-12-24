@@ -104,6 +104,69 @@ export interface CalendarSetting {
 export interface Family {
   name: string;
   calendars: CalendarSetting[];
+  /** Stars of completions older than the kept history, per member */
+  star_carry?: Record<string, number>;
+  lunchbox_notes?: string;
+}
+
+export type ChoreRepeat = "none" | "daily" | "weekly" | "monthly";
+export type TimeOfDay = "morning" | "midday" | "evening";
+
+export interface Chore {
+  id: string;
+  title: string;
+  emoji: string;
+  repeat: ChoreRepeat;
+  weekdays: number[];
+  start_date: string;
+  time_of_day: TimeOfDay | null;
+  assignee_id: string | null;
+  rotation: string[];
+  stars: number;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface Completion {
+  key: string;
+  chore_id: string;
+  due_date: string;
+  completed_by: string | null;
+  completed_at: string;
+  stars: number;
+}
+
+export interface Reward {
+  id: string;
+  title: string;
+  emoji: string;
+  member_id: string;
+  cost: number;
+  redeemed_at: string | null;
+  redeemed_by: string | null;
+  created_at: string;
+}
+
+export interface LunchboxPlan {
+  id: string;
+  name: string;
+  from_month: number | null;
+  to_month: number | null;
+  cycle_weeks: number;
+  cycle_start: string;
+  notes: string | null;
+  created_at: string;
+}
+
+export interface LunchboxItem {
+  id: string;
+  plan_id: string;
+  week: number;
+  weekday: number;
+  box: string;
+  box_order: number;
+  member_id: string | null;
+  items: string[];
 }
 
 /** An own event as stored by the backend (a whole series) */
@@ -129,6 +192,11 @@ export interface Snapshot {
   events: FamilyEvent[];
   recipes: Recipe[];
   meal_plan: PlanEntry[];
+  chores: Chore[];
+  completions: Completion[];
+  rewards: Reward[];
+  lunchbox_plans: LunchboxPlan[];
+  lunchbox_items: LunchboxItem[];
   /** Entity id of the planner's own calendar */
   own_calendar?: string | null;
 }
@@ -141,13 +209,26 @@ export interface Session {
   can_manage: boolean;
 }
 
-export type Collection = "members" | "shopping_items" | "shopping_suggestions" | "events" | "recipes" | "meal_plan";
+export type Collection =
+  | "members"
+  | "shopping_items"
+  | "shopping_suggestions"
+  | "events"
+  | "recipes"
+  | "meal_plan"
+  | "chores"
+  | "completions"
+  | "rewards"
+  | "lunchbox_plans"
+  | "lunchbox_items";
+
+export type CollectionItem = Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry | Chore | Completion | Reward | LunchboxPlan | LunchboxItem;
 
 export type PlannerEvent =
   | { type: "snapshot"; data: Snapshot; session: Session }
   | { type: "session"; session: Session }
   | { type: "change"; collection: "family"; op: "replace"; item: Family }
-  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry }
+  | { type: "change"; collection: Collection; op: "upsert"; key: string; item: CollectionItem }
   | { type: "change"; collection: Collection; op: "delete"; key: string };
 
 export interface HaUser {

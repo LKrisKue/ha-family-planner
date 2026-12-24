@@ -26,9 +26,6 @@ const TAB_ICONS: Record<(typeof TABS)[number], string> = {
   chores: mdiBroom,
 };
 
-/** Areas that are not ported yet; plural decides the German verb */
-const SOON_PLURAL: Partial<Record<Tab, boolean>> = { chores: true };
-
 const WIDE = 900;
 
 /**
@@ -250,19 +247,14 @@ export class FamilyPlannerPanel extends LitElement {
       return html`<fp-today-view
         .store=${props.store}
         .t=${props.t}
-        @navigate=${(e: CustomEvent<string>) => this.go(e.detail === "kalender" ? "calendar" : e.detail === "essen" ? "meals" : "shopping")}
+        @navigate=${(e: CustomEvent<string>) => this.go(TABS.find((id) => TAB_PATHS[id] === e.detail) ?? "today")}
       ></fp-today-view>`;
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
     if (tab === "meals") return html`<fp-meals-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-meals-view>`;
     if (tab === "calendar") return html`<fp-calendar-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-calendar-view>`;
     if (tab === "family")
       return html`<fp-family-view .store=${props.store} .t=${props.t} @switch-profile=${() => (this.switcherOpen = true)}></fp-family-view>`;
-    const plural = SOON_PLURAL[tab] ?? false;
-    return html`<div class="placeholder">
-      <span class="placeholder__icon tile--${tab}" aria-hidden="true">${icon(TAB_ICONS[tab as (typeof TABS)[number]])}</span>
-      <h2>${this.t("soon.title")}</h2>
-      <p>${this.t(plural ? "soon.text" : "soon.text_one", { area: this.t(`tab.${tab}`) })}</p>
-    </div>`;
+    return html`<fp-chores-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-chores-view>`;
   }
 
   private switcher() {
@@ -361,7 +353,7 @@ export class FamilyPlannerPanel extends LitElement {
           ${active ? html`<fp-avatar .member=${active} size="s" ?active=${this.tab === "family"}></fp-avatar>` : nothing}
         </button>
       </div>
-      <main class="content ${["calendar", "today", "meals"].includes(this.tab) ? "content--wide" : ""}">${this.view()}</main>
+      <main class="content ${["calendar", "today", "meals", "chores"].includes(this.tab) ? "content--wide" : ""}">${this.view()}</main>
       ${this.wide ? nothing : html`<nav class="tabbar" aria-label=${t("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
       ${this.switcher()}
     `;

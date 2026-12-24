@@ -102,7 +102,7 @@ async def test_last_adult_stays(hass, entry, hass_ws_client, hass_admin_user) ->
 
 
 async def test_todo_entity_assist_style(hass, entry) -> None:
-    entity_id = next(s.entity_id for s in hass.states.async_all("todo"))
+    entity_id = "todo.familie_test_shopping_list"
     await hass.services.async_call("todo", "add_item", {"item": "3 Bananen"}, target={"entity_id": entity_id}, blocking=True)
     await hass.services.async_call("todo", "add_item", {"item": "Zahnpasta"}, target={"entity_id": entity_id}, blocking=True)
     await hass.async_block_till_done()

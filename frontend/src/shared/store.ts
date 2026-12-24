@@ -1,8 +1,15 @@
 import type { ReactiveElement } from "lit";
+import { balanceOf } from "../lib/chores.ts";
 import { toOccurrence, type HaCalendarEvent, type Occurrence } from "../lib/events.ts";
 import type {
   CalendarSetting,
+  Chore,
   Collection,
+  CollectionItem,
+  Completion,
+  LunchboxItem,
+  LunchboxPlan,
+  Reward,
   Family,
   FamilyEvent,
   ImportedRecipe,
@@ -42,7 +49,7 @@ export const errorText = (e: unknown, fallback: string): string => {
   return fallback;
 };
 
-type Item = Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry;
+type Item = CollectionItem;
 
 /** Events of all shown calendars for one time window */
 export interface CalendarWindow {
@@ -455,5 +462,113 @@ export class PlannerStore {
   async copyWeek(fromMonday: string, toMonday: string): Promise<number> {
     const result = await this.call<{ copied: number }>("plan/copy_week", { from_monday: fromMonday, to_monday: toMonday, by: this.active?.id ?? null });
     return result?.copied ?? 0;
+  }
+
+  // ─── Chores and rewards ──────────────────────────────────────────────────
+
+  get chores(): Chore[] {
+    return this.data?.chores ?? [];
+  }
+
+  get completions(): Completion[] {
+    return this.data?.completions ?? [];
+  }
+
+  get rewards(): Reward[] {
+    return this.data?.rewards ?? [];
+  }
+
+  chore(id: string | null | undefined): Chore | undefined {
+    return id ? this.chores.find((c) => c.id === id) : undefined;
+  }
+
+  balance(memberId: string): number {
+    return balanceOf(memberId, this.data?.family.star_carry ?? {}, this.completions, this.rewards);
+  }
+
+  saveChore(fields: Omit<Chore, "id" | "created_by" | "created_at"> & { id?: string }): Promise<Chore | undefined> {
+    const { id, ...rest } = fields;
+    return this.call<Chore>("chore/save", { ...rest, ...(id ? { chore_id: id } : {}), by: this.active?.id ?? null });
+  }
+
+  deleteChore(id: string): Promise<unknown> {
+    return this.call("chore/delete", { chore_id: id });
+  }
+
+  /** Ticking off is applied at once; the stars go to whose turn it was (else to who ticks it off). */
+  setDone(chore: Chore, dueDate: string, done: boolean, assigneeId: string | null): Promise<unknown> {
+    const key = `${chore.id}|${dueDate}`;
+    const before = this.completions.find((c) => c.key === key);
+    const by = this.active?.id ?? null;
+    if (done) {
+      const item: Completion = {
+        key,
+        chore_id: chore.id,
+        due_date: dueDate,
+        completed_by: assigneeId ?? by,
+        completed_at: new Date().toISOString(),
+        stars: chore.stars,
+      };
+      this.handle({ type: "change", collection: "completions", op: "upsert", key, item });
+    } else {
+      this.handle({ type: "change", collection: "completions", op: "delete", key });
+    }
+    return this.call("chore/done", { chore_id: chore.id, due_date: dueDate, done, by }).catch(() => {
+      this.handle(
+        before
+          ? { type: "change", collection: "completions", op: "upsert", key, item: before }
+          : { type: "change", collection: "completions", op: "delete", key }
+      );
+    });
+  }
+
+  saveReward(fields: Pick<Reward, "title" | "emoji" | "member_id" | "cost"> & { id?: string }): Promise<Reward | undefined> {
+    const { id, ...rest } = fields;
+    return this.call<Reward>("reward/save", { ...rest, ...(id ? { reward_id: id } : {}) });
+  }
+
+  deleteReward(id: string): Promise<unknown> {
+    return this.call("reward/delete", { reward_id: id });
+  }
+
+  redeemReward(id: string): Promise<unknown> {
+    return this.call("reward/redeem", { reward_id: id, by: this.active?.id ?? null });
+  }
+
+  // ─── Lunchboxes ──────────────────────────────────────────────────────────
+
+  get lunchboxPlans(): LunchboxPlan[] {
+    return this.data?.lunchbox_plans ?? [];
+  }
+
+  get lunchboxItems(): LunchboxItem[] {
+    return this.data?.lunchbox_items ?? [];
+  }
+
+  importLunchboxes(
+    plans: {
+      name: string;
+      from_month: number | null;
+      to_month: number | null;
+      cycle_weeks: number;
+      cycle_start: string;
+      notes: string | null;
+      items: { week: number; weekday: number; box: string; box_order: number; member_id: string | null; items: string[] }[];
+    }[],
+    notes: string
+  ): Promise<unknown> {
+    return this.call("lunchbox/import", { plans, notes });
+  }
+
+  saveLunchboxCell(
+    target: { id: string } | { plan_id: string; week: number; weekday: number; box: string; box_order: number; member_id: string | null },
+    items: string[]
+  ): Promise<unknown> {
+    const { id, ...rest } = target as { id?: string } & Record<string, unknown>;
+    return this.call("lunchbox/cell", id ? { item_id: id, items } : { ...rest, items });
+  }
+
+  setLunchboxCycle(cycleStart: string): Promise<unknown> {
+    return this.call("lunchbox/cycle", { cycle_start: cycleStart });
   }
 }

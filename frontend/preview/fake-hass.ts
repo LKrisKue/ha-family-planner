@@ -3,7 +3,9 @@
 import { mergeQuantities, parseShoppingInput } from "../src/lib/quantity.ts";
 import { addDays, isoDate, localIso, startOfDay } from "../src/lib/dates.ts";
 import { ingredientsFromText } from "../src/lib/meals.ts";
-import type { FamilyEvent, Member, PlanEntry, Recipe, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
+import { assigneeFor } from "../src/lib/chores.ts";
+import { cycleStartFor } from "../src/lib/lunchbox.ts";
+import type { Chore, Completion, FamilyEvent, LunchboxItem, Member, PlanEntry, Recipe, Reward, ShoppingItem, Snapshot, Suggestion } from "../src/shared/types.ts";
 
 const params = new URLSearchParams(location.search);
 const now = () => new Date().toISOString();
@@ -38,8 +40,52 @@ const plan = (days: number, slot: "lunch" | "dinner", r: Recipe | string, servin
   id: id(), date: isoDate(addDays(today, days)), slot, recipe_id: typeof r === "string" ? null : r.id, title: typeof r === "string" ? r : r.title,
   servings: typeof r === "string" ? null : servings ?? r.servings, created_by: "m1", created_at: now(),
 });
+const chore = (title: string, emoji: string, extra: Partial<Chore>): Chore => ({
+  id: id(), title, emoji, repeat: "daily", weekdays: [], start_date: isoDate(addDays(today, -20)), time_of_day: null,
+  assignee_id: null, rotation: [], stars: 1, created_by: "m1", created_at: now(), ...extra,
+});
+const chores = fresh ? [] : [
+  chore("Zähne putzen", "🦷", { assignee_id: "m3", time_of_day: "morning" }),
+  chore("Zähne putzen", "🦷", { assignee_id: "m4", time_of_day: "morning" }),
+  chore("Tisch decken", "🍽️", { rotation: ["m3", "m4"], time_of_day: "evening", stars: 2 }),
+  chore("Zimmer aufräumen", "🧸", { assignee_id: "m3", repeat: "weekly", weekdays: [1, 2, 3, 4, 5, 6, 7], stars: 3 }),
+  chore("Blumen gießen", "🪴", { assignee_id: "m4", repeat: "weekly", weekdays: [1, 4] }),
+  chore("Müll rausbringen", "🗑️", { assignee_id: "m1", repeat: "weekly", weekdays: [1, 2, 3, 4, 5, 6, 7], time_of_day: "evening", stars: 2 }),
+  chore("Wäsche zusammenlegen", "🧺", { stars: 2 }),
+  chore("Katze füttern", "🐈", { assignee_id: "m2", time_of_day: "morning" }),
+];
+const done = (c: Chore, days: number, by: string): Completion => {
+  const due = isoDate(addDays(today, days));
+  return { key: `${c.id}|${due}`, chore_id: c.id, due_date: due, completed_by: by, completed_at: now(), stars: c.stars };
+};
+const completions = fresh ? [] : [
+  done(chores[0], 0, "m3"), done(chores[1], 0, "m4"), done(chores[3], -1, "m3"), done(chores[3], -2, "m3"),
+  done(chores[2], -1, assigneeFor(chores[2], isoDate(addDays(today, -1)), new Set(["m3", "m4"])) ?? "m3"), done(chores[6], -1, "m4"),
+];
+const reward = (title: string, emoji: string, member_id: string, cost: number, redeemed_at: string | null = null): Reward => ({
+  id: id(), title, emoji, member_id, cost, redeemed_at, redeemed_by: redeemed_at ? "m1" : null, created_at: now(),
+});
+const rewards = fresh ? [] : [reward("Kinoabend", "🎬", "m3", 40), reward("Eis essen", "🍦", "m4", 10), reward("Spielplatz-Ausflug", "🛝", "m4", 15, ago(3000))];
+const box = (week: number, weekday: number, boxName: string, order: number, member: string | null, items: string[]): LunchboxItem => ({
+  id: id(), plan_id: "p1", week, weekday, box: boxName, box_order: order, member_id: member, items,
+});
+const boxItems: LunchboxItem[] = [];
+if (!fresh) {
+  const breakfast = [["½ Brot mit Käse", "Apfelspalten"], ["Müsli (Haferflocken + Cornflakes)"], ["Toast mit Frischkäse", "Mandarine ★"], ["Brezel", "Gurke"], ["Brot mit Wurst", "Birne"]];
+  const fruit = [["Bananenstücke"], ["Kohlrabi-Sticks"], ["Trauben"], ["Apfelspalten"], ["Paprika-Streifen ★"]];
+  for (const week of [1, 2]) for (let d = 1; d <= 5; d++) {
+    const b = breakfast[(d + week) % 5];
+    boxItems.push(box(week, d, "Frühstück", 0, "m3", b), box(week, d, "Frühstück", 0, "m4", d === 3 ? ["Joghurt", "Mandarine ★"] : b));
+    boxItems.push(box(week, d, "Obstpause", 1, null, fruit[(d + week * 2) % 5]));
+  }
+}
 const data: Snapshot = {
   recipes,
+  chores,
+  completions,
+  rewards,
+  lunchbox_plans: fresh ? [] : [{ id: "p1", name: "Herbst/Winter", from_month: 10, to_month: 4, cycle_weeks: 2, cycle_start: cycleStartFor(new Date(), 1), notes: "Brotdosen abends packen", created_at: now() }],
+  lunchbox_items: boxItems,
   meal_plan: fresh ? [] : [
     plan(0, "dinner", recipes[1], 4), plan(1, "dinner", recipes[0], 4), plan(2, "lunch", "Reste"), plan(3, "dinner", recipes[2], 6), plan(-7, "dinner", recipes[3]), plan(-6, "dinner", "Pizza"),
   ],
@@ -51,6 +97,8 @@ const data: Snapshot = {
   ],
   family: {
     name: "Familie Berger",
+    star_carry: fresh ? {} : { m3: 12, m4: 4 },
+    lunchbox_notes: fresh ? "" : "Packregeln\nNüsse – bitte keine ganzen Nüsse\nTrinken – nur Wasser oder ungesüßter Tee",
     calendars: params.has("nocal") ? [] : [
       { entity_id: "calendar.cloud_familie", member_id: null, holidays: false },
       { entity_id: "calendar.cloud_paul", member_id: "m4", holidays: false },
@@ -109,14 +157,53 @@ function add(name: string, quantity: string | null, category: string | null, mod
 }
 
 type Msg = Record<string, any>;
-const upsertAny = (collection: "recipes" | "meal_plan", row: { id: string }) => {
+const upsertAny = (collection: "recipes" | "meal_plan" | "chores" | "rewards" | "lunchbox_items" | "lunchbox_plans", row: { id: string }) => {
   const list = data[collection] as { id: string }[];
   const i = list.findIndex((r) => r.id === row.id);
   if (i === -1) list.push(row); else list[i] = row;
   emit(collection, "upsert", row.id, row);
   return row;
 };
+const memberIds = () => new Set(data.members.map((m) => m.id));
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "chore/save": (m) => {
+    const old = data.chores.find((c) => c.id === m.chore_id);
+    const { type: _t, chore_id: _c, by: _b, id: _i, ...fields } = m;
+    return upsertAny("chores", { ...(old ?? chore(m.title, m.emoji, {})), ...fields });
+  },
+  "chore/delete": (m) => { data.chores = data.chores.filter((c) => c.id !== m.chore_id); emit("chores", "delete", m.chore_id); },
+  "chore/done": (m) => {
+    const key = `${m.chore_id}|${m.due_date}`;
+    data.completions = data.completions.filter((c) => c.key !== key);
+    if (!m.done) { emit("completions", "delete", key); return null; }
+    const c = data.chores.find((x) => x.id === m.chore_id)!;
+    const row: Completion = { key, chore_id: c.id, due_date: m.due_date, completed_by: assigneeFor(c, m.due_date, memberIds()) ?? m.by, completed_at: now(), stars: c.stars };
+    data.completions.push(row);
+    emit("completions", "upsert", key, row);
+    return row;
+  },
+  "reward/save": (m) => {
+    const old = data.rewards.find((r) => r.id === m.reward_id);
+    return upsertAny("rewards", { ...(old ?? reward(m.title, m.emoji, m.member_id, m.cost)), title: m.title, emoji: m.emoji, member_id: m.member_id, cost: m.cost });
+  },
+  "reward/delete": (m) => { data.rewards = data.rewards.filter((r) => r.id !== m.reward_id); emit("rewards", "delete", m.reward_id); },
+  "reward/redeem": (m) => upsertAny("rewards", { ...data.rewards.find((r) => r.id === m.reward_id)!, redeemed_at: now(), redeemed_by: m.by }),
+  "lunchbox/cell": (m) => {
+    const old = data.lunchbox_items.find((i) => i.id === m.item_id)!;
+    if (!m.items.length) { data.lunchbox_items = data.lunchbox_items.filter((i) => i.id !== old.id); emit("lunchbox_items", "delete", old.id); return null; }
+    return upsertAny("lunchbox_items", { ...old, items: m.items });
+  },
+  "lunchbox/cycle": (m) => data.lunchbox_plans.forEach((p) => upsertAny("lunchbox_plans", { ...p, cycle_start: m.cycle_start })),
+  "lunchbox/import": (m) => {
+    data.lunchbox_plans = []; data.lunchbox_items = [];
+    for (const p of m.plans) {
+      const planId = id();
+      data.lunchbox_plans.push({ id: planId, name: p.name, from_month: p.from_month, to_month: p.to_month, cycle_weeks: p.cycle_weeks, cycle_start: p.cycle_start, notes: p.notes, created_at: now() });
+      for (const i of p.items) data.lunchbox_items.push({ id: id(), plan_id: planId, ...i });
+    }
+    data.family = { ...data.family, lunchbox_notes: m.notes };
+    setTimeout(() => listener?.({ type: "snapshot", data: structuredClone(data), session: session() }), 30);
+  },
   "recipe/save": (m) => {
     const old = data.recipes.find((r) => r.id === m.recipe_id);
     return upsertAny("recipes", { ...(old ?? recipe(m.title, m.emoji, m.servings, "")), title: m.title, emoji: m.emoji, servings: m.servings, prep_minutes: m.prep_minutes, ingredients: m.ingredients, instructions: m.instructions, source_url: m.source_url });

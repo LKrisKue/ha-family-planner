@@ -12,9 +12,10 @@ Design, hell, dunkel oder eigenes Theme.
 | Familie | fertig – Profile mit Tier und Farbe, Erwachsene mit Home-Assistant-Benutzer, Kinder ohne, Profilwechsel |
 | Einkauf | fertig – live auf allen Geräten, Mengen („2 l Milch“), Kategorien in Laufrichtung, Vorschläge lernen, „Im Wagen“, teilen |
 | Kalender | fertig – eure Home-Assistant-Kalender (iCloud, Google, Feiertage …) in Liste, Woche und Monat, Personen zugeordnet, eigene Familientermine mit Wiederholung |
-| Heute | fertig – Begrüßung, Uhr, Wetter (erste Wetter-Entität, z. B. DWD), Termine von heute (abends auch morgen), offene Einkäufe, Profilwechsel mit einem Tipp |
+| Heute | fertig – Begrüßung, Uhr, Wetter (erste Wetter-Entität, z. B. DWD), Termine von heute (abends auch morgen), Essen, Aufgaben zum Abhaken, Kita-Boxen für den nächsten Packtag, offene Einkäufe, Profilwechsel mit einem Tipp |
 | Essen | fertig – Rezepte mit Zutaten (Portionen umrechnen), Import per Link, Lieblinge, Wochenplan Mittag/Abend, „Was fehlt noch“, Zutaten der Woche auf die Einkaufsliste, letzte Woche übernehmen |
-| Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
+| Kita-Boxen | fertig – Excel-Plan importieren, Wochenrhythmus, Sommer/Winter-Plan, „neu“-Markierung, Feiertagshinweis, Einkauf für nächste Woche |
+| Aufgaben | fertig – einmalig, täglich, wöchentlich, monatlich; eine Person, reihum oder wer Zeit hat; Sterne und Belohnungen; Tafel mit einer Spalte pro Person auf breiten Bildschirmen |
 
 ## Installation
 
@@ -64,6 +65,27 @@ Design, hell, dunkel oder eigenes Theme.
 - **Sensor „<Familie> Essen heute“** (z. B. `sensor.familie_berger_essen_heute`): Zustand ist das Abendessen
   (sonst das Mittagessen), Attribute `lunch`, `dinner`, `tomorrow_lunch`, `tomorrow_dinner` – etwa für eine
   Ansage am Morgen oder eine Dashboard-Karte.
+
+## Aufgaben und Belohnungen
+
+- Erwachsene legen Aufgaben an: wer (eine Person, **abwechselnd** in fester Reihenfolge oder **wer Zeit hat**),
+  wie oft, an welchen Tagen, wann am Tag und wie viele Sterne es gibt.
+- **Abhaken dürfen alle**, auch Kinder am Wandtablet. Die Sterne bekommt, wer dran war; bei „wer Zeit hat“
+  das Profil, das gerade vorne ist. Eine einmalige Aufgabe bleibt auf der Liste, bis sie erledigt ist.
+- Auf breiten Bildschirmen (Wandtablet quer) wird „Heute“ zur **Tafel** mit einer Spalte pro Person.
+- **Belohnungen**: pro Kind ein Ziel mit Sternpreis und Fortschrittsbalken. Einlösen dürfen nur Erwachsene;
+  Home Assistant prüft, ob genug Sterne gespart sind. Gelöschte Aufgaben nehmen verdiente Sterne nicht mit.
+- **To-do-Entität „<Familie> Aufgaben heute“** (z. B. `todo.familie_berger_aufgaben_heute`): die Aufgaben des
+  Tages mit Namen, wer dran ist – zum Abhaken aus einer Karte oder per Sprache.
+
+## Kita-Boxen
+
+Unter **Essen → Kita-Boxen** einen Plan als Excel-Datei (.xlsx) importieren. Erkannt wird pro Blatt eine
+Titelzeile, dann Blöcke „Woche 1“, „Woche 2“ … mit einer Kopfzeile *Box, Kind, Montag … Freitag*; Zellen mit
+mehreren Zeilen werden zu mehreren Dingen, ein ★ markiert etwas Neues. Monatsnamen in den Zeilen unter dem Titel
+(„Oktober bis April“) machen daraus einen Saisonplan; Blätter ohne Wochen werden zu Packregeln und Tipps.
+Die Datei wird im Browser gelesen und verlässt das Gerät nicht – an Home Assistant geht nur der erkannte Plan.
+Beim Import ordnet ihr die Kinder den Profilen zu und sagt, welche Woche gerade ist.
 
 ## Einkaufsliste in Home Assistant
 
