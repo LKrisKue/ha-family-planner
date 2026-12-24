@@ -1,0 +1,39 @@
+"""Constants of the family planner."""
+
+from __future__ import annotations
+
+DOMAIN = "family_planner"
+VERSION = "0.1.0"
+
+STORAGE_VERSION = 1
+
+# Sidebar panel and static files
+PANEL_PATH = "familie"
+STATIC_URL = f"/{DOMAIN}_static"
+PANEL_URL = f"{STATIC_URL}/family-planner-panel.js"
+
+# Member settings
+ROLES = ("adult", "child")
+COLORS = ("sun", "tangerine", "raspberry", "lilac", "sky", "mint", "kiwi", "sand")
+
+# Shopping categories in the walking order of a typical German supermarket
+CATEGORIES = (
+    "produce",
+    "bakery",
+    "dairy",
+    "meat_fish",
+    "pantry",
+    "frozen",
+    "sweets",
+    "drinks",
+    "toiletries",
+    "household",
+    "other",
+)
+
+# Limits that keep the stored data small and the UI sane
+MAX_NAME = 80
+MAX_QUANTITY = 30
+MAX_MEMBER_NAME = 40
+MAX_SHOPPING_ITEMS = 500
+MAX_SUGGESTIONS = 300

@@ -1,0 +1,66 @@
+# Familienplaner für Home Assistant
+
+Einkauf, Essen, Aufgaben und Kalender der Familie – lokal in Home Assistant, mit eigenem Menüpunkt
+**„Familie“** in der Seitenleiste. Gedacht für Eltern am Handy und Kinder am Wandtablet: große Flächen,
+Tiere statt Namenslisten, ruhiges Design.
+
+## Stand
+
+| Bereich | Stand |
+|---|---|
+| Familie | fertig – Profile mit Tier und Farbe, Erwachsene mit Home-Assistant-Benutzer, Kinder ohne, Profilwechsel |
+| Einkauf | fertig – live auf allen Geräten, Mengen („2 l Milch“), Kategorien in Laufrichtung, Vorschläge lernen, „Im Wagen“, teilen |
+| Essen, Aufgaben, Kalender, Kita-Boxen | ziehen nach und nach aus der Web-App um |
+
+## Installation
+
+1. **Einstellungen → Marketplace** → ⋮ → **Eigene Repositories** →
+   `https://github.com/LKrisKue/ha-family-planner` eintragen, Typ **Integration** → herunterladen.
+2. Home Assistant **neu starten**.
+3. **Einstellungen → Geräte & Dienste → Integration hinzufügen → Familienplaner**, Namen der Familie eingeben.
+4. In der Seitenleiste **Familie** öffnen. Wer zuerst kommt, legt sein eigenes Profil an (wird Erwachsener
+   und mit dem eigenen Benutzer verknüpft). Danach unter dem eigenen Tier oben rechts weitere Profile anlegen.
+
+## Wer darf was
+
+- **Alle**, die in Home Assistant angemeldet sind, dürfen die Einkaufsliste benutzen.
+- **Familie verwalten** (Profile anlegen, ändern, löschen, Familie umbenennen) dürfen Erwachsene, deren Profil
+  mit ihrem Home-Assistant-Benutzer verknüpft ist, und Administratoren. Das prüft Home Assistant, nicht nur die
+  Oberfläche.
+- Das eigene Profil (Name, Tier, Farbe) darf jeder Erwachsene selbst ändern.
+- **Wandtablet**: eigener Home-Assistant-Benutzer ohne Administratorrechte und ohne verknüpftes Profil. Beim
+  ersten Öffnen fragt der Planer „Wer bist du?“; das Gerät merkt sich das Profil, Wechsel über
+  „Profil wechseln“. Mit einem Kinderprofil vorne sind die Verwaltungsknöpfe auch auf einem Elternkonto aus.
+
+## Einkaufsliste in Home Assistant
+
+Die Liste ist zugleich die To-do-Entität **„<Familie> Einkaufsliste“** (z. B.
+`todo.familie_berger_einkaufsliste`): sichtbar unter **To-do-Listen**, nutzbar in Karten und Automationen.
+
+- Neue Einträge über `todo.add_item` verhalten sich wie im Panel: „3 Bananen“ wird Bananen mit Menge 3 und
+  landet bei Obst & Gemüse; steht der Artikel schon offen auf der Liste, wird nur die Menge angepasst; liegt er
+  „im Wagen“, kommt er zurück.
+- **Assist**: Damit „Setz Milch auf die Einkaufsliste“ diese Liste trifft, der Entität unter
+  **Einstellungen → Sprachassistenten → Entitäten freigeben** den Alias **Einkaufsliste** geben. Nutzt ihr
+  die eingebaute Home-Assistant-Einkaufsliste nicht mehr, sie dort entfernen, damit es keine zwei gleichen
+  Namen gibt.
+
+## Daten
+
+Alles liegt in `.storage/family_planner.<id>` und ist damit in jeder Home-Assistant-Sicherung enthalten.
+Die Diagnose enthält nur Anzahlen, keine Namen. Wird die Integration gelöscht, werden die Daten mit gelöscht.
+
+## Entwicklung
+
+- `custom_components/family_planner` – Integration (Python): `store.py` hält und speichert die Daten und ist
+  die einzige Stelle, die schreibt; `websocket.py` ist die Schnittstelle des Panels mit den Rechten;
+  `logic/` enthält reine Logik ohne Home Assistant.
+- `frontend` – Panel in **Lit + TypeScript**. `npm run build` baut nach
+  `custom_components/family_planner/frontend/` (die gebauten Dateien gehören ins Repository, der Marketplace
+  lädt sie unverändert). `npm run check` = Typprüfung, Tests, Build.
+- `frontend/preview` – Panel ohne Home Assistant mit Beispieldaten: `node preview/build.mjs`, dann
+  `preview/dist` mit einem kleinen Webserver öffnen (`?tablet`, `?fresh`, `?dark`).
+- Mengen werden im Backend (Python) und im Panel (TypeScript) gleich gelesen und addiert; beide prüfen gegen
+  `tests/fixtures/quantity.json`.
+- Tests: `python -m pytest` (mit `pytest-homeassistant-custom-component`) und `npm test` in `frontend`.
+- Version in `manifest.json` und `const.py` erhöhen; die Pipeline legt das Release automatisch an.

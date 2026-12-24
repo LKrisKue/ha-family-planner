@@ -1,0 +1,28 @@
+{
+  "parse_shopping_input": [
+    ["2 l Milch", "Milch", "2 l"],
+    ["Mehl 200 g", "Mehl", "200 g"],
+    ["1/2 TL Salz", "Salz", "½ TL"],
+    ["3 Eier", "Eier", "3"],
+    ["Salz", "Salz", null],
+    ["½ Bund Petersilie", "Petersilie", "½ Bund"],
+    ["1,5 kg Kartoffeln", "Kartoffeln", "1 ½ kg"],
+    ["3x Joghurt", "Joghurt", "3x"],
+    ["2 Dosen Tomaten", "Tomaten", "2 Dosen"],
+    ["- 1 Dose Mais", "Mais", "1 Dose"],
+    ["2 Zehen Knoblauch", "Knoblauch", "2 Zehen"],
+    ["Bananen 6", "Bananen", "6"],
+    ["1 1/2 l Wasser", "Wasser", "1 ½ l"],
+    ["12,25 g Hefe", "Hefe", "12,3 g"],
+    ["1250 g Mehl", "Mehl", "1.250 g"]
+  ],
+  "merge_quantities": [
+    ["500 g", "750 g", "1 ¼ kg"],
+    ["2", "1 Bund", "2 + 1 Bund"],
+    ["1,5 l", "500 ml", "2 l"],
+    ["2 Dosen", "1 Dose", "3 Dosen"],
+    [null, "3", "3"],
+    ["4", null, "4"],
+    ["200 g", "300 g", "500 g"]
+  ]
+}

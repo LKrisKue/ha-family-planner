@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the family planner",
+        "description": "Members, shopping list and everything else are set up in the sidebar under „Familie“ afterwards.",
+        "data": { "name": "Name of the family" }
+      }
+    },
+    "error": { "invalid_name": "Please enter a name with at most 40 characters." },
+    "abort": { "single_instance_allowed": "The family planner is already set up." }
+  },
+  "entity": {
+    "todo": { "shopping_list": { "name": "Shopping list" } }
+  }
+}
