@@ -1,0 +1,229 @@
+import { css, html, nothing } from "lit";
+import { state } from "lit/decorators.js";
+import { colorHex } from "../lib/constants.ts";
+import { addDays, isoDate, startOfDay } from "../lib/dates.ts";
+import { isNow, onDay, sortOccurrences, timeLabel, type Occurrence } from "../lib/events.ts";
+import { categoryEmoji } from "../lib/shopping.ts";
+import { icon, mdiCalendarMonth, mdiCart, mdiChevronRight } from "../shared/icons.ts";
+import { base } from "../styles/base.ts";
+import { calendarStyles } from "../styles/calendar.ts";
+import { homeStyles } from "../styles/home.ts";
+import { StoreElement } from "./store-element.ts";
+
+const MAX_ITEMS = 10;
+
+/** Home Assistant's weather conditions → a picture a child understands */
+const WEATHER_EMOJI: Record<string, string> = {
+  "clear-night": "🌙",
+  cloudy: "☁️",
+  exceptional: "⚠️",
+  fog: "🌫️",
+  hail: "🧊",
+  lightning: "🌩️",
+  "lightning-rainy": "⛈️",
+  partlycloudy: "⛅",
+  pouring: "🌧️",
+  rainy: "🌦️",
+  snowy: "❄️",
+  "snowy-rainy": "🌨️",
+  sunny: "☀️",
+  windy: "💨",
+  "windy-variant": "💨",
+};
+
+interface ForecastDay {
+  datetime: string;
+  temperature?: number;
+  templow?: number;
+}
+
+function greetingKey(hour: number): string {
+  if (hour < 11) return "greeting.morning";
+  if (hour < 18) return "greeting.day";
+  return "greeting.evening";
+}
+
+/** Heute: the family's start page – also made to hang on the kitchen wall. */
+export class TodayView extends StoreElement {
+  @state() private now = new Date();
+  @state() private forecast?: ForecastDay[];
+  private timer?: number;
+  private unsubscribeForecast?: Promise<() => void>;
+  private forecastEntity?: string;
+
+  static styles = [
+    base,
+    calendarStyles,
+    homeStyles,
+    css`
+      :host { display: block; }
+    `,
+  ];
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.timer = window.setInterval(() => (this.now = new Date()), 30_000);
+  }
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    clearInterval(this.timer);
+    this.stopForecast();
+  }
+
+  /** The first weather entity of Home Assistant (e.g. the DWD integration) */
+  private get weatherEntity(): string | undefined {
+    const states = this.store.hass?.states ?? {};
+    return Object.keys(states).filter((id) => id.startsWith("weather.")).sort()[0];
+  }
+
+  private stopForecast(): void {
+    this.unsubscribeForecast?.then((stop) => stop()).catch(() => {});
+    this.unsubscribeForecast = undefined;
+    this.forecastEntity = undefined;
+  }
+
+  /** Daily forecast for today's low and high (Home Assistant pushes updates) */
+  private ensureForecast(entityId: string | undefined): void {
+    const hass = this.store.hass;
+    if (!hass || entityId === this.forecastEntity) return;
+    this.stopForecast();
+    if (!entityId) return;
+    this.forecastEntity = entityId;
+    this.unsubscribeForecast = hass.connection.subscribeMessage<{ forecast: ForecastDay[] }>(
+      (msg) => (this.forecast = msg.forecast),
+      { type: "weather/subscribe_forecast", entity_id: entityId, forecast_type: "daily" }
+    );
+    this.unsubscribeForecast.catch(() => (this.forecast = undefined));
+  }
+
+  protected willUpdate(): void {
+    // Today and tomorrow from all calendars
+    const today = startOfDay(this.now);
+    this.store.loadCalendar(today, addDays(today, 2));
+    this.ensureForecast(this.weatherEntity);
+  }
+
+  private go(path: "kalender" | "einkauf"): void {
+    this.dispatchEvent(new CustomEvent("navigate", { detail: path, bubbles: true, composed: true }));
+  }
+
+  private weather() {
+    const id = this.weatherEntity;
+    const state = id ? this.store.hass?.states?.[id] : undefined;
+    if (!state || state.state === "unavailable" || state.state === "unknown") return nothing;
+    const temperature = state.attributes.temperature as number | undefined;
+    const unit = (state.attributes.temperature_unit as string | undefined) ?? "°";
+    const today = this.forecast?.find((f) => isoDate(new Date(f.datetime)) === isoDate(this.now)) ?? this.forecast?.[0];
+    const hass = this.store.hass as unknown as { formatEntityState?: (s: unknown) => string } | undefined;
+    const label = hass?.formatEntityState?.(state) ?? state.state;
+    const round = (n: number) => Math.round(n);
+    return html`
+      <p class="weather" title=${label}>
+        <span aria-hidden="true">${WEATHER_EMOJI[state.state] ?? "🌡️"}</span>
+        ${temperature !== undefined ? html`<strong>${round(temperature)}${unit.startsWith("°") ? "°" : ` ${unit}`}</strong>` : nothing}
+        <span>${label}</span>
+      </p>
+      ${today?.temperature !== undefined && today.templow !== undefined
+        ? html`<p class="weather__range">${this.t("home.weather_range", { min: round(today.templow), max: round(today.temperature) })}</p>`
+        : nothing}
+    `;
+  }
+
+  private agenda(items: Occurrence[], day: Date, empty: string) {
+    const t = this.t;
+    const language = this.store.hass?.language ?? "de";
+    if (!items.length) return html`<p class="panel__empty">${empty}</p>`;
+    return html`<ul class="agenda">
+      ${items.map((o) => {
+        const person = this.store.member(o.memberIds[0]);
+        const happening = isNow(o, this.now) && isoDate(day) === isoDate(this.now);
+        return html`<li
+          class="agenda__item ${happening ? "agenda__item--now" : ""} ${o.holiday ? "agenda__item--holiday" : ""}"
+          style=${person && !o.holiday ? `--event-color:${colorHex(person.color)}` : ""}
+        >
+          <span class="agenda__when">
+            ${o.allDay ? t("calendar.all_day") : timeLabel(o, day, t, language).split(" – ")[0]}
+            ${happening ? html`<small>${t("calendar.now")}</small>` : nothing}
+          </span>
+          <span class="agenda__what">
+            <strong>${o.title}</strong>
+            ${o.location ? html`<span>${o.location}</span>` : nothing}
+          </span>
+          ${person ? html`<fp-avatar .member=${person} size="s"></fp-avatar>` : html`<span></span>`}
+        </li>`;
+      })}
+    </ul>`;
+  }
+
+  render() {
+    const t = this.t;
+    const store = this.store;
+    const language = store.hass?.language ?? "de";
+    const now = this.now;
+    const today = startOfDay(now);
+    const tomorrow = addDays(today, 1);
+    const all = store.calendar?.items ?? [];
+    const todays = sortOccurrences(all.filter((o) => onDay(o, today)));
+    // In the evening, tomorrow matters more than what is over
+    const evening = now.getHours() >= 17;
+    const tomorrows = sortOccurrences(all.filter((o) => onDay(o, tomorrow)));
+    const open = store.shopping.filter((i) => !i.checked).sort((a, b) => a.created_at.localeCompare(b.created_at));
+    const active = store.active;
+
+    return html`<div class="home">
+      <header class="home-head">
+        <div class="home-head__hello">
+          <h1>${active ? t(greetingKey(now.getHours()), { name: active.name }) : t("greeting.anonymous")}</h1>
+          <p>${new Intl.DateTimeFormat(language, { weekday: "long", day: "numeric", month: "long" }).format(now)}</p>
+        </div>
+        <div class="home-head__now">
+          <time class="clock" datetime=${now.toISOString()}>
+            ${new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit" }).format(now)}
+          </time>
+          ${this.weather()}
+        </div>
+      </header>
+
+      <div class="family-row family-row--compact" role="group" aria-label=${t("switcher.title")}>
+        ${store.members.map(
+          (m) => html`<button type="button" class="family-row__btn" aria-pressed=${active?.id === m.id ? "true" : "false"} @click=${() => store.setActive(m.id)}>
+            <fp-avatar .member=${m} size="m" ?active=${active?.id === m.id}></fp-avatar>
+            <span>${m.name}</span>
+          </button>`
+        )}
+      </div>
+
+      <div class="home-grid">
+        <section class="panel">
+          <header class="panel__head">
+            <span class="panel__icon tile--calendar" aria-hidden="true">${icon(mdiCalendarMonth)}</span>
+            <h2>${t("home.today")}</h2>
+            ${todays.length ? html`<span class="count-chip">${t("home.events_count", { n: todays.length })}</span>` : nothing}
+          </header>
+          ${this.agenda(todays, today, t("home.nothing_today"))}
+          ${evening
+            ? html`<h3 class="group__title">${t("home.tomorrow")}</h3>
+                ${this.agenda(tomorrows, tomorrow, t("home.nothing_tomorrow"))}`
+            : nothing}
+          <button type="button" class="panel__more" @click=${() => this.go("kalender")}>${t("home.to_calendar")} ${icon(mdiChevronRight)}</button>
+        </section>
+
+        <section class="panel">
+          <header class="panel__head">
+            <span class="panel__icon tile--shopping" aria-hidden="true">${icon(mdiCart)}</span>
+            <h2>${t("home.shopping")}</h2>
+            ${open.length ? html`<span class="count-chip">${t("shopping.open_count", { n: open.length })}</span>` : nothing}
+          </header>
+          ${open.length === 0
+            ? html`<p class="panel__empty">${t("home.list_empty")}</p>`
+            : html`<ul class="tag-list">
+                ${open.slice(0, MAX_ITEMS).map((i) => html`<li class="tag"><span aria-hidden="true">${categoryEmoji(i.category)}</span>${i.name}</li>`)}
+                ${open.length > MAX_ITEMS ? html`<li class="tag tag--more">+${open.length - MAX_ITEMS}</li>` : nothing}
+              </ul>`}
+          <button type="button" class="panel__more" @click=${() => this.go("einkauf")}>${t("home.to_list")} ${icon(mdiChevronRight)}</button>
+        </section>
+      </div>
+    </div>`;
+  }
+}

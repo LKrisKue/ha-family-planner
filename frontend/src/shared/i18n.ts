@@ -152,6 +152,20 @@ const de: Record<string, string> = {
   "calendar.scope.all": "Alle",
   "calendar.delete_confirm_scope": "„{title}“ löschen ({scope})?",
   "calendar.repeats": "Wiederholt sich",
+  "greeting.morning": "Guten Morgen, {name}",
+  "greeting.day": "Hallo, {name}",
+  "greeting.evening": "Guten Abend, {name}",
+  "greeting.anonymous": "Hallo!",
+  "home.today": "Heute",
+  "home.nothing_today": "Heute ist noch nichts geplant.",
+  "home.shopping": "Einkaufsliste",
+  "home.list_empty": "Nichts offen.",
+  "home.to_list": "Zur Liste",
+  "home.weather_range": "Heute {min}° bis {max}°",
+  "home.events_count": "{n} Termine",
+  "home.to_calendar": "Zum Kalender",
+  "home.tomorrow": "Morgen",
+  "home.nothing_tomorrow": "Morgen ist noch nichts geplant.",
 };
 
 const en: typeof de = {
@@ -307,6 +321,20 @@ const en: typeof de = {
   "calendar.scope.all": "All",
   "calendar.delete_confirm_scope": "Delete “{title}” ({scope})?",
   "calendar.repeats": "Repeats",
+  "greeting.morning": "Good morning, {name}",
+  "greeting.day": "Hi, {name}",
+  "greeting.evening": "Good evening, {name}",
+  "greeting.anonymous": "Hello!",
+  "home.today": "Today",
+  "home.nothing_today": "Nothing planned yet today.",
+  "home.shopping": "Shopping list",
+  "home.list_empty": "Nothing to get.",
+  "home.to_list": "Go to list",
+  "home.weather_range": "Today {min}° to {max}°",
+  "home.events_count": "{n} events",
+  "home.to_calendar": "Go to calendar",
+  "home.tomorrow": "Tomorrow",
+  "home.nothing_tomorrow": "Nothing planned yet for tomorrow.",
 };
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

@@ -27,7 +27,7 @@ const TAB_ICONS: Record<(typeof TABS)[number], string> = {
 };
 
 /** Areas that are not ported yet; plural decides the German verb */
-const SOON_PLURAL: Partial<Record<Tab, boolean>> = { today: false, meals: false, chores: true };
+const SOON_PLURAL: Partial<Record<Tab, boolean>> = { meals: false, chores: true };
 
 const WIDE = 900;
 
@@ -42,7 +42,7 @@ export class FamilyPlannerPanel extends LitElement {
   @property({ attribute: false }) panel?: PanelInfo;
 
   @state() private wide = false;
-  @state() private localTab: Tab = "shopping";
+  @state() private localTab: Tab = "today";
   @state() private switcherOpen = false;
   /** New sheet element after closing: a shared device without profile is asked again */
   @state() private switcherKey = 0;
@@ -213,7 +213,7 @@ export class FamilyPlannerPanel extends LitElement {
     if (!this.route) return this.localTab;
     const segment = this.route.path.split("/").filter(Boolean)[0];
     const found = (Object.entries(TAB_PATHS) as [Tab, string][]).find(([, path]) => path === segment);
-    return found ? found[0] : "shopping";
+    return found ? found[0] : "today";
   }
 
   private go(tab: Tab): void {
@@ -246,13 +246,19 @@ export class FamilyPlannerPanel extends LitElement {
   private view() {
     const tab = this.tab;
     const props = { store: this.store, t: this.t };
+    if (tab === "today")
+      return html`<fp-today-view
+        .store=${props.store}
+        .t=${props.t}
+        @navigate=${(e: CustomEvent<string>) => this.go(e.detail === "kalender" ? "calendar" : "shopping")}
+      ></fp-today-view>`;
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
     if (tab === "calendar") return html`<fp-calendar-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-calendar-view>`;
     if (tab === "family")
       return html`<fp-family-view .store=${props.store} .t=${props.t} @switch-profile=${() => (this.switcherOpen = true)}></fp-family-view>`;
     const plural = SOON_PLURAL[tab] ?? false;
     return html`<div class="placeholder">
-      <span class="placeholder__icon tile--${tab === "today" ? "shopping" : tab}" aria-hidden="true">${icon(TAB_ICONS[tab as (typeof TABS)[number]])}</span>
+      <span class="placeholder__icon tile--${tab}" aria-hidden="true">${icon(TAB_ICONS[tab as (typeof TABS)[number]])}</span>
       <h2>${this.t("soon.title")}</h2>
       <p>${this.t(plural ? "soon.text" : "soon.text_one", { area: this.t(`tab.${tab}`) })}</p>
     </div>`;
@@ -354,7 +360,7 @@ export class FamilyPlannerPanel extends LitElement {
           ${active ? html`<fp-avatar .member=${active} size="s" ?active=${this.tab === "family"}></fp-avatar>` : nothing}
         </button>
       </div>
-      <main class="content ${this.tab === "calendar" ? "content--wide" : ""}">${this.view()}</main>
+      <main class="content ${this.tab === "calendar" || this.tab === "today" ? "content--wide" : ""}">${this.view()}</main>
       ${this.wide ? nothing : html`<nav class="tabbar" aria-label=${t("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
       ${this.switcher()}
     `;

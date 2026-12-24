@@ -152,8 +152,9 @@ const states = Object.fromEntries(
     ["calendar.cloud_emma", "familie@example.com Emma"],
     ["calendar.feiertage", "Feiertage"],
     ["calendar.schulferien", "Schulferien"],
-  ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } }])
+  ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } as Record<string, unknown> }])
 );
+states["weather.zuhause"] = { entity_id: "weather.zuhause", state: "partlycloudy", attributes: { friendly_name: "Zuhause", temperature: 3.4, temperature_unit: "°C" } };
 const moment = (v: Date | string) => (typeof v === "string" ? { date: v } : { dateTime: v.toISOString() });
 
 /** Own events in the preview: single ones and weekly repetition are enough to look at */
@@ -186,7 +187,11 @@ export const fakeHass = {
     return handler(msg);
   },
   connection: {
-    async subscribeMessage(callback: (msg: unknown) => void) {
+    async subscribeMessage(callback: (msg: unknown) => void, msg: Msg) {
+      if (msg.type === "weather/subscribe_forecast") {
+        setTimeout(() => callback({ type: "daily", forecast: [{ datetime: today.toISOString(), temperature: 5.2, templow: -1.3 }] }), 30);
+        return async () => {};
+      }
       listener = callback;
       setTimeout(() => callback({ type: "snapshot", data: structuredClone(data), session: session() }), 50);
       return async () => { listener = undefined; };

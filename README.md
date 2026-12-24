@@ -12,7 +12,8 @@ Design, hell, dunkel oder eigenes Theme.
 | Familie | fertig – Profile mit Tier und Farbe, Erwachsene mit Home-Assistant-Benutzer, Kinder ohne, Profilwechsel |
 | Einkauf | fertig – live auf allen Geräten, Mengen („2 l Milch“), Kategorien in Laufrichtung, Vorschläge lernen, „Im Wagen“, teilen |
 | Kalender | fertig – eure Home-Assistant-Kalender (iCloud, Google, Feiertage …) in Liste, Woche und Monat, Personen zugeordnet, eigene Familientermine mit Wiederholung |
-| Heute, Essen, Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
+| Heute | fertig – Begrüßung, Uhr, Wetter (erste Wetter-Entität, z. B. DWD), Termine von heute (abends auch morgen), offene Einkäufe, Profilwechsel mit einem Tipp |
+| Essen, Aufgaben, Kita-Boxen | ziehen nach und nach aus der Web-App um |
 
 ## Installation
 
