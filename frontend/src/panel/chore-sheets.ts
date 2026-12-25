@@ -95,7 +95,7 @@ export class ChoreEditor extends ChoreSheetElement {
 
   private async save(e: Event): Promise<void> {
     e.preventDefault();
-    if (!this.ready) return;
+    if (!this.ready || this.busy) return;
     this.busy = true;
     try {
       await this.store.saveChore({
@@ -110,6 +110,8 @@ export class ChoreEditor extends ChoreSheetElement {
         time_of_day: this.timeOfDay,
         stars: this.stars,
       });
+      const people = this.who === "rotation" ? this.rotation : this.who === "one" && this.assigneeId ? [this.assigneeId] : [];
+      this.dispatchEvent(new CustomEvent("saved", { detail: { title: this.summary.trim(), people }, bubbles: true, composed: true }));
       this.close();
     } catch {
       // The store shows the error

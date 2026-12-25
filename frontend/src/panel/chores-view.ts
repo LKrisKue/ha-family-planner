@@ -47,8 +47,23 @@ export class ChoresView extends StoreElement {
     return this.store.hass?.language ?? "de";
   }
 
+  /** Children see their own chores first, adults the whole family */
   private get currentFilter(): string {
-    return this.filter ?? this.store.active?.id ?? ALL;
+    const active = this.store.active;
+    return this.filter ?? (active && active.role === "child" ? active.id : ALL);
+  }
+
+  @state() private message?: string;
+  private messageTimer?: number;
+
+  /** After saving: say so, and make sure the chore can be seen in the list */
+  private saved(e: CustomEvent<{ title: string; people: string[] }>): void {
+    const { title, people } = e.detail;
+    const filter = this.currentFilter;
+    if (filter !== ALL && people.length && !people.includes(filter)) this.filter = ALL;
+    this.message = this.t("chores.saved", { title });
+    clearTimeout(this.messageTimer);
+    this.messageTimer = window.setTimeout(() => (this.message = undefined), 4000);
   }
 
   private setView(view: View): void {
@@ -428,6 +443,7 @@ export class ChoresView extends StoreElement {
             </label>`
           )}
         </div>
+        ${this.message ? html`<div class="notice" role="status"><p>${this.message}</p></div>` : nothing}
         ${store.error
           ? html`<div class="notice notice--error" role="alert">
               <p>${t(rewards ? "rewards.error" : "chores.error")} (${store.error})</p>
@@ -465,7 +481,7 @@ export class ChoresView extends StoreElement {
     if (sheet.type === "chore")
       return keyed(
         key,
-        html`<fp-chore-editor .store=${this.store} .t=${this.t} .choreId=${sheet.id} .presetAssignee=${sheet.assigneeId} @closed=${closed}></fp-chore-editor>`
+        html`<fp-chore-editor .store=${this.store} .t=${this.t} .choreId=${sheet.id} .presetAssignee=${sheet.assigneeId} @closed=${closed} @saved=${this.saved}></fp-chore-editor>`
       );
     return keyed(key, html`<fp-reward-editor .store=${this.store} .t=${this.t} .rewardId=${sheet.id} .presetMember=${sheet.memberId ?? null} @closed=${closed}></fp-reward-editor>`);
   }
