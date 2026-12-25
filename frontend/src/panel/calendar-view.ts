@@ -81,6 +81,12 @@ export class CalendarView extends StoreElement {
     super.willUpdate(changed);
     const [from, to] = this.range;
     this.store.loadCalendar(from, to);
+    // Paging on to the next week or month should be instant too
+    if (this.view === "week") this.store.prefetchCalendar(to, addDays(to, 7));
+    if (this.view === "month") {
+      const next = startOfWeek(new Date(this.month.getFullYear(), this.month.getMonth() + 1, 1));
+      this.store.prefetchCalendar(next, addDays(next, 42));
+    }
   }
 
   private setView(view: View): void {

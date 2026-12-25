@@ -46,3 +46,36 @@ test("a shared device without own profile has to pick one", () => {
   store.setActive("k");
   assert.equal(store.needsProfile, false);
 });
+
+test("the calendar is read once when connecting and then shown from memory", async () => {
+  const store = new PlannerStore();
+  const calls: string[] = [];
+  const day = new Date();
+  day.setHours(10, 0, 0, 0);
+  const event = { uid: "e1", summary: "Schwimmkurs", start: { dateTime: day.toISOString() }, end: { dateTime: new Date(day.getTime() + 3600e3).toISOString() } };
+  (store as unknown as { hass: unknown }).hass = {
+    callApi: async (_m: string, path: string) => {
+      calls.push(path);
+      await new Promise((r) => setTimeout(r, 20));
+      return [event];
+    },
+  };
+  const data = { ...snapshot(), events: [], family: { name: "Test", calendars: [{ entity_id: "calendar.familie", member_id: null, holiday: false }] } } as unknown as Snapshot;
+  store.handle({ type: "snapshot", data, session: session() });
+  assert.equal(calls.length, 1, "one larger window is read right after connecting");
+  // Opening the start page meanwhile waits for that window instead of asking again
+  const today = new Date(day);
+  today.setHours(0, 0, 0, 0);
+  store.loadCalendar(today, new Date(today.getTime() + 2 * 86400e3));
+  assert.equal(calls.length, 1);
+  await new Promise((r) => setTimeout(r, 50));
+  assert.deepEqual(store.calendar?.items.map((o) => o.title), ["Schwimmkurs"]);
+  assert.equal(store.calendar?.loading, false);
+  // Another view inside the known window: shown at once, nothing read
+  store.loadCalendar(today, new Date(today.getTime() + 7 * 86400e3));
+  assert.equal(calls.length, 1);
+  assert.equal(store.calendar?.items.length, 1);
+  // An own event changed: read again
+  store.handle({ type: "change", collection: "events", op: "delete", key: "x" });
+  assert.equal(calls.length, 2);
+});

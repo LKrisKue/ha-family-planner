@@ -299,6 +299,8 @@ function ownEvents(from: Date, to: Date) {
 export const fakeHass = {
   states,
   async callApi(_method: string, path: string) {
+    // Like iCloud through Home Assistant: reading a calendar takes a moment
+    await new Promise((r) => setTimeout(r, 900));
     const [entity, query] = path.replace("calendars/", "").split("?");
     const q = new URLSearchParams(query);
     const from = new Date(q.get("start")!), to = new Date(q.get("end")!);

@@ -1,5 +1,6 @@
 import type { ReactiveElement } from "lit";
 import { balanceOf } from "../lib/chores.ts";
+import { addDays, startOfDay, startOfWeek } from "../lib/dates.ts";
 import { toOccurrence, type HaCalendarEvent, type Occurrence } from "../lib/events.ts";
 import type {
   CalendarSetting,
@@ -71,6 +72,8 @@ export interface CalendarSource {
 }
 
 const CALENDAR_REFRESH_MS = 5 * 60 * 1000;
+const MAX_WINDOWS = 12;
+const windowKey = (from: Date, to: Date): string => `${from.getTime()}|${to.getTime()}`;
 
 export interface EventFields {
   title: string;
@@ -104,7 +107,10 @@ export class PlannerStore {
   calendar?: CalendarWindow;
 
   private hosts = new Set<ReactiveElement>();
-  private calendarRequest = 0;
+  /** Windows read before, oldest first */
+  private windows = new Map<string, CalendarWindow>();
+  private calendarFetches = new Map<string, Promise<void>>();
+  private calendarGeneration = 0;
   private unsubscribe?: Promise<() => void>;
   private activeId: string | null = readActive();
 
@@ -144,9 +150,12 @@ export class PlannerStore {
   /** Applies a message from the backend. Public for the preview and tests. */
   handle(event: PlannerEvent): void {
     if (event.type === "snapshot") {
+      const first = !this.data;
       this.data = event.data;
       this.session = event.session;
       this.fatal = undefined;
+      if (first) this.prefetchStart();
+      else this.reloadCalendar();
     } else if (event.type === "session") {
       this.session = event.session;
     } else if (this.data) {
@@ -333,19 +342,64 @@ export class PlannerStore {
     return id ? this.data?.events.find((e) => e.id === id) : undefined;
   }
 
+  /**
+   * Shows the calendar for a window. Reading from Home Assistant can take a second (iCloud and
+   * Google are asked each time), so windows are kept: what is known shows at once – also from a
+   * larger window that covers this one – and is refreshed in the background when older than a few minutes.
+   */
   loadCalendar(from: Date, to: Date): void {
+    const key = windowKey(from, to);
     const current = this.calendar;
-    const same = current && current.from.getTime() === from.getTime() && current.to.getTime() === to.getTime();
-    if (same && (current.loading || Date.now() - current.loadedAt < CALENDAR_REFRESH_MS)) return;
+    const exact = this.windows.get(key);
+    const cover =
+      exact ??
+      [...this.windows.values()]
+        .filter((w) => w.from <= from && w.to >= to && w.loadedAt > 0)
+        .sort((a, b) => b.loadedAt - a.loadedAt)[0];
+    const fresh = !!cover && Date.now() - cover.loadedAt < CALENDAR_REFRESH_MS;
+    // Being read already – for this window or a larger one (like right after connecting)
+    const inFlight = [...this.calendarFetches.keys()].some((k) => {
+      const [f, t] = k.split("|").map(Number);
+      return f <= from.getTime() && t >= to.getTime();
+    });
+    const needsFetch = !fresh && !inFlight;
+    const items = cover
+      ? cover.items.filter((o) => o.start < to && o.end > from)
+      : current && windowKey(current.from, current.to) === key
+        ? current.items
+        : [];
+    const same = current && windowKey(current.from, current.to) === key;
+    // Nothing new to show: don't redraw (this runs during every render)
+    if (same && !needsFetch && current.loadedAt === (cover?.loadedAt ?? 0) && current.loading === !fresh) return;
+    this.calendar = {
+      from,
+      to,
+      items,
+      loading: !fresh,
+      failed: cover?.failed ?? [],
+      loadedAt: cover?.loadedAt ?? 0,
+    };
+    if (needsFetch) this.fetchWindow(from, to);
+    this.notify();
+  }
+
+  /** Reads a window in the background so the calendar is there when it's opened */
+  prefetchCalendar(from: Date, to: Date): void {
+    const key = windowKey(from, to);
+    const known = this.windows.get(key);
+    if (this.calendarFetches.has(key) || (known && Date.now() - known.loadedAt < CALENDAR_REFRESH_MS)) return;
+    this.fetchWindow(from, to);
+  }
+
+  private fetchWindow(from: Date, to: Date): void {
     const hass = this.hass;
     if (!hass || !this.data) return;
-    const request = ++this.calendarRequest;
-    this.calendar = { from, to, items: same ? current.items : [], loading: true, failed: [], loadedAt: Date.now() };
-    this.notify();
+    const key = windowKey(from, to);
+    const generation = this.calendarGeneration;
     const range = `start=${encodeURIComponent(from.toISOString())}&end=${encodeURIComponent(to.toISOString())}`;
     const events = this.data.events;
     const sources = this.calendarSources();
-    Promise.all(
+    const fetch = Promise.all(
       sources.map(async (source) => {
         try {
           const list = await hass.callApi<HaCalendarEvent[]>("GET", `calendars/${source.entityId}?${range}`);
@@ -366,8 +420,10 @@ export class PlannerStore {
         }
       })
     ).then((results) => {
-      if (request !== this.calendarRequest) return;
-      this.calendar = {
+      this.calendarFetches.delete(key);
+      // Events or the calendar choice changed meanwhile: this answer is outdated
+      if (generation !== this.calendarGeneration) return;
+      const window: CalendarWindow = {
         from,
         to,
         items: results.flatMap((r) => (typeof r === "string" ? [] : r)),
@@ -375,15 +431,36 @@ export class PlannerStore {
         failed: results.filter((r): r is string => typeof r === "string"),
         loadedAt: Date.now(),
       };
-      this.notify();
+      this.windows.delete(key);
+      this.windows.set(key, window);
+      while (this.windows.size > MAX_WINDOWS) this.windows.delete(this.windows.keys().next().value!);
+      const current = this.calendar;
+      // Shown now, or covered by what was just read: show it
+      if (current && current.from >= from && current.to <= to) {
+        const exact = windowKey(current.from, current.to) === key;
+        this.calendar = {
+          ...current,
+          items: exact ? window.items : window.items.filter((o) => o.start < current.to && o.end > current.from),
+          loading: false,
+          failed: window.failed,
+          loadedAt: window.loadedAt,
+        };
+        this.notify();
+      }
     });
+    this.calendarFetches.set(key, fetch);
   }
 
+  /** Own events or the calendar choice changed: everything kept is outdated, read the shown window again */
   reloadCalendar(): void {
+    this.calendarGeneration++;
+    this.calendarFetches.clear();
+    for (const w of this.windows.values()) w.loadedAt = 0;
     const current = this.calendar;
     if (!current) return;
-    this.calendar = { ...current, loadedAt: 0, loading: false };
-    this.loadCalendar(current.from, current.to);
+    this.fetchWindow(current.from, current.to);
+    this.calendar = { ...current, loading: true };
+    this.notify();
   }
 
   saveEvent(fields: EventFields, target?: { id: string; occurrence?: string | null; scope?: Scope }): Promise<unknown> {
@@ -570,5 +647,17 @@ export class PlannerStore {
 
   setLunchboxCycle(cycleStart: string): Promise<unknown> {
     return this.call("lunchbox/cycle", { cycle_start: cycleStart });
+  }
+
+  /**
+   * Right after connecting: one window that covers today, this week, the next 30 days
+   * and this month's grid – so "Heute" and "Kalender" open with their events already there.
+   */
+  private prefetchStart(): void {
+    const today = startOfDay(new Date());
+    const gridStart = startOfWeek(new Date(today.getFullYear(), today.getMonth(), 1));
+    const gridEnd = addDays(gridStart, 42);
+    const listEnd = addDays(today, 31);
+    this.prefetchCalendar(gridStart, gridEnd > listEnd ? gridEnd : listEnd);
   }
 }
