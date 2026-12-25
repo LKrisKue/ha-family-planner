@@ -22,6 +22,16 @@ const ALL = "all";
 const LIST_STEP = 30;
 const MAX_BARS = 3;
 const VIEW_KEY = "family_planner.calendar_view";
+/** Remembered per device: the wall tablet may show holidays, a phone not */
+const HOLIDAYS_KEY = "family_planner.calendar_holidays";
+
+const readHolidays = (): boolean => {
+  try {
+    return localStorage.getItem(HOLIDAYS_KEY) !== "hidden";
+  } catch {
+    return true;
+  }
+};
 
 const readView = (): View => {
   try {
@@ -38,6 +48,7 @@ export class CalendarView extends StoreElement {
   @property({ type: Boolean }) wide = false;
   @state() private view: View = readView();
   @state() private filter = ALL;
+  @state() private showHolidays = readHolidays();
   @state() private listDays = LIST_STEP;
   @state() private weekStart = startOfWeek(new Date());
   @state() private month = startOfMonth(new Date());
@@ -100,7 +111,17 @@ export class CalendarView extends StoreElement {
 
   /** Someone's calendar = their events plus the whole family's */
   private visible(o: Occurrence): boolean {
+    if (o.holiday && !this.showHolidays) return false;
     return this.filter === ALL || o.memberIds.length === 0 || o.memberIds.includes(this.filter);
+  }
+
+  private setShowHolidays(show: boolean): void {
+    this.showHolidays = show;
+    try {
+      localStorage.setItem(HOLIDAYS_KEY, show ? "shown" : "hidden");
+    } catch {
+      // Only until reload
+    }
   }
 
   private get occurrences(): Occurrence[] {
@@ -344,6 +365,12 @@ export class CalendarView extends StoreElement {
             </label>`
           )}
         </div>
+        ${store.data?.family.calendars.some((c) => c.holidays)
+          ? html`<label class="check-row holiday-toggle">
+              <input type="checkbox" .checked=${this.showHolidays} @change=${(e: Event) => this.setShowHolidays((e.target as HTMLInputElement).checked)} />
+              <span>${t("calendar.show_holidays")}</span>
+            </label>`
+          : nothing}
 
         ${store.error
           ? html`<div class="notice notice--error" role="alert">
