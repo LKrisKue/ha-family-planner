@@ -3,7 +3,7 @@ import { state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { CATEGORIES, categoryEmoji, categoryRank } from "../lib/shopping.ts";
 import { parseShoppingInput } from "../lib/quantity.ts";
-import { icon, mdiCheck, mdiDelete, mdiPlus, mdiShareVariant, mdiTagRemove } from "../shared/icons.ts";
+import { icon, mdiCheck, mdiDelete, mdiPlus, mdiShareVariant, mdiSync, mdiTagRemove } from "../shared/icons.ts";
 import type { Member, ShoppingItem, Suggestion } from "../shared/types.ts";
 import type { FpSheet } from "../components/fp-sheet.ts";
 import { base } from "../styles/base.ts";
@@ -15,6 +15,7 @@ export class ShoppingView extends StoreElement {
   @state() private input = "";
   @state() private editing?: ShoppingItem;
   @state() private copied = false;
+  @state() private syncOpen = false;
   // Fields of the edit sheet
   @state() private editName = "";
   @state() private editQuantity = "";
@@ -226,7 +227,14 @@ export class ShoppingView extends StoreElement {
           <div>
             <h1>${t("shopping.title")}</h1>
             ${open.length ? html`<p class="page-head__info">${t("shopping.open_count", { n: open.length })}</p>` : nothing}
+            ${this.store.shoppingSyncName
+              ? html`<p class="page-head__sync">${icon(mdiSync)} ${t("shopping.sync.active", { name: this.store.shoppingSyncName })}</p>`
+              : nothing}
           </div>
+          <span class="page-head__actions">
+          ${this.store.canManage
+            ? html`<button type="button" class="icon-btn" aria-label=${t("shopping.sync.title")} @click=${() => (this.syncOpen = true)}>${icon(mdiSync)}</button>`
+            : nothing}
           ${open.length
             ? html`<button
                 type="button"
@@ -237,7 +245,11 @@ export class ShoppingView extends StoreElement {
                 ${icon(this.copied ? mdiCheck : mdiShareVariant)}
               </button>`
             : nothing}
+          </span>
         </header>
+        ${this.syncOpen
+          ? html`<fp-shopping-sync .store=${this.store} .t=${this.t} @closed=${() => (this.syncOpen = false)}></fp-shopping-sync>`
+          : nothing}
 
         <div class="stack">
           <form class="shopping-input" @submit=${this.submit}>

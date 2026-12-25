@@ -15,6 +15,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN, PANEL_PATH, PANEL_URL, STATIC_URL, VERSION
 from .store import PlannerStore
+from .sync import ShoppingSync
 from .websocket import async_register_websocket
 
 PLATFORMS = [Platform.CALENDAR, Platform.SENSOR, Platform.TODO]
@@ -48,12 +49,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> b
         embed_iframe=False,
     )
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    store.sync = ShoppingSync(hass, store)
+    store.sync.async_start()
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> bool:
     unloaded = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unloaded:
+        if entry.runtime_data.sync:
+            entry.runtime_data.sync.async_stop()
         async_remove_panel(hass, PANEL_PATH)
         await entry.runtime_data.async_flush()
     return unloaded

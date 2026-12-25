@@ -11,6 +11,7 @@ import type {
   LunchboxItem,
   LunchboxPlan,
   Reward,
+  SyncTargets,
   Family,
   FamilyEvent,
   ImportedRecipe,
@@ -659,5 +660,23 @@ export class PlannerStore {
     const gridEnd = addDays(gridStart, 42);
     const listEnd = addDays(today, 31);
     this.prefetchCalendar(gridStart, gridEnd > listEnd ? gridEnd : listEnd);
+  }
+
+  // ─── Syncing the shopping list ───────────────────────────────────────────
+
+  syncTargets(): Promise<SyncTargets | undefined> {
+    return this.call<SyncTargets>("shopping/sync_targets");
+  }
+
+  setShoppingSync(entityId: string | null): Promise<{ current: string | null; error: string | null } | undefined> {
+    return this.call("shopping/sync", { entity_id: entityId });
+  }
+
+  /** Display name of the synced list, from Home Assistant's states */
+  get shoppingSyncName(): string | null {
+    const id = this.data?.family.shopping_sync;
+    if (!id) return null;
+    const states = this.hass?.states as Record<string, { attributes?: { friendly_name?: string } } | undefined> | undefined;
+    return states?.[id]?.attributes?.friendly_name ?? id;
   }
 }

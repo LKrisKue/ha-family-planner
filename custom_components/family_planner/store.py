@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
 from homeassistant.core import HomeAssistant, callback
@@ -37,6 +37,9 @@ from .logic.chores import assignee_for
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
 from .logic.shopping import capitalize, guess_category, normalize
+
+if TYPE_CHECKING:
+    from .sync import ShoppingSync
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
 COLLECTIONS = (
@@ -94,8 +97,13 @@ class PlannerStore:
             "calendars": [],
             "star_carry": {},
             "lunchbox_notes": "",
+            # entity_id of the to-do list the shopping list is synced with (e.g. Bring!)
+            "shopping_sync": None,
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
+        # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
+        self.sync_known: dict[str, dict[str, Any]] = {}
+        self.sync: ShoppingSync | None = None
 
     # ─── Loading, saving, listening ────────────────────────────────────────
 
@@ -104,6 +112,7 @@ class PlannerStore:
         if not stored:
             return
         self.family = {**self.family, **stored.get("family", {})}
+        self.sync_known = dict(stored.get("sync_known", {}))
         for collection in COLLECTIONS:
             self.data[collection] = dict(stored.get(collection, {}))
         # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
@@ -120,7 +129,7 @@ class PlannerStore:
         self.family["star_carry"] = carry
 
     def _serialize(self) -> dict[str, Any]:
-        return {"family": self.family, **self.data}
+        return {"family": self.family, "sync_known": self.sync_known, **self.data}
 
     async def async_flush(self) -> None:
         await self._store.async_save(self._serialize())
@@ -370,6 +379,26 @@ class PlannerStore:
     @callback
     def async_clear_checked(self) -> None:
         self.async_delete_shopping([i["id"] for i in self.shopping.values() if i["checked"]])
+
+    @callback
+    def async_add_shopping_entries(self, name: str, quantity: str | None) -> list[dict[str, Any]]:
+        """An item from the synced list, taken as it is (no parsing of "2 l Milch")."""
+        return self.async_add_shopping([ShoppingEntry(name, quantity)], "replace", None)
+
+    @callback
+    def async_link_shopping(self, item_id: str, remote_uid: str | None) -> None:
+        item = self.shopping.get(item_id)
+        if item is not None and item.get("remote_uid") != remote_uid:
+            self._upsert("shopping_items", item_id, {**item, "remote_uid": remote_uid})
+
+    @callback
+    def async_set_shopping_sync(self, entity_id: str | None) -> None:
+        self.family = {**self.family, "shopping_sync": entity_id}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_save_later(self) -> None:
+        self._store.async_delay_save(self._serialize, 1)
 
     @callback
     def async_forget_suggestion(self, key: str) -> None:

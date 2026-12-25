@@ -166,6 +166,20 @@ const upsertAny = (collection: "recipes" | "meal_plan" | "chores" | "rewards" | 
 };
 const memberIds = () => new Set(data.members.map((m) => m.id));
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "shopping/sync_targets": () => ({
+    lists: [
+      { entity_id: "todo.wocheneinkauf", name: "Wocheneinkauf", integration: "bring" },
+      { entity_id: "todo.baumarkt", name: "Baumarkt", integration: "bring" },
+      { entity_id: "todo.notizen", name: "Notizen", integration: "local_todo" },
+    ],
+    current: data.family.shopping_sync ?? null,
+    error: null,
+  }),
+  "shopping/sync": (m) => {
+    data.family = { ...data.family, shopping_sync: m.entity_id };
+    emit("family", "replace", "family", data.family);
+    return { current: m.entity_id, error: null };
+  },
   "chore/save": (m) => {
     const old = data.chores.find((c) => c.id === m.chore_id);
     const { type: _t, chore_id: _c, by: _b, id: _i, ...fields } = m;
@@ -282,6 +296,7 @@ const states = Object.fromEntries(
   ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } as Record<string, unknown> }])
 );
 states["weather.zuhause"] = { entity_id: "weather.zuhause", state: "partlycloudy", attributes: { friendly_name: "Zuhause", temperature: 3.4, temperature_unit: "°C" } };
+states["todo.wocheneinkauf"] = { entity_id: "todo.wocheneinkauf", state: "3", attributes: { friendly_name: "Wocheneinkauf" } };
 const moment = (v: Date | string) => (typeof v === "string" ? { date: v } : { dateTime: v.toISOString() });
 
 /** Own events in the preview: single ones and weekly repetition are enough to look at */

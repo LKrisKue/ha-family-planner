@@ -24,6 +24,7 @@ export {
   mdiPencil,
   mdiPlus,
   mdiShareVariant,
+  mdiSync,
   mdiSilverwareForkKnife,
   mdiTagRemove,
   mdiTimerOutline,

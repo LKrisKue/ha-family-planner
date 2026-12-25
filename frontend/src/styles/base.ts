@@ -247,6 +247,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .page-head h1 { font-size: var(--fs-hero); }
 .page-head__info { color: var(--ink-soft); font-weight: 700; }
+.page-head__sync { display: flex; align-items: center; gap: 4px; margin: 2px 0 0; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 500; }
+.page-head__sync svg { width: 16px; height: 16px; }
+.page-head__actions { display: flex; gap: var(--sp-2); }
 .help-text { color: var(--ink-soft); font-size: 0.9375rem; }
 .notice {
   display: flex;

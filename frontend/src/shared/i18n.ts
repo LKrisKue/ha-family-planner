@@ -380,6 +380,15 @@ const de: Record<string, string> = {
   "boxes.shop_added": "Die Zutaten für nächste Woche stehen zur Auswahl.",
   "boxes.shop_nothing": "Für nächste Woche steht nichts im Plan.",
   "boxes.import.no_profile": "Lege die Kinder vorher als Profile an, damit die Boxen ihnen zugeordnet werden.",
+  "shopping.sync.title": "Mit Bring! abgleichen",
+  "shopping.sync.help": "Die Einkaufsliste bleibt mit einer anderen Liste in Home Assistant gleich – Neues, Abgehaktes und Gelöschtes in beide Richtungen. Mengen stehen dort als Beschreibung (bei Bring! unter dem Artikel).",
+  "shopping.sync.off": "Kein Abgleich",
+  "shopping.sync.none": "Es gibt noch keine passende Liste. Richte zuerst Bring! in Home Assistant ein (Einstellungen → Geräte & Dienste).",
+  "shopping.sync.note": "Was in der Bring!-App dazukommt, erscheint hier nach spätestens zwei Minuten. Beim ersten Abgleich werden gleiche Artikel zusammengelegt.",
+  "shopping.sync.save": "Speichern",
+  "shopping.sync.busy": "Wird abgeglichen …",
+  "shopping.sync.failed": "Der Abgleich hat gerade nicht geklappt: {error}",
+  "shopping.sync.active": "Abgleich mit {name}",
 };
 
 const en: typeof de = {
@@ -763,6 +772,15 @@ const en: typeof de = {
   "boxes.shop_added": "The things for next week are ready to pick.",
   "boxes.shop_nothing": "Nothing is planned for next week.",
   "boxes.import.no_profile": "Create profiles for the children first so the boxes can be assigned to them.",
+  "shopping.sync.title": "Sync with Bring!",
+  "shopping.sync.help": "The shopping list stays the same as another list in Home Assistant – new, ticked off and deleted items both ways. Amounts are kept as the description (in Bring!: below the item).",
+  "shopping.sync.off": "No sync",
+  "shopping.sync.none": "There is no suitable list yet. Set up Bring! in Home Assistant first (Settings → Devices & services).",
+  "shopping.sync.note": "Items added in the Bring! app show up here within two minutes. The first sync merges items with the same name.",
+  "shopping.sync.save": "Save",
+  "shopping.sync.busy": "Syncing …",
+  "shopping.sync.failed": "Syncing didn’t work just now: {error}",
+  "shopping.sync.active": "Synced with {name}",
 };
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

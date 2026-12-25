@@ -21,6 +21,7 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 
+from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 
 from .const import (
@@ -142,6 +143,8 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_set,
         ws_plan_remove,
         ws_plan_copy_week,
+        ws_sync_targets,
+        ws_sync_set,
         ws_chore_save,
         ws_chore_delete,
         ws_chore_done,
@@ -722,3 +725,47 @@ def ws_lunchbox_cell(hass, connection, msg, store):  # noqa: ANN001, ANN201
 @manager_only
 def ws_lunchbox_cycle(hass, connection, msg, store):  # noqa: ANN001, ANN201
     store.async_set_lunchbox_cycle(msg["cycle_start"])
+
+
+# ─── Syncing the shopping list (e.g. with Bring!) ──────────────────────────
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/shopping/sync_targets"})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_sync_targets(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """To-do lists of other integrations that the shopping list can be synced with."""
+    registry = er.async_get(hass)
+    lists = []
+    for state in hass.states.async_all("todo"):
+        entry = registry.async_get(state.entity_id)
+        if entry and entry.platform == DOMAIN:
+            continue
+        lists.append(
+            {
+                "entity_id": state.entity_id,
+                "name": state.attributes.get("friendly_name") or state.entity_id,
+                "integration": entry.platform if entry else None,
+            }
+        )
+    lists.sort(key=lambda x: (x["integration"] != "bring", x["name"].lower()))
+    return {"lists": lists, "current": store.family.get("shopping_sync"), "error": store.sync.last_error if store.sync else None}
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/shopping/sync", vol.Required("entity_id"): vol.Any(None, cv.entity_domain("todo"))}
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+async def ws_sync_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    entity_id = msg["entity_id"]
+    if entity_id:
+        entry = er.async_get(hass).async_get(entity_id)
+        if hass.states.get(entity_id) is None or (entry and entry.platform == DOMAIN):
+            raise PlannerError("not_found", "Diese Liste gibt es nicht")
+    if store.sync is None:
+        raise PlannerError("not_loaded", "Der Familienplaner ist nicht geladen")
+    await store.sync.async_set_target(entity_id)
+    return {"current": entity_id, "error": store.sync.last_error}

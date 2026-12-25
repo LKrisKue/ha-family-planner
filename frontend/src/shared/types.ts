@@ -107,6 +107,14 @@ export interface Family {
   /** Stars of completions older than the kept history, per member */
   star_carry?: Record<string, number>;
   lunchbox_notes?: string;
+  /** To-do list (e.g. Bring!) the shopping list is kept in step with */
+  shopping_sync?: string | null;
+}
+
+export interface SyncTargets {
+  lists: { entity_id: string; name: string; integration: string | null }[];
+  current: string | null;
+  error: string | null;
 }
 
 export type ChoreRepeat = "none" | "daily" | "weekly" | "monthly";

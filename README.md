@@ -87,6 +87,20 @@ mehreren Zeilen werden zu mehreren Dingen, ein ★ markiert etwas Neues. Monatsn
 Die Datei wird im Browser gelesen und verlässt das Gerät nicht – an Home Assistant geht nur der erkannte Plan.
 Beim Import ordnet ihr die Kinder den Profilen zu und sagt, welche Woche gerade ist.
 
+## Abgleich mit Bring!
+
+Die Einkaufsliste kann mit einer Bring!-Liste (oder jeder anderen To-do-Liste in Home Assistant) in beide
+Richtungen gleich gehalten werden: neue, abgehakte, geänderte und gelöschte Artikel.
+
+1. Bring! in Home Assistant einrichten (Einstellungen → Geräte & Dienste → Bring!). Jede Bring!-Liste wird
+   eine To-do-Liste.
+2. Im Panel unter **Einkauf** auf ⟳ tippen (nur Erwachsene) und die Liste wählen.
+
+Mengen stehen in Bring! unter dem Artikel („Milch“ – „2 l“). Beim ersten Abgleich werden gleichnamige Artikel
+zusammengelegt, der Rest kommt auf die jeweils andere Seite. Der Familienplaner braucht dafür keine Bring!-
+Zugangsdaten, er spricht nur mit der To-do-Liste in Home Assistant. Was in der Bring!-App dazukommt, erscheint
+nach ein bis zwei Minuten (so oft fragt Home Assistant Bring! ab); vom Planer nach Bring! geht es sofort.
+
 ## Einkaufsliste in Home Assistant
 
 Die Liste ist zugleich die To-do-Entität **„<Familie> Einkaufsliste“** (z. B.
