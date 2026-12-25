@@ -10,6 +10,7 @@ import {
   mdiCalendarCheck,
   mdiChevronLeft,
   mdiChevronRight,
+  mdiFilterVariant,
   mdiMapMarker,
   mdiPlus,
 } from "../shared/icons.ts";
@@ -61,6 +62,7 @@ export class CalendarView extends StoreElement {
   @state() private showHolidays = readHolidays();
   /** With a person chosen: only their events, without the whole family's */
   @state() private onlyOwn = readOnlyOwn();
+  @state() private filtersOpen = false;
   @state() private listDays = LIST_STEP;
   @state() private weekStart = startOfWeek(new Date());
   @state() private month = startOfMonth(new Date());
@@ -335,6 +337,8 @@ export class CalendarView extends StoreElement {
   }
 
   render() {
+    const hasHolidays = !!this.store.data?.family.calendars.some((c) => c.holidays);
+    const filtered = (hasHolidays && !this.showHolidays) || (this.filter !== ALL && this.onlyOwn);
     const t = this.t;
     const store = this.store;
     const occurrences = this.occurrences;
@@ -366,39 +370,55 @@ export class CalendarView extends StoreElement {
             </div>`
           : nothing}
 
-        <div class="family-row family-row--compact" role="group" aria-label=${t("calendar.field.who")}>
-          <button type="button" class="family-row__btn" aria-pressed=${this.filter === ALL ? "true" : "false"} @click=${() => (this.filter = ALL)}>
-            <span class="everyone-icon everyone-icon--small ${this.filter === ALL ? "everyone-icon--active" : ""}" aria-hidden="true">${icon(mdiAccountGroup)}</span>
-            <span>${t("calendar.filter_all")}</span>
-          </button>
-          ${store.members.map(
-            (m) => html`<button type="button" class="family-row__btn" aria-pressed=${this.filter === m.id ? "true" : "false"} @click=${() => (this.filter = m.id)}>
-              <fp-avatar .member=${m} size="m" ?active=${this.filter === m.id}></fp-avatar>
-              <span>${m.name}</span>
-            </button>`
-          )}
+        <div class="cal-toolbar">
+          <div class="person-pills" role="group" aria-label=${t("calendar.field.who")}>
+            <button type="button" class="person-pill" aria-pressed=${this.filter === ALL ? "true" : "false"} @click=${() => (this.filter = ALL)}>
+              <span class="person-pill__all" aria-hidden="true">${icon(mdiAccountGroup)}</span>
+              <span>${t("calendar.filter_all")}</span>
+            </button>
+            ${store.members.map(
+              (m) => html`<button type="button" class="person-pill" aria-pressed=${this.filter === m.id ? "true" : "false"} @click=${() => (this.filter = m.id)}>
+                <fp-avatar .member=${m} size="xs"></fp-avatar>
+                <span>${m.name}</span>
+              </button>`
+            )}
+          </div>
+          <div class="cal-toolbar__row">
+            <div class="segments segments--compact" role="radiogroup" aria-label=${t("calendar.title")}>
+              ${(["list", "week", "month"] as const).map(
+                (v) => html`<label class="segment">
+                  <input type="radio" name="calendar-view" .checked=${this.view === v} @change=${() => this.setView(v)} />
+                  <span>${t(`calendar.view.${v}`)}</span>
+                </label>`
+              )}
+            </div>
+            <button
+              type="button"
+              class="icon-btn filter-btn ${filtered ? "filter-btn--active" : ""}"
+              aria-expanded=${this.filtersOpen ? "true" : "false"}
+              aria-label=${t(filtered ? "calendar.filters_active" : "calendar.filters")}
+              @click=${() => (this.filtersOpen = !this.filtersOpen)}
+            >
+              ${icon(mdiFilterVariant)}
+            </button>
+          </div>
+          ${this.filtersOpen
+            ? html`<div class="cal-filters">
+                ${this.filter !== ALL
+                  ? html`<label class="check-row">
+                      <input type="checkbox" .checked=${this.onlyOwn} @change=${(e: Event) => this.setOnlyOwn((e.target as HTMLInputElement).checked)} />
+                      <span>${t("calendar.only_own", { name: store.member(this.filter)?.name ?? "" })}</span>
+                    </label>`
+                  : html`<p class="help-text">${t("calendar.only_own_hint")}</p>`}
+                ${hasHolidays && !(this.filter !== ALL && this.onlyOwn)
+                  ? html`<label class="check-row">
+                      <input type="checkbox" .checked=${this.showHolidays} @change=${(e: Event) => this.setShowHolidays((e.target as HTMLInputElement).checked)} />
+                      <span>${t("calendar.show_holidays")}</span>
+                    </label>`
+                  : nothing}
+              </div>`
+            : nothing}
         </div>
-
-        <div class="segments" role="radiogroup" aria-label=${t("calendar.title")}>
-          ${(["list", "week", "month"] as const).map(
-            (v) => html`<label class="segment">
-              <input type="radio" name="calendar-view" .checked=${this.view === v} @change=${() => this.setView(v)} />
-              <span>${t(`calendar.view.${v}`)}</span>
-            </label>`
-          )}
-        </div>
-        ${this.filter !== ALL
-          ? html`<label class="check-row">
-              <input type="checkbox" .checked=${this.onlyOwn} @change=${(e: Event) => this.setOnlyOwn((e.target as HTMLInputElement).checked)} />
-              <span>${t("calendar.only_own", { name: store.member(this.filter)?.name ?? "" })}</span>
-            </label>`
-          : nothing}
-        ${store.data?.family.calendars.some((c) => c.holidays) && !(this.filter !== ALL && this.onlyOwn)
-          ? html`<label class="check-row holiday-toggle">
-              <input type="checkbox" .checked=${this.showHolidays} @change=${(e: Event) => this.setShowHolidays((e.target as HTMLInputElement).checked)} />
-              <span>${t("calendar.show_holidays")}</span>
-            </label>`
-          : nothing}
 
         ${store.error
           ? html`<div class="notice notice--error" role="alert">

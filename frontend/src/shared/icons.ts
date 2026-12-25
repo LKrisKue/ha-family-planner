@@ -13,6 +13,7 @@ export {
   mdiContentCopy,
   mdiDelete,
   mdiFileExcel,
+  mdiFilterVariant,
   mdiFoodApple,
   mdiHeart,
   mdiHeartOutline,

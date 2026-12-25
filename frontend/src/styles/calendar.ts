@@ -240,4 +240,33 @@ export const calendarStyles = css`
 .detail__line { display: flex; gap: var(--sp-2); align-items: flex-start; color: var(--ink-soft); }
 .detail__line svg { width: 20px; height: 20px; flex: none; margin-top: 2px; }
 .detail__text { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* Compact toolbar: people as pills, views and a filter button in one row */
+.cal-toolbar { display: flex; flex-direction: column; gap: var(--sp-2); }
+.person-pills { display: flex; gap: var(--sp-2); overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+.person-pills::-webkit-scrollbar { display: none; }
+.person-pill {
+  display: inline-flex; align-items: center; gap: var(--sp-2); flex: none;
+  min-height: 40px; padding: 4px 14px 4px 4px; border-radius: 999px;
+  border: var(--stroke) solid var(--border); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+}
+.person-pill[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft, color-mix(in srgb, var(--accent) 14%, var(--surface))); }
+.person-pill__all { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); color: var(--ink); }
+.person-pill__all svg { width: 20px; height: 20px; }
+.cal-toolbar__row { display: flex; align-items: center; gap: var(--sp-2); }
+.cal-toolbar__row .segments { flex: 1; min-width: 0; }
+.filter-btn { flex: none; position: relative; }
+.filter-btn--active { border-color: var(--accent); color: var(--accent); }
+.filter-btn--active::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+}
+.cal-filters { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-field); background: var(--surface-2); }
+.cal-filters .check-row { min-height: 40px; font-size: 0.9375rem; }
+.cal-filters .help-text { margin: 0; }
+@container planner (min-width: 860px) {
+  .cal-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--sp-4); }
+  .cal-toolbar .cal-filters { grid-column: 1 / -1; justify-self: end; min-width: 360px; }
+  .cal-toolbar__row .segments { width: 360px; flex: none; }
+}
 `;
