@@ -482,7 +482,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
       @media (min-width: 600px) {
         .sheet { margin: auto; border-bottom: var(--stroke) solid var(--border); border-radius: 24px; }
       }
-    `],l([S()],A1.prototype,"heading",2),l([S({attribute:"close-label"})],A1.prototype,"closeLabel",2),l([X5("dialog")],A1.prototype,"dialog",2);var B=(e,V)=>{customElements.get(e)||customElements.define(e,V)},C3=e=>console.info(`%c ${e} %c 0.5.0 `,"background:#2A6B60;color:#fff","background:#333;color:#fff");var R=f`
+    `],l([S()],A1.prototype,"heading",2),l([S({attribute:"close-label"})],A1.prototype,"closeLabel",2),l([X5("dialog")],A1.prototype,"dialog",2);var B=(e,V)=>{customElements.get(e)||customElements.define(e,V)},C3=e=>console.info(`%c ${e} %c 0.5.1 `,"background:#2A6B60;color:#fff","background:#333;color:#fff");var R=f`
 .family-row {
   display: flex;
   gap: var(--sp-4);
