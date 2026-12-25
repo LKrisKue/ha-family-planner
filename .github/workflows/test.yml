@@ -17,6 +17,8 @@ jobs:
       - name: Frontend-Paket passend zu Home Assistant
         run: |
           pip install "$(python -c 'import json, importlib.resources as r; print(json.loads((r.files("homeassistant.components.frontend") / "manifest.json").read_text())["requirements"][0])')"
+          # The sync tests use Home Assistant's local to-do list as the "other" list
+          pip install "$(python -c 'import json, importlib.resources as r; print(json.loads((r.files("homeassistant.components.local_todo") / "manifest.json").read_text())["requirements"][0])')"
       - run: python -m pytest -q tests
 
   frontend:
