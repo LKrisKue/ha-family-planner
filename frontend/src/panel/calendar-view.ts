@@ -25,6 +25,16 @@ const VIEW_KEY = "family_planner.calendar_view";
 /** Remembered per device: the wall tablet may show holidays, a phone not */
 const HOLIDAYS_KEY = "family_planner.calendar_holidays";
 
+const ONLY_OWN_KEY = "family_planner.calendar_only_own";
+
+const readOnlyOwn = (): boolean => {
+  try {
+    return localStorage.getItem(ONLY_OWN_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
 const readHolidays = (): boolean => {
   try {
     return localStorage.getItem(HOLIDAYS_KEY) !== "hidden";
@@ -49,6 +59,8 @@ export class CalendarView extends StoreElement {
   @state() private view: View = readView();
   @state() private filter = ALL;
   @state() private showHolidays = readHolidays();
+  /** With a person chosen: only their events, without the whole family's */
+  @state() private onlyOwn = readOnlyOwn();
   @state() private listDays = LIST_STEP;
   @state() private weekStart = startOfWeek(new Date());
   @state() private month = startOfMonth(new Date());
@@ -112,7 +124,17 @@ export class CalendarView extends StoreElement {
   /** Someone's calendar = their events plus the whole family's */
   private visible(o: Occurrence): boolean {
     if (o.holiday && !this.showHolidays) return false;
+    if (this.filter !== ALL && this.onlyOwn) return o.memberIds.includes(this.filter);
     return this.filter === ALL || o.memberIds.length === 0 || o.memberIds.includes(this.filter);
+  }
+
+  private setOnlyOwn(only: boolean): void {
+    this.onlyOwn = only;
+    try {
+      localStorage.setItem(ONLY_OWN_KEY, only ? "1" : "0");
+    } catch {
+      // Only until reload
+    }
   }
 
   private setShowHolidays(show: boolean): void {
@@ -365,7 +387,13 @@ export class CalendarView extends StoreElement {
             </label>`
           )}
         </div>
-        ${store.data?.family.calendars.some((c) => c.holidays)
+        ${this.filter !== ALL
+          ? html`<label class="check-row">
+              <input type="checkbox" .checked=${this.onlyOwn} @change=${(e: Event) => this.setOnlyOwn((e.target as HTMLInputElement).checked)} />
+              <span>${t("calendar.only_own", { name: store.member(this.filter)?.name ?? "" })}</span>
+            </label>`
+          : nothing}
+        ${store.data?.family.calendars.some((c) => c.holidays) && !(this.filter !== ALL && this.onlyOwn)
           ? html`<label class="check-row holiday-toggle">
               <input type="checkbox" .checked=${this.showHolidays} @change=${(e: Event) => this.setShowHolidays((e.target as HTMLInputElement).checked)} />
               <span>${t("calendar.show_holidays")}</span>
