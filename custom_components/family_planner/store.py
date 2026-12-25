@@ -36,7 +36,7 @@ from .const import (
 from .logic.chores import assignee_for
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
-from .logic.shopping import capitalize, guess_category, normalize
+from .logic.shopping import capitalize, guess_category, normalize, split_list
 
 if TYPE_CHECKING:
     from .sync import ShoppingSync
@@ -116,6 +116,7 @@ class PlannerStore:
         for collection in COLLECTIONS:
             self.data[collection] = dict(stored.get(collection, {}))
         # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
+        self._tidy_shopping_names()
         oldest = (dt_util.now().date() - timedelta(days=PLAN_KEEP_DAYS)).isoformat()
         self.data["meal_plan"] = {k: e for k, e in self.data["meal_plan"].items() if e["date"] >= oldest}
         # Old completions only count as stars any more: fold them into the carry
@@ -332,9 +333,9 @@ class PlannerStore:
 
     @callback
     def async_add_shopping_text(self, text: str, by: str | None = None) -> list[dict[str, Any]]:
-        """Typed or spoken input like '2 l Milch'."""
-        name, quantity = parse_shopping_input(text)
-        return self.async_add_shopping([ShoppingEntry(name, quantity)], "replace", by)
+        """Typed or spoken input like '2 l Milch' – or several at once: 'Butter, Käse, 2 l Milch'."""
+        entries = [ShoppingEntry(*parse_shopping_input(part)) for part in split_list(text)]
+        return self.async_add_shopping([e for e in entries if e.name], "replace", by)
 
     @callback
     def async_update_shopping(self, item_id: str, fields: dict[str, Any]) -> dict[str, Any]:
@@ -399,6 +400,24 @@ class PlannerStore:
     @callback
     def async_save_later(self) -> None:
         self._store.async_delay_save(self._serialize, 1)
+
+    def _tidy_shopping_names(self) -> None:
+        """Earlier versions kept "Butter," from "Butter, Käse": fold such suggestions into "Butter"."""
+        tidy: dict[str, dict[str, Any]] = {}
+        for old in sorted(self.suggestions.values(), key=lambda x: x["last_used"]):
+            key = normalize(old["name"]) or normalize(old["key"])
+            if not key:
+                continue
+            same = tidy.get(key)
+            tidy[key] = {
+                **old,
+                "key": key,
+                "name": capitalize(old["name"]),
+                "use_count": old["use_count"] + (same["use_count"] if same else 0),
+            }
+        self.data["shopping_suggestions"] = tidy
+        for item in self.shopping.values():
+            item["name"] = capitalize(item["name"]) or item["name"]
 
     @callback
     def async_forget_suggestion(self, key: str) -> None:

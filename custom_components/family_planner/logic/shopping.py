@@ -28,13 +28,27 @@ for _category, _words in WORDS.items():
         LEXICON.setdefault(_word, _category)
 
 
+# Left over from lists like "Butter, Käse": a comma or dot at either end is not part of the name
+_EDGE_PUNCTUATION = re.compile(r"^[\s,;.:·•\-–]+|[\s,;:·•\-–]+$|(?<=[^.\s])\.$")
+
+
+def clean(name: str) -> str:
+    return _EDGE_PUNCTUATION.sub("", re.sub(r"\s+", " ", name.strip()))
+
+
 def normalize(name: str) -> str:
-    return re.sub(r"\s+", " ", name.strip()).lower()
+    return clean(name).lower()
 
 
 def capitalize(name: str) -> str:
-    name = re.sub(r"\s+", " ", name.strip())
+    name = clean(name)
     return name[:1].upper() + name[1:]
+
+
+def split_list(text: str) -> list[str]:
+    """ "Butter, Käse; Salami" → three things. A decimal comma ("1,5 l Milch") stays."""
+    parts = re.split(r"\s*(?:;|\n|,(?!\d)|(?<!\d),)\s*", text)
+    return [p for p in (clean(p) for p in parts) if p]
 
 
 def _singular_forms(word: str) -> list[str]:

@@ -250,6 +250,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .page-head__sync { display: flex; align-items: center; gap: 4px; margin: 2px 0 0; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 500; }
 .page-head__sync svg { width: 16px; height: 16px; }
 .page-head__actions { display: flex; gap: var(--sp-2); }
+.chip--remove { border-style: dashed; }
+.chip--remove svg { width: 18px; height: 18px; margin-left: 2px; color: var(--ink-soft); }
+.chips-edit { align-self: flex-start; padding: 0; border: 0; background: none; font: inherit; font-size: var(--fs-small); font-weight: 600; color: var(--accent); cursor: pointer; }
 .help-text { color: var(--ink-soft); font-size: 0.9375rem; }
 .notice {
   display: flex;

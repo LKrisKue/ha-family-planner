@@ -3,7 +3,7 @@ import { state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
 import { CATEGORIES, categoryEmoji, categoryRank } from "../lib/shopping.ts";
 import { parseShoppingInput } from "../lib/quantity.ts";
-import { icon, mdiCheck, mdiDelete, mdiPlus, mdiShareVariant, mdiSync, mdiTagRemove } from "../shared/icons.ts";
+import { icon, mdiCheck, mdiClose, mdiDelete, mdiPlus, mdiShareVariant, mdiSync, mdiTagRemove } from "../shared/icons.ts";
 import type { Member, ShoppingItem, Suggestion } from "../shared/types.ts";
 import type { FpSheet } from "../components/fp-sheet.ts";
 import { base } from "../styles/base.ts";
@@ -16,6 +16,8 @@ export class ShoppingView extends StoreElement {
   @state() private editing?: ShoppingItem;
   @state() private copied = false;
   @state() private syncOpen = false;
+  /** Suggestions show an × to remove them */
+  @state() private editChips = false;
   // Fields of the edit sheet
   @state() private editName = "";
   @state() private editQuantity = "";
@@ -261,7 +263,7 @@ export class ShoppingView extends StoreElement {
               aria-describedby="shopping-help"
               enterkeyhint="done"
               autocomplete="off"
-              maxlength="100"
+              maxlength="500"
               @input=${(e: InputEvent) => (this.input = (e.target as HTMLInputElement).value)}
             />
             <button class="icon-btn icon-btn--primary" ?disabled=${!this.input.trim()} aria-label=${t("shopping.add")}>
@@ -272,14 +274,27 @@ export class ShoppingView extends StoreElement {
 
           ${chips.length
             ? html`<div class="chips" role="group" aria-label=${t(query ? "shopping.matching" : "shopping.frequent")}>
-                ${repeat(
-                  chips,
-                  (s) => s.key,
-                  (s) => html`<button type="button" class="chip" @click=${() => this.pickChip(s)}>
-                    <span aria-hidden="true">${categoryEmoji(s.category)}</span>${s.name}
-                  </button>`
-                )}
-              </div>`
+                  ${repeat(
+                    chips,
+                    (s) => s.key,
+                    (s) =>
+                      this.editChips
+                        ? html`<button
+                            type="button"
+                            class="chip chip--remove"
+                            aria-label=${t("shopping.chips.remove", { name: s.name })}
+                            @click=${() => this.store.forgetSuggestion(s.key).catch(() => {})}
+                          >
+                            ${s.name}${icon(mdiClose)}
+                          </button>`
+                        : html`<button type="button" class="chip" @click=${() => this.pickChip(s)}>
+                            <span aria-hidden="true">${categoryEmoji(s.category)}</span>${s.name}
+                          </button>`
+                  )}
+                </div>
+                <button type="button" class="link-btn chips-edit" aria-pressed=${this.editChips ? "true" : "false"} @click=${() => (this.editChips = !this.editChips)}>
+                  ${t(this.editChips ? "shopping.chips.done" : "shopping.chips.edit")}
+                </button>`
             : nothing}
         </div>
 

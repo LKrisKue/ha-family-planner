@@ -45,3 +45,12 @@ def test_learned_category_wins() -> None:
 
 def test_capitalize() -> None:
     assert capitalize("  milch   frisch ") == "Milch frisch"
+
+
+def test_lists_and_punctuation() -> None:
+    from custom_components.family_planner.logic.shopping import capitalize, split_list
+
+    assert split_list("Butter, Käse; Salami\n1,5 l Milch") == ["Butter", "Käse", "Salami", "1,5 l Milch"]
+    assert capitalize("butter,") == "Butter"
+    assert capitalize("Bio-Eier.") == "Bio-Eier"
+    assert capitalize("Senf (mittelscharf)") == "Senf (mittelscharf)"

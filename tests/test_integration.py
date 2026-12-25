@@ -124,3 +124,29 @@ async def test_data_survives_reload(hass, entry) -> None:
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
     assert [i["name"] for i in entry.runtime_data.shopping.values()] == ["Butter"]
+
+
+async def test_old_suggestions_with_commas_are_tidied(hass, hass_storage) -> None:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    from custom_components.family_planner.const import DOMAIN
+
+    entry = MockConfigEntry(domain=DOMAIN, data={"family_name": "Familie Test"}, entry_id="tidy")
+    hass_storage[f"{DOMAIN}.tidy"] = {
+        "version": 1,
+        "key": f"{DOMAIN}.tidy",
+        "data": {
+            "shopping_suggestions": {
+                "butter,": {"key": "butter,", "name": "Butter,", "category": "dairy", "use_count": 1, "last_used": "2026-12-24T10:00:00"},
+                "butter": {"key": "butter", "name": "Butter", "category": "dairy", "use_count": 3, "last_used": "2026-12-20T10:00:00"},
+            }
+        },
+    }
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    suggestions = entry.runtime_data.suggestions
+    assert list(suggestions) == ["butter"]
+    assert suggestions["butter"]["use_count"] == 4
+    items = entry.runtime_data.async_add_shopping_text("Butter, Käse, Salami")
+    assert [i["name"] for i in items] == ["Butter", "Käse", "Salami"]

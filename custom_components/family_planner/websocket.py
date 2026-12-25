@@ -291,7 +291,8 @@ def ws_member_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
 @websocket_api.websocket_command(
     {
         vol.Required("type"): f"{DOMAIN}/shopping/add",
-        vol.Exclusive("text", "input"): text(MAX_NAME + MAX_QUANTITY + 2, 1),
+        # Room for a few things at once: "Butter, Käse, 2 l Milch"
+        vol.Exclusive("text", "input"): text(500, 1),
         vol.Exclusive("entries", "input"): vol.All([SHOPPING_ENTRY], vol.Length(min=1, max=100)),
         vol.Optional("mode", default="replace"): vol.In(("replace", "merge")),
         vol.Optional("by"): OPTIONAL_ID,
