@@ -35,5 +35,31 @@
         "name": "Essen heute"
       }
     }
+  },
+  "services": {
+    "set_birthday": {
+      "name": "Geburtstag eintragen",
+      "description": "Trägt einen Geburtstag in den Familienplaner ein oder ändert das Datum eines gleichnamigen. Er erscheint jedes Jahr, mit Alter, wenn das Jahr bekannt ist.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Wer Geburtstag hat."
+        },
+        "date": {
+          "name": "Datum",
+          "description": "JJJJ-MM-TT, ohne Jahr --MM-TT."
+        }
+      }
+    },
+    "remove_birthday": {
+      "name": "Geburtstag entfernen",
+      "description": "Entfernt den Geburtstag mit diesem Namen.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Wessen Geburtstag entfernt wird."
+        }
+      }
+    }
   }
 }

@@ -8,6 +8,8 @@ import { SLOTS } from "../lib/meals.ts";
 import { occurrencesOn } from "../lib/chores.ts";
 import { boxesOn, itemParts, mergeRows, packingDay, planFor } from "../lib/lunchbox.ts";
 import { closedReason, lunchDay, NO_LUNCH_AWAY } from "../lib/kita.ts";
+import { upcoming } from "../lib/birthdays.ts";
+import { birthdayLine, inDays } from "./birthdays.ts";
 import {
   icon,
   mdiBroom,
@@ -119,7 +121,7 @@ export class TodayView extends StoreElement {
     this.ensureForecast(this.weatherEntity);
   }
 
-  private go(path: "kalender" | "einkauf" | "essen" | "aufgaben"): void {
+  private go(path: "kalender" | "einkauf" | "essen" | "aufgaben" | "familie"): void {
     this.dispatchEvent(new CustomEvent("navigate", { detail: path, bubbles: true, composed: true }));
   }
 
@@ -263,7 +265,7 @@ export class TodayView extends StoreElement {
           <button type="button" class="panel__more" @click=${() => this.go("essen")}>${t("home.to_meals")} ${icon(mdiChevronRight)}</button>
         </section>
 
-        ${this.choresPanel(isoDate(today))} ${this.boxesPanel(now)}
+        ${this.birthdaysPanel(now)} ${this.choresPanel(isoDate(today))} ${this.boxesPanel(now)}
 
         <section class="panel">
           <header class="panel__head">
@@ -378,6 +380,31 @@ export class TodayView extends StoreElement {
       >
         ${t("home.to_boxes")} ${icon(mdiChevronRight)}
       </button>
+    </section>`;
+  }
+
+  /** Birthdays in the next two weeks: time for a present */
+  private birthdaysPanel(now: Date) {
+    const t = this.t;
+    const store = this.store;
+    const soon = upcoming(store.birthdays, now).filter((n) => n.days <= 14);
+    if (!soon.length) return nothing;
+    return html`<section class="panel">
+      <header class="panel__head">
+        <span class="panel__icon tile--chores" aria-hidden="true">🎂</span>
+        <h2>${t("home.birthdays")}</h2>
+      </header>
+      <ul class="agenda">
+        ${soon.slice(0, 4).map((n) => {
+          const member = store.member(n.birthday.member_id);
+          return html`<li class="agenda__item">
+            <span class="agenda__when">${inDays(n, t)}</span>
+            <span class="agenda__what"><strong>${birthdayLine(n, t)}</strong></span>
+            ${member ? html`<fp-avatar .member=${member} size="xs"></fp-avatar>` : html`<span class="agenda__emoji" aria-hidden="true">🎂</span>`}
+          </li>`;
+        })}
+      </ul>
+      <button type="button" class="panel__more" @click=${() => this.go("familie")}>${t("birthdays.title")} ${icon(mdiChevronRight)}</button>
     </section>`;
   }
 }

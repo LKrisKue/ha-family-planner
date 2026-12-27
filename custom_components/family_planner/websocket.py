@@ -144,6 +144,8 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_remove,
         ws_plan_copy_week,
         ws_lunch_away,
+        ws_birthday_save,
+        ws_birthday_delete,
         ws_sync_targets,
         ws_sync_set,
         ws_chore_save,
@@ -786,3 +788,30 @@ async def ws_sync_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
 def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
     """Days with lunch in the Kita (or school), and how closure days are recognised in the calendar."""
     store.async_set_lunch_away(msg["weekdays"], msg["closed_words"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/birthday/save",
+        vol.Optional("birthday_id"): ID,
+        vol.Required("name"): text(MAX_MEMBER_NAME * 2, 1),
+        vol.Required("date"): text(12, 5),
+        vol.Optional("member_id"): OPTIONAL_ID,
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_birthday_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    fields = {k: msg[k] for k in ("name", "date", "member_id") if k in msg}
+    if msg.get("birthday_id"):
+        fields["id"] = msg["birthday_id"]
+    return store.async_save_birthday(fields)
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/birthday/delete", vol.Required("birthday_id"): ID})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_birthday_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_delete_birthday(msg["birthday_id"])

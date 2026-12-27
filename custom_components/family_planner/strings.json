@@ -35,5 +35,31 @@
         "name": "Meals today"
       }
     }
+  },
+  "services": {
+    "set_birthday": {
+      "name": "Save birthday",
+      "description": "Adds a birthday to the family planner or updates the date of an existing one with the same name. It is shown every year, with the age when the year is known.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Who has the birthday."
+        },
+        "date": {
+          "name": "Date",
+          "description": "YYYY-MM-DD, without a year --MM-DD."
+        }
+      }
+    },
+    "remove_birthday": {
+      "name": "Remove birthday",
+      "description": "Removes the birthday with this name.",
+      "fields": {
+        "name": {
+          "name": "Name",
+          "description": "Whose birthday to remove."
+        }
+      }
+    }
   }
 }

@@ -179,6 +179,8 @@ export class FamilyView extends StoreElement {
             ${icon(mdiAccountSwitch)} ${t("family.switch_profile")}
           </button>
         </section>
+
+        <fp-birthday-list .store=${store} .t=${t}></fp-birthday-list>
       </div>
       ${this.profileSheet()} ${this.renameSheet()}
     `;

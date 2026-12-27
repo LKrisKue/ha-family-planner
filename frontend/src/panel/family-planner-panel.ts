@@ -247,7 +247,7 @@ export class FamilyPlannerPanel extends LitElement {
       return html`<fp-today-view
         .store=${props.store}
         .t=${props.t}
-        @navigate=${(e: CustomEvent<string>) => this.go(TABS.find((id) => TAB_PATHS[id] === e.detail) ?? "today")}
+        @navigate=${(e: CustomEvent<string>) => this.go((Object.keys(TAB_PATHS) as Tab[]).find((id) => TAB_PATHS[id] === e.detail) ?? "today")}
       ></fp-today-view>`;
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
     if (tab === "meals") return html`<fp-meals-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-meals-view>`;

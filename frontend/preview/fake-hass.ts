@@ -86,6 +86,11 @@ const data: Snapshot = {
   rewards,
   lunchbox_plans: fresh ? [] : [{ id: "p1", name: "Herbst/Winter", from_month: 10, to_month: 4, cycle_weeks: 2, cycle_start: cycleStartFor(new Date(), 1), notes: "Brotdosen abends packen", created_at: now() }],
   lunchbox_items: boxItems,
+  birthdays: fresh ? [] : [
+    (() => { const d = addDays(today, 3); return { id: "b1", name: "Oma Gisela", year: 1956, month: d.getMonth() + 1, day: d.getDate(), member_id: null, created_at: now() }; })(),
+    (() => { const d = addDays(today, 40); return { id: "b2", name: "Mila", year: 2020, month: d.getMonth() + 1, day: d.getDate(), member_id: "m3", created_at: now() }; })(),
+    { id: "b3", name: "Patenonkel Jens", year: null, month: 8, day: 12, member_id: null, created_at: now() },
+  ],
   meal_plan: fresh ? [] : [
     plan(0, "dinner", recipes[1], 4), plan(1, "dinner", recipes[0], 4), plan(2, "lunch", "Reste"), plan(3, "dinner", recipes[2], 6), plan(-7, "dinner", recipes[3]), plan(-6, "dinner", "Pizza"),
   ],
@@ -167,6 +172,15 @@ const upsertAny = (collection: "recipes" | "meal_plan" | "chores" | "rewards" | 
 };
 const memberIds = () => new Set(data.members.map((m) => m.id));
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "birthday/save": (m) => {
+    const [y, mo, d] = m.date.startsWith("--") ? [null, ...m.date.slice(2).split("-").map(Number)] : m.date.split("-").map(Number);
+    const old = data.birthdays.find((b) => b.id === m.birthday_id);
+    const row = { id: old?.id ?? id(), name: m.name, year: y, month: mo, day: d, member_id: m.member_id ?? null, created_at: now() };
+    data.birthdays = [...data.birthdays.filter((b) => b.id !== row.id), row];
+    emit("birthdays", "upsert", row.id, row);
+    return row;
+  },
+  "birthday/delete": (m) => { data.birthdays = data.birthdays.filter((b) => b.id !== m.birthday_id); emit("birthdays", "delete", m.birthday_id); },
   "meals/lunch_away": (m) => {
     data.family = { ...data.family, lunch_away: { weekdays: m.weekdays, closed_words: m.closed_words } };
     emit("family", "replace", "family", data.family);
@@ -307,14 +321,21 @@ const moment = (v: Date | string) => (typeof v === "string" ? { date: v } : { da
 
 /** Own events in the preview: single ones and weekly repetition are enough to look at */
 function ownEvents(from: Date, to: Date) {
-  return data.events.flatMap((e) => {
+  const birthdays = data.birthdays.flatMap((b) =>
+    [from.getFullYear(), from.getFullYear() + 1].map((y) => {
+      const s = new Date(y, b.month - 1, b.day);
+      const age = b.year ? y - b.year : null;
+      return { start: { date: isoDate(s) }, end: { date: isoDate(addDays(s, 1)) }, summary: `🎂 ${b.name}${age ? ` (${age})` : ""}`, uid: `birthday-${b.id}`, recurrence_id: null, s, en: addDays(s, 1) };
+    })
+  ).filter((o) => o.s < to && o.en > from);
+  return [...birthdays, ...data.events.flatMap((e) => {
     const start = new Date(e.start), end = new Date(e.end);
     const steps = e.repeat === "weekly" ? 20 : 1;
     return Array.from({ length: steps }, (_, i) => {
       const s = addDays(start, 7 * i), en = addDays(end, 7 * i);
       return { start: { dateTime: s.toISOString() }, end: { dateTime: en.toISOString() }, summary: e.title, location: e.location, description: e.notes, uid: e.id, recurrence_id: e.repeat === "none" ? null : localIso(s), s, en };
     }).filter((o) => o.s < to && o.en > from);
-  });
+  })];
 }
 
 export const fakeHass = {

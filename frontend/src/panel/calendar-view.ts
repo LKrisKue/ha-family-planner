@@ -176,7 +176,7 @@ export class CalendarView extends StoreElement {
     // "Jetzt" only on today's entry, not on every day of a multi-day event
     const happening = isNow(o, this.now) && isoDate(day) === isoDate(this.now);
     const source = this.store.calendarSources().find((s) => s.entityId === o.entityId);
-    const classes = ["event", o.own ? "" : "event--feed", o.holiday ? "event--holiday" : "", happening ? "event--now" : "", compact ? "event--compact" : ""]
+    const classes = ["event", o.own ? "" : "event--feed", o.holiday ? "event--holiday" : "", o.birthday ? "event--birthday" : "", happening ? "event--now" : "", compact ? "event--compact" : ""]
       .filter(Boolean)
       .join(" ");
     return html`<li>

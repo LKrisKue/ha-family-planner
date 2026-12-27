@@ -21,3 +21,16 @@ test("weekdays are Kita days unless a holiday or a closure day", () => {
   // Not set up: every lunch is planned as before
   assert.deepEqual(lunchDay(new Date(2027, 0, 4), events), { away: false, closed: null });
 });
+
+test("next birthday with age, Feb 29 in common years", async () => {
+  const { nextBirthday } = await import("../src/lib/birthdays.ts");
+  const b = { id: "b", name: "Lia", year: 2020, month: 2, day: 29, member_id: null, created_at: "" };
+  const n = nextBirthday(b, new Date(2026, 11, 27));
+  assert.equal(n.date.getMonth(), 1);
+  assert.equal(n.date.getDate(), 28);
+  assert.equal(n.age, 7);
+  assert.equal(n.days, 63);
+  const today = nextBirthday({ ...b, year: null, month: 12, day: 27 }, new Date(2026, 11, 27, 18));
+  assert.equal(today.days, 0);
+  assert.equal(today.age, null);
+});

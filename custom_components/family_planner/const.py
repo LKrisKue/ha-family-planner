@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "family_planner"
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 
 STORAGE_VERSION = 1
 
@@ -47,6 +47,7 @@ MAX_INGREDIENTS = 100
 PLAN_KEEP_DAYS = 120
 SLOTS = ("lunch", "dinner")
 MAX_CHORES = 300
+MAX_BIRTHDAYS = 1000
 MAX_REWARDS = 200
 COMPLETIONS_KEEP_DAYS = 120
 MAX_LUNCHBOX_PLANS = 10

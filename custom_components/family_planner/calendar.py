@@ -22,7 +22,12 @@ from homeassistant.util import dt as dt_util
 
 from . import PlannerConfigEntry
 from .const import DOMAIN
+from .logic.birthdays import occurrences as birthday_occurrences
+from .logic.birthdays import title as birthday_title
 from .logic.events import Occurrence, expand, from_rrule, to_rrule
+
+# Birthdays appear in the calendar but are kept in the planner's birthday list
+BIRTHDAY_UID = "birthday-"
 from .store import PlannerError, PlannerStore
 
 UPCOMING_DAYS = 400
@@ -117,7 +122,24 @@ class FamilyCalendarEntity(CalendarEntity):
 
     async def async_get_events(self, hass: HomeAssistant, start_date: datetime, end_date: datetime) -> list[CalendarEvent]:
         tz = dt_util.get_default_time_zone()
-        return [_event_of(o) for e in self._store.events.values() for o in expand(e, start_date, end_date, tz)]
+        events = [_event_of(o) for e in self._store.events.values() for o in expand(e, start_date, end_date, tz)]
+        first = dt_util.as_local(start_date).date()
+        last = dt_util.as_local(end_date).date() + timedelta(days=1)
+        for b in self._store.birthdays.values():
+            for day, age in birthday_occurrences(b, first, last):
+                if datetime.combine(day, datetime.min.time(), tzinfo=tz) < end_date and datetime.combine(
+                    day + timedelta(days=1), datetime.min.time(), tzinfo=tz
+                ) > start_date:
+                    events.append(
+                        CalendarEvent(
+                            start=day,
+                            end=day + timedelta(days=1),
+                            summary=birthday_title(b, age),
+                            uid=f"{BIRTHDAY_UID}{b['id']}",
+                            recurrence_id=day.strftime("%Y%m%d"),
+                        )
+                    )
+        return events
 
     async def async_create_event(self, **kwargs: Any) -> None:
         self._run(lambda: self._store.async_save_event(_fields_from_ha(kwargs)))
@@ -129,6 +151,7 @@ class FamilyCalendarEntity(CalendarEntity):
         recurrence_id: str | None = None,
         recurrence_range: str | None = None,
     ) -> None:
+        self._not_birthday(uid)
         old = self._store.events.get(uid, {})
         fields = {**_fields_from_ha(event), "member_ids": old.get("member_ids", [])}
         if recurrence_id:
@@ -141,7 +164,13 @@ class FamilyCalendarEntity(CalendarEntity):
         self, uid: str, recurrence_id: str | None = None, recurrence_range: str | None = None
     ) -> None:
         scope = "all" if not recurrence_id else "future" if recurrence_range == "THISANDFUTURE" else "one"
+        self._not_birthday(uid)
         self._run(lambda: self._store.async_delete_event(uid, recurrence_id, scope))
+
+    @staticmethod
+    def _not_birthday(uid: str) -> None:
+        if uid.startswith(BIRTHDAY_UID):
+            raise HomeAssistantError("Geburtstage änderst du im Familienplaner unter Familie → Geburtstage")
 
     @staticmethod
     def _run(action: Any) -> None:

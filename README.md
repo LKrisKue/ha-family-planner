@@ -87,6 +87,37 @@ mit „Kita zu“. Schließtage sind Termine in einem der gewählten Kalender, d
 (die Wörter lassen sich ändern). An Schließtagen zeigen die Kita-Boxen keine Boxen, und der Einkauf für nächste
 Woche lässt diese Tage aus.
 
+## Geburtstage
+
+Unter **Familie → Geburtstage** einmal eintragen (Name, Datum, Geburtsjahr darf fehlen). Sie erscheinen jedes Jahr
+im Kalender („🎂 Oma Erika (71)“, auch im Kalender-Eintrag des Planers in Home Assistant) und zwei Wochen vorher
+auf der Startseite.
+
+**Aus den iPhone-Kontakten übernehmen:** Die Aktion `family_planner.set_birthday` (Name, Datum `JJJJ-MM-TT`)
+legt einen Geburtstag an oder ändert einen gleichnamigen – mehrfaches Übertragen macht keine Doppelten.
+Eine Automation mit Webhook genügt:
+
+```yaml
+alias: Geburtstage vom iPhone übernehmen
+mode: queued
+max: 500
+triggers:
+  - trigger: webhook
+    webhook_id: geburtstage-EIGENE-ZUFALLSZEICHEN
+    allowed_methods: [POST]
+    local_only: false
+actions:
+  - action: family_planner.set_birthday
+    data:
+      name: "{{ trigger.json.name }}"
+      date: "{{ trigger.json.birthday }}"
+```
+
+Kurzbefehl: *Kontakte suchen* → *Wiederholen mit jedem Objekt* → *Wenn* Geburtstag hat einen beliebigen Wert →
+*Datum formatieren* (Eigenes: `yyyy-MM-dd`) → *Inhalte von URL abrufen* (POST, JSON: `name`, `birthday`) an
+`https://<Fernzugriff>/api/webhook/geburtstage-EIGENE-ZUFALLSZEICHEN`. Kontakte ohne Geburtsjahr (Apple speichert
+sie als 1604) erscheinen ohne Alter.
+
 ## Kita-Boxen
 
 Unter **Essen → Kita-Boxen** einen Plan als Excel-Datei (.xlsx) importieren. Erkannt wird pro Blatt eine

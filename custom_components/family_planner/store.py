@@ -21,6 +21,7 @@ from .const import (
     CATEGORIES,
     DOMAIN,
     COMPLETIONS_KEEP_DAYS,
+    MAX_BIRTHDAYS,
     MAX_CHORES,
     MAX_EVENTS,
     MAX_LUNCHBOX_ITEMS,
@@ -33,6 +34,7 @@ from .const import (
     SLOTS,
     STORAGE_VERSION,
 )
+from .logic.birthdays import parse_birthday
 from .logic.chores import assignee_for
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
@@ -54,6 +56,7 @@ COLLECTIONS = (
     "rewards",
     "lunchbox_plans",
     "lunchbox_items",
+    "birthdays",
 )
 
 type Change = dict[str, Any]
@@ -871,3 +874,46 @@ class PlannerStore:
         date.fromisoformat(cycle_start)
         for plan in list(self.data["lunchbox_plans"].values()):
             self._upsert("lunchbox_plans", plan["id"], {**plan, "cycle_start": cycle_start})
+
+    # ─── Birthdays ───────────────────────────────────────────────────────────
+
+    @property
+    def birthdays(self) -> dict[str, dict[str, Any]]:
+        return self.data["birthdays"]
+
+    @callback
+    def async_save_birthday(self, fields: dict[str, Any], *, by_name: bool = False) -> dict[str, Any]:
+        """Saves a birthday; with by_name an existing entry of the same name is updated (imports)."""
+        name = " ".join(fields["name"].split())
+        try:
+            year, month, day = parse_birthday(fields["date"])
+        except ValueError as err:
+            raise PlannerError("invalid", "Kein gültiges Datum") from err
+        old = self.birthdays.get(fields["id"]) if fields.get("id") else None
+        if fields.get("id") and old is None:
+            raise PlannerError("not_found", "Geburtstag nicht gefunden")
+        if old is None and by_name:
+            old = next((b for b in self.birthdays.values() if normalize(b["name"]) == normalize(name)), None)
+        if old is None and len(self.birthdays) >= MAX_BIRTHDAYS:
+            raise PlannerError("too_many", "Zu viele Geburtstage")
+        member_id = fields["member_id"] if "member_id" in fields else (old or {}).get("member_id")
+        birthday = {
+            "id": old["id"] if old else _new_id(),
+            "name": name,
+            "year": year,
+            "month": month,
+            "day": day,
+            "member_id": self.known_member(member_id),
+            "created_at": old["created_at"] if old else _now(),
+        }
+        return self._upsert("birthdays", birthday["id"], birthday)
+
+    @callback
+    def async_delete_birthday(self, birthday_id: str) -> None:
+        if birthday_id not in self.birthdays:
+            raise PlannerError("not_found", "Geburtstag nicht gefunden")
+        self._delete("birthdays", birthday_id)
+
+    def birthday_by_name(self, name: str) -> dict[str, Any] | None:
+        key = normalize(name)
+        return next((b for b in self.birthdays.values() if normalize(b["name"]) == key), None)

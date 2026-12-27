@@ -14,6 +14,7 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN, PANEL_PATH, PANEL_URL, STATIC_URL, VERSION
+from .services import async_register_services
 from .store import PlannerStore
 from .sync import ShoppingSync
 from .websocket import async_register_websocket
@@ -30,6 +31,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     folder = pathlib.Path(__file__).parent / "frontend"
     await hass.http.async_register_static_paths([StaticPathConfig(STATIC_URL, str(folder), True)])
     async_register_websocket(hass)
+    async_register_services(hass)
     return True
 
 

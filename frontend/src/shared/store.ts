@@ -4,6 +4,7 @@ import { addDays, startOfDay, startOfWeek } from "../lib/dates.ts";
 import { toOccurrence, type HaCalendarEvent, type Occurrence } from "../lib/events.ts";
 import type {
   CalendarSetting,
+  Birthday,
   Chore,
   Collection,
   CollectionItem,
@@ -74,6 +75,7 @@ export interface CalendarSource {
 
 const CALENDAR_REFRESH_MS = 5 * 60 * 1000;
 const MAX_WINDOWS = 12;
+const BIRTHDAY_UID = "birthday-";
 const windowKey = (from: Date, to: Date): string => `${from.getTime()}|${to.getTime()}`;
 
 export interface EventFields {
@@ -167,7 +169,7 @@ export class PlannerStore {
         this.data = { ...this.data, [event.collection]: this.apply(event.collection, event) };
       }
       // Own events or the choice of calendars changed: read the window again
-      if (event.collection === "events" || event.collection === "family") this.reloadCalendar();
+      if (event.collection === "events" || event.collection === "family" || event.collection === "birthdays") this.reloadCalendar();
     }
     this.notify();
   }
@@ -400,6 +402,11 @@ export class PlannerStore {
     const generation = this.calendarGeneration;
     const range = `start=${encodeURIComponent(from.toISOString())}&end=${encodeURIComponent(to.toISOString())}`;
     const events = this.data.events;
+    const birthdays = this.data.birthdays ?? [];
+    const birthdayMembers = (uid: string): string[] => {
+      const memberId = birthdays.find((b) => `${BIRTHDAY_UID}${b.id}` === uid)?.member_id;
+      return memberId ? [memberId] : [];
+    };
     const sources = this.calendarSources();
     const fetch = Promise.all(
       sources.map(async (source) => {
@@ -407,11 +414,15 @@ export class PlannerStore {
           const list = await hass.callApi<HaCalendarEvent[]>("GET", `calendars/${source.entityId}?${range}`);
           return list.map((e) =>
             toOccurrence(source.entityId, e, {
-              own: source.own,
+              // Birthdays come through the planner's calendar but are edited in the birthday list
+              own: source.own && !e.uid?.startsWith(BIRTHDAY_UID),
+              birthday: source.own && !!e.uid?.startsWith(BIRTHDAY_UID),
               holiday: source.holiday,
               // Own events name their people; a person's calendar belongs to that person
               memberIds: source.own
-                ? events.find((x) => x.id === e.uid)?.member_ids ?? []
+                ? e.uid?.startsWith(BIRTHDAY_UID)
+                  ? birthdayMembers(e.uid)
+                  : events.find((x) => x.id === e.uid)?.member_ids ?? []
                 : source.memberId
                   ? [source.memberId]
                   : [],
@@ -702,5 +713,21 @@ export class PlannerStore {
 
   setLunchAway(weekdays: number[], closedWords: string[]): Promise<unknown> {
     return this.call("meals/lunch_away", { weekdays, closed_words: closedWords });
+  }
+
+  // ─── Birthdays ───────────────────────────────────────────────────────────
+
+  get birthdays(): Birthday[] {
+    return this.data?.birthdays ?? [];
+  }
+
+  /** date: "1958-07-02", without a year "--07-02" */
+  saveBirthday(fields: { id?: string; name: string; date: string; member_id: string | null }): Promise<Birthday | undefined> {
+    const { id, ...rest } = fields;
+    return this.call<Birthday>("birthday/save", { ...rest, ...(id ? { birthday_id: id } : {}) });
+  }
+
+  deleteBirthday(id: string): Promise<unknown> {
+    return this.call("birthday/delete", { birthday_id: id });
   }
 }

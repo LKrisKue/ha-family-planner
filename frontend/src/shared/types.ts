@@ -162,6 +162,18 @@ export interface Reward {
   created_at: string;
 }
 
+export interface Birthday {
+  id: string;
+  name: string;
+  /** null: year unknown */
+  year: number | null;
+  month: number;
+  day: number;
+  /** A family member's own birthday */
+  member_id: string | null;
+  created_at: string;
+}
+
 export interface LunchboxPlan {
   id: string;
   name: string;
@@ -212,6 +224,7 @@ export interface Snapshot {
   rewards: Reward[];
   lunchbox_plans: LunchboxPlan[];
   lunchbox_items: LunchboxItem[];
+  birthdays: Birthday[];
   /** Entity id of the planner's own calendar */
   own_calendar?: string | null;
 }
@@ -235,9 +248,10 @@ export type Collection =
   | "completions"
   | "rewards"
   | "lunchbox_plans"
-  | "lunchbox_items";
+  | "lunchbox_items"
+  | "birthdays";
 
-export type CollectionItem = Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry | Chore | Completion | Reward | LunchboxPlan | LunchboxItem;
+export type CollectionItem = Member | ShoppingItem | Suggestion | FamilyEvent | Recipe | PlanEntry | Chore | Completion | Reward | LunchboxPlan | LunchboxItem | Birthday;
 
 export type PlannerEvent =
   | { type: "snapshot"; data: Snapshot; session: Session }
