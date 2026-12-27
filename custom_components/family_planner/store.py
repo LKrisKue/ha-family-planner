@@ -34,7 +34,7 @@ from .const import (
     SLOTS,
     STORAGE_VERSION,
 )
-from .logic.birthdays import parse_birthday
+from .logic.birthdays import clean_name, parse_birthday
 from .logic.chores import assignee_for
 from .logic.events import day_before, parse_moment
 from .logic.quantity import merge_quantities, parse_shopping_input
@@ -123,6 +123,7 @@ class PlannerStore:
             self.data[collection] = dict(stored.get(collection, {}))
         # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
         self._tidy_shopping_names()
+        self._tidy_birthday_names()
         oldest = (dt_util.now().date() - timedelta(days=PLAN_KEEP_DAYS)).isoformat()
         self.data["meal_plan"] = {k: e for k, e in self.data["meal_plan"].items() if e["date"] >= oldest}
         # Old completions only count as stars any more: fold them into the carry
@@ -415,6 +416,23 @@ class PlannerStore:
     @callback
     def async_save_later(self) -> None:
         self._store.async_delay_save(self._serialize, 1)
+
+    def _tidy_birthday_names(self) -> None:
+        """Before 0.8.1 names kept the salutation ("Frau Erika Muster"): drop it, merge what then matches."""
+        kept: dict[str, dict[str, Any]] = {}
+        for b in sorted(self.birthdays.values(), key=lambda x: x["created_at"]):
+            name = clean_name(b["name"])
+            key = normalize(name)
+            same = kept.get(key)
+            # The later entry wins, but a known year or profile is not lost
+            kept[key] = {
+                **b,
+                "id": same["id"] if same else b["id"],
+                "name": name,
+                "year": b["year"] if b.get("year") is not None else (same or {}).get("year"),
+                "member_id": b.get("member_id") or (same or {}).get("member_id"),
+            }
+        self.data["birthdays"] = {b["id"]: b for b in kept.values()}
 
     def _tidy_shopping_names(self) -> None:
         """Earlier versions kept "Butter," from "Butter, Käse": fold such suggestions into "Butter"."""
@@ -884,7 +902,7 @@ class PlannerStore:
     @callback
     def async_save_birthday(self, fields: dict[str, Any], *, by_name: bool = False) -> dict[str, Any]:
         """Saves a birthday; with by_name an existing entry of the same name is updated (imports)."""
-        name = " ".join(fields["name"].split())
+        name = clean_name(fields["name"])
         try:
             year, month, day = parse_birthday(fields["date"])
         except ValueError as err:

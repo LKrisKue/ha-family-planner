@@ -10,6 +10,20 @@ FIRST_REAL_YEAR = 1800
 _ISO = re.compile(r"^(\d{4}|-)-?(\d{2})-(\d{2})$")
 
 
+# Contacts often carry a salutation or title in front of the name: "Frau Dr. Erika Muster"
+_SALUTATION = re.compile(
+    r"^(?:(?:herr|frau|hr|fr|mr|mrs|ms|miss|dr|prof|dipl|ing|med|rer\. nat|dipl\.-ing|mag)\.?\s+)+",
+    re.IGNORECASE,
+)
+
+
+def clean_name(name: str) -> str:
+    """'Frau Dr. Erika Muster' → 'Erika Muster'; a name that is only a salutation stays as it is."""
+    name = " ".join(name.split())
+    stripped = _SALUTATION.sub("", name).strip()
+    return stripped or name
+
+
 def parse_birthday(value: str) -> tuple[int | None, int, int]:
     """'1958-07-02' → (1958, 7, 2); '1604-07-02' or '--07-02' → (None, 7, 2)."""
     match = _ISO.match(value.strip())

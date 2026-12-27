@@ -71,3 +71,38 @@ async def test_ws_rights(hass, entry, hass_ws_client, hass_read_only_access_toke
     await admin.send_json_auto_id({"type": f"{DOMAIN}/birthday/save", "name": "Mila", "date": "2021-05-03"})
     reply = await admin.receive_json()
     assert reply["result"]["year"] == 2021
+
+
+def test_salutations_are_dropped() -> None:
+    from custom_components.family_planner.logic.birthdays import clean_name
+
+    assert clean_name("Frau Erika Muster") == "Erika Muster"
+    assert clean_name("Herr Dr. med. Hans  Meier") == "Hans Meier"
+    assert clean_name("Prof. Dr. Lea Berg") == "Lea Berg"
+    assert clean_name("Frauke Herrmann") == "Frauke Herrmann"
+    assert clean_name("Herr") == "Herr"
+
+
+async def test_old_names_are_tidied(hass, hass_storage) -> None:
+    from pytest_homeassistant_custom_component.common import MockConfigEntry
+
+    entry = MockConfigEntry(domain=DOMAIN, data={}, entry_id="bd")
+    hass_storage[f"{DOMAIN}.bd"] = {
+        "version": 1,
+        "key": f"{DOMAIN}.bd",
+        "data": {
+            "birthdays": {
+                "a": {"id": "a", "name": "Frau Erika Muster", "year": 1956, "month": 3, "day": 14, "member_id": None, "created_at": "2026-12-27T10:00:00"},
+                "b": {"id": "b", "name": "Erika Muster", "year": None, "month": 3, "day": 15, "member_id": None, "created_at": "2026-12-27T11:00:00"},
+                "c": {"id": "c", "name": "Herr Hans Meier", "year": None, "month": 1, "day": 2, "member_id": None, "created_at": "2026-12-27T10:00:00"},
+            }
+        },
+    }
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    birthdays = sorted(entry.runtime_data.birthdays.values(), key=lambda b: b["name"])
+    assert [(b["name"], b["year"], b["day"]) for b in birthdays] == [("Erika Muster", 1956, 15), ("Hans Meier", None, 2)]
+    # Sending the contact again (with salutation) updates instead of duplicating
+    await hass.services.async_call(DOMAIN, "set_birthday", {"name": "Frau Erika Muster", "date": "1956-03-14"}, blocking=True)
+    assert len(entry.runtime_data.birthdays) == 2
