@@ -112,6 +112,7 @@ export class PlannerStore {
   private windows = new Map<string, CalendarWindow>();
   private calendarFetches = new Map<string, Promise<void>>();
   private calendarGeneration = 0;
+  private knownChanged = false;
   private unsubscribe?: Promise<() => void>;
   private activeId: string | null = readActive();
 
@@ -435,6 +436,7 @@ export class PlannerStore {
       this.windows.delete(key);
       this.windows.set(key, window);
       while (this.windows.size > MAX_WINDOWS) this.windows.delete(this.windows.keys().next().value!);
+      this.knownChanged = true;
       const current = this.calendar;
       // Shown now, or covered by what was just read: show it
       if (current && current.from >= from && current.to <= to) {
@@ -447,7 +449,11 @@ export class PlannerStore {
           loadedAt: window.loadedAt,
         };
         this.notify();
+      } else if (this.knownChanged) {
+        // Views that only look up known events (meal plan, lunchboxes) redraw
+        this.notify();
       }
+      this.knownChanged = false;
     });
     this.calendarFetches.set(key, fetch);
   }
@@ -678,5 +684,23 @@ export class PlannerStore {
     if (!id) return null;
     const states = this.hass?.states as Record<string, { attributes?: { friendly_name?: string } } | undefined> | undefined;
     return states?.[id]?.attributes?.friendly_name ?? id;
+  }
+
+  /**
+   * Events between two dates from what is already known (the shown window or a kept one);
+   * reads them in the background when nothing covers the range yet. Does not change the calendar view.
+   */
+  knownEvents(from: Date, to: Date): Occurrence[] {
+    const covers = (w: CalendarWindow | undefined) => !!w && w.loadedAt > 0 && w.from <= from && w.to >= to;
+    const window = covers(this.calendar) ? this.calendar : [...this.windows.values()].find(covers);
+    if (!window) {
+      this.prefetchCalendar(startOfWeek(from), addDays(startOfWeek(from), Math.max(14, Math.ceil((to.getTime() - from.getTime()) / 86400e3) + 7)));
+      return [];
+    }
+    return window.items.filter((o) => o.start < to && o.end > from);
+  }
+
+  setLunchAway(weekdays: number[], closedWords: string[]): Promise<unknown> {
+    return this.call("meals/lunch_away", { weekdays, closed_words: closedWords });
   }
 }

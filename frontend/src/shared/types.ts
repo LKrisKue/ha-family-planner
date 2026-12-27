@@ -109,6 +109,13 @@ export interface Family {
   lunchbox_notes?: string;
   /** To-do list (e.g. Bring!) the shopping list is kept in step with */
   shopping_sync?: string | null;
+  /** Lunch in the Kita (or school) on these ISO weekdays, unless a holiday or closure day */
+  lunch_away?: LunchAway;
+}
+
+export interface LunchAway {
+  weekdays: number[];
+  closed_words: string[];
 }
 
 export interface SyncTargets {

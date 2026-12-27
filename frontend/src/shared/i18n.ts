@@ -398,6 +398,21 @@ const de: Record<string, string> = {
   "shopping.sync.busy": "Wird abgeglichen …",
   "shopping.sync.failed": "Der Abgleich hat gerade nicht geklappt: {error}",
   "shopping.sync.active": "Abgleich mit {name}",
+  "plan.kita": "Kita",
+  "plan.kita_closed": "Kita zu",
+  "plan.kita_closed_plan": "Kita zu – Mittag planen",
+  "plan.kita_setup": "Mittags in der Kita? Einstellen",
+  "plan.kita_days": "Mittags in der Kita: {days}",
+  "plan.kita_change": "Ändern",
+  "lunch.title": "Mittagessen in der Kita",
+  "lunch.help": "An diesen Tagen essen die Kinder mittags in der Kita – das Mittagessen muss nicht geplant werden. An Feiertagen und Schließtagen wird es wieder zum normalen Feld.",
+  "lunch.weekdays": "Kita-Tage",
+  "lunch.words": "Schließtage im Kalender erkennen an",
+  "lunch.words_help": "Termine, deren Titel das enthält – mehrere mit Komma. Feiertage zählen immer, Schulferien nicht.",
+  "lunch.save": "Speichern",
+  "lunch.off": "Ausschalten – jedes Mittag planen",
+  "boxes.closed": "Die Kita ist zu ({name}) – keine Boxen nötig.",
+  "home.kita_closed": "Kita zu: {name}",
 };
 
 const en: typeof de = {
@@ -799,6 +814,21 @@ const en: typeof de = {
   "shopping.sync.busy": "Syncing …",
   "shopping.sync.failed": "Syncing didn’t work just now: {error}",
   "shopping.sync.active": "Synced with {name}",
+  "plan.kita": "Kita",
+  "plan.kita_closed": "Kita closed",
+  "plan.kita_closed_plan": "Kita closed – plan lunch",
+  "plan.kita_setup": "Lunch at the Kita? Set it up",
+  "plan.kita_days": "Lunch at the Kita: {days}",
+  "plan.kita_change": "Change",
+  "lunch.title": "Lunch at the Kita",
+  "lunch.help": "On these days the children have lunch at the Kita – no lunch to plan. On public holidays and closure days it becomes a normal slot again.",
+  "lunch.weekdays": "Kita days",
+  "lunch.words": "Recognise closure days in the calendar by",
+  "lunch.words_help": "Events whose title contains this – several separated by commas. Public holidays always count, school holidays don’t.",
+  "lunch.save": "Save",
+  "lunch.off": "Turn off – plan every lunch",
+  "boxes.closed": "The Kita is closed ({name}) – no boxes needed.",
+  "home.kita_closed": "Kita closed: {name}",
 };
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

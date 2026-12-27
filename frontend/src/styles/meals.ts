@@ -280,4 +280,16 @@ export const mealsStyles = css`
 .stepper svg { width: 20px; height: 20px; }
 .heart svg { width: 24px; height: 24px; }
 .heart--on { color: #d6336c; }
+
+/* Kita days: lunch is eaten there */
+.kita-line { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; margin: 0; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 500; }
+.kita-line .link-btn, button.kita-line { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; }
+button.kita-line { align-self: flex-start; font-size: var(--fs-small); }
+.kita-note { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--danger, #c0392b) 14%, transparent); color: var(--danger, #c0392b); font-size: 0.75rem; font-weight: 600; }
+.kita-slot { font-size: var(--fs-small); font-weight: 600; color: var(--ink-soft); }
+.kita-slot--closed { display: block; color: var(--danger, #c0392b); }
+.week-cell--away { border-style: dotted; background: transparent; }
+.week-cell--closed { border-color: color-mix(in srgb, var(--danger, #c0392b) 60%, transparent); border-style: dashed; color: var(--danger, #c0392b); }
+.slot--away .slot__meal--empty { color: var(--ink-soft); font-weight: 600; }
+.slot--closed .slot__meal--empty { color: var(--danger, #c0392b); font-weight: 600; }
 `;

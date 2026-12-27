@@ -133,3 +133,11 @@ export const weekdayShort = (iso: number, language: string): string =>
   new Intl.DateTimeFormat(language, { weekday: "short" }).format(new Date(2024, 0, iso));
 
 export const today = (): string => isoDate(new Date());
+
+/** [1,2,3,4,5] → "Mo–Fr"; [1,3] → "Mo, Mi" */
+export function describeWeekdays(days: number[], language: string): string {
+  const sorted = [...new Set(days)].sort();
+  const run = sorted.length > 2 && sorted.every((d, i) => i === 0 || d === sorted[i - 1] + 1);
+  if (run) return `${weekdayShort(sorted[0], language)}–${weekdayShort(sorted[sorted.length - 1], language)}`;
+  return sorted.map((d) => weekdayShort(d, language)).join(", ");
+}

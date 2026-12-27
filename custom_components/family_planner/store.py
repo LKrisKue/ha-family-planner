@@ -99,6 +99,9 @@ class PlannerStore:
             "lunchbox_notes": "",
             # entity_id of the to-do list the shopping list is synced with (e.g. Bring!)
             "shopping_sync": None,
+            # Lunch is eaten elsewhere (Kita, school) on these ISO weekdays – unless a holiday or a
+            # closure day: an event whose title contains one of the words
+            "lunch_away": {"weekdays": [], "closed_words": ["Kita geschlossen"]},
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
         # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
@@ -180,6 +183,15 @@ class PlannerStore:
     @callback
     def async_set_family(self, name: str) -> None:
         self.family = {**self.family, "name": name.strip()}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_lunch_away(self, weekdays: list[int], closed_words: list[str]) -> None:
+        words = [w.strip() for w in closed_words if w.strip()]
+        self.family = {
+            **self.family,
+            "lunch_away": {"weekdays": sorted(set(weekdays)), "closed_words": list(dict.fromkeys(words))},
+        }
         self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     @callback

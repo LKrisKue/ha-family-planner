@@ -78,6 +78,15 @@ Design, hell, dunkel oder eigenes Theme.
 - **To-do-Entität „<Familie> Aufgaben heute“** (z. B. `todo.familie_berger_aufgaben_heute`): die Aufgaben des
   Tages mit Namen, wer dran ist – zum Abhaken aus einer Karte oder per Sprache.
 
+## Mittagessen in der Kita
+
+Unter **Essen → Wochenplan** „Mittags in der Kita? Einstellen“ antippen und die Kita-Tage wählen (meist Mo–Fr).
+An diesen Tagen steht beim Mittag nur „Kita“ – nichts zu planen. An **Feiertagen** (eintägige Einträge eines
+Feiertagskalenders; Schulferien zählen nicht) und an **Schließtagen** wird das Mittag wieder ein normales Feld
+mit „Kita zu“. Schließtage sind Termine in einem der gewählten Kalender, deren Titel „Kita geschlossen“ enthält
+(die Wörter lassen sich ändern). An Schließtagen zeigen die Kita-Boxen keine Boxen, und der Einkauf für nächste
+Woche lässt diese Tage aus.
+
 ## Kita-Boxen
 
 Unter **Essen → Kita-Boxen** einen Plan als Excel-Datei (.xlsx) importieren. Erkannt wird pro Blatt eine

@@ -144,3 +144,16 @@ async def test_meals_sensor(hass, entry) -> None:
     assert state.state == "Pfannkuchen"
     assert state.attributes["lunch"] == "Pfannkuchen"
     assert state.attributes["dinner"] is None
+
+
+async def test_lunch_away_settings(hass, entry, hass_ws_client, hass_read_only_access_token) -> None:
+    store = entry.runtime_data
+    assert store.family["lunch_away"] == {"weekdays": [], "closed_words": ["Kita geschlossen"]}
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": "family_planner/meals/lunch_away", "weekdays": [5, 1, 2, 3, 4], "closed_words": ["Kita geschlossen", " Schließtag ", ""]})
+    assert (await client.receive_json())["success"]
+    assert store.family["lunch_away"] == {"weekdays": [1, 2, 3, 4, 5], "closed_words": ["Kita geschlossen", "Schließtag"]}
+    store.async_save_member({"name": "Tom", "avatar": "🐻", "color": "sky", "role": "adult"})
+    tablet = await hass_ws_client(hass, hass_read_only_access_token)
+    await tablet.send_json_auto_id({"type": "family_planner/meals/lunch_away", "weekdays": [], "closed_words": []})
+    assert (await tablet.receive_json())["error"]["code"] == "unauthorized"

@@ -98,6 +98,7 @@ const data: Snapshot = {
   family: {
     name: "Familie Berger",
     star_carry: fresh ? {} : { m3: 12, m4: 4 },
+    lunch_away: { weekdays: fresh ? [] : [1, 2, 3, 4, 5], closed_words: ["Kita geschlossen"] },
     lunchbox_notes: fresh ? "" : "Packregeln\nNüsse – bitte keine ganzen Nüsse\nTrinken – nur Wasser oder ungesüßter Tee",
     calendars: params.has("nocal") ? [] : [
       { entity_id: "calendar.cloud_familie", member_id: null, holidays: false },
@@ -166,6 +167,10 @@ const upsertAny = (collection: "recipes" | "meal_plan" | "chores" | "rewards" | 
 };
 const memberIds = () => new Set(data.members.map((m) => m.id));
 const handlers: Record<string, (m: Msg) => unknown> = {
+  "meals/lunch_away": (m) => {
+    data.family = { ...data.family, lunch_away: { weekdays: m.weekdays, closed_words: m.closed_words } };
+    emit("family", "replace", "family", data.family);
+  },
   "shopping/sync_targets": () => ({
     lists: [
       { entity_id: "todo.wocheneinkauf", name: "Wocheneinkauf", integration: "bring" },
@@ -276,6 +281,7 @@ const external: Record<string, { summary: string; start: Date | string; end: Dat
   "calendar.cloud_familie": [
     { summary: "Weihnachten bei Oma", start: at(-2, 16), end: at(4, 12) },
     { summary: "Zahnarzt", start: at(1, 8, 30), end: at(1, 9, 15), location: "Praxis Dr. Weiß" },
+    { summary: "Kita geschlossen", start: isoDate(addDays(today, 4)), end: isoDate(addDays(today, 5)) },
   ],
   "calendar.cloud_paul": [{ summary: "Laternenfest Kita", start: at(3, 15), end: at(3, 17) }],
   "calendar.cloud_emma": [],

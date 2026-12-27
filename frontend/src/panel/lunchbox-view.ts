@@ -3,6 +3,7 @@ import { property, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import type { FpSheet } from "../components/fp-sheet.ts";
 import { addDays, isoDate, startOfDay, startOfWeek } from "../lib/dates.ts";
+import { closedReason, NO_LUNCH_AWAY } from "../lib/kita.ts";
 import {
   boxesOn,
   cycleStartFor,
@@ -69,19 +70,19 @@ export class LunchboxView extends StoreElement {
     return new Intl.DateTimeFormat(this.language, { weekday: "long" }).format(d);
   }
 
-  /** A public holiday from a calendar marked as holiday calendar */
-  private holiday(d: Date): string | null {
-    const from = startOfWeek(this.day);
-    this.store.loadCalendar(from, addDays(from, 7));
-    const start = startOfDay(d);
-    const end = addDays(start, 1);
-    return this.store.calendar?.items.find((o) => o.holiday && o.start < end && o.end > start)?.title ?? null;
+  /** Kita closed that day: a public holiday or a closure event like "Kita geschlossen" */
+  private closed(d: Date): string | null {
+    const from = startOfWeek(d);
+    return closedReason(d, this.store.knownEvents(from, addDays(from, 7)), this.store.data?.family.lunch_away ?? NO_LUNCH_AWAY);
   }
 
   private shopNextWeek(): void {
     const store = this.store;
     const monday = addDays(startOfWeek(this.day), 7);
-    const lists = Array.from({ length: 5 }, (_, i) => addDays(monday, i)).flatMap((d) =>
+    const lists = Array.from({ length: 5 }, (_, i) => addDays(monday, i))
+      // No boxes on days the Kita is closed
+      .filter((d) => !this.closed(d))
+      .flatMap((d) =>
       boxesOn(planFor(store.lunchboxPlans, d), store.lunchboxItems, d).flatMap((b) => b.rows.map((r) => r.items))
     );
     const names = shoppingCandidates(lists);
@@ -150,7 +151,7 @@ export class LunchboxView extends StoreElement {
     const weekStart = startOfWeek(day);
     const plan = planFor(plans, day);
     const week = plan ? cycleWeek(plan, day) : null;
-    const holiday = this.holiday(day);
+    const closed = this.closed(day);
     const notes = store.data?.family.lunchbox_notes ?? "";
     const thisWeek = plan ? cycleWeek(plan, new Date()) : 1;
     return html`<div class="boxes-head">
@@ -180,8 +181,10 @@ export class LunchboxView extends StoreElement {
         <button type="button" class="icon-btn" aria-label=${t("calendar.next")} @click=${() => (this.day = addDays(weekStart, 7))}>${icon(mdiChevronRight)}</button>
       </div>
       <h2 class="group__title">${t("boxes.for_day", { day: this.dayLabel(day) })}</h2>
-      ${holiday ? html`<p class="notice notice--holiday">${t("boxes.holiday", { name: holiday })}</p>` : nothing}
-      ${!plan
+      ${closed ? html`<p class="notice notice--holiday">${t("boxes.closed", { name: closed })}</p>` : nothing}
+      ${closed
+        ? nothing
+        : !plan
         ? html`<p class="help-text">${t("boxes.no_plan_season")}</p>`
         : html`<div class=${this.wide ? "box-columns" : "stack"}>${this.dayBoxes(day)}</div>`}
       <div class="btn-row">

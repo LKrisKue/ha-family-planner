@@ -3,6 +3,8 @@ import { property, state } from "lit/decorators.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
 import { addDays, isoDate, startOfWeek } from "../lib/dates.ts";
+import { describeWeekdays } from "../lib/chores.ts";
+import { lunchDay, NO_LUNCH_AWAY } from "../lib/kita.ts";
 import { combineIngredients, missingIngredients, scaleIngredients, SLOTS, type Slot } from "../lib/meals.ts";
 import {
   icon,
@@ -14,7 +16,7 @@ import {
   mdiPlus,
   mdiTimerOutline,
 } from "../shared/icons.ts";
-import type { Ingredient, PlanEntry, Recipe } from "../shared/types.ts";
+import type { Ingredient, LunchAway, PlanEntry, Recipe } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
 import { mealsStyles } from "../styles/meals.ts";
@@ -28,7 +30,8 @@ export type MealSheet =
   | { type: "slot"; date: string; slot: Slot; entry?: PlanEntry }
   | { type: "detail"; id: string; servings?: number | null }
   | { type: "editor"; id: string | null }
-  | { type: "shopping"; ingredients: Ingredient[] };
+  | { type: "shopping"; ingredients: Ingredient[] }
+  | { type: "lunch-away" };
 
 const readView = (): View => {
   try {
@@ -113,6 +116,21 @@ export class MealsView extends StoreElement {
     }
   }
 
+  /** "Mittags in der Kita: Mo–Fr · Ändern" – or an offer to set it up */
+  private lunchAwayLine(settings: LunchAway) {
+    const t = this.t;
+    const manage = this.store.canManage;
+    const open = () => (this.sheet = { type: "lunch-away" });
+    if (!settings.weekdays.length) {
+      return manage ? html`<button type="button" class="link-btn kita-line" @click=${open}>🏫 ${t("plan.kita_setup")}</button>` : nothing;
+    }
+    const days = describeWeekdays(settings.weekdays, this.language);
+    return html`<p class="kita-line">
+      🏫 ${t("plan.kita_days", { days })}
+      ${manage ? html`<button type="button" class="link-btn" @click=${open}>${t("plan.kita_change")}</button>` : nothing}
+    </p>`;
+  }
+
   private planView() {
     const t = this.t;
     const today = isoDate(new Date());
@@ -124,6 +142,9 @@ export class MealsView extends StoreElement {
     const dateLabel = new Intl.DateTimeFormat(this.language, { day: "numeric", month: "numeric" });
     const weekLabel = t("plan.week_of", { date: new Intl.DateTimeFormat(this.language, { day: "numeric", month: "long" }).format(this.weekStart) });
     const at = (date: string, slot: Slot) => entries.find((e) => e.date === date && e.slot === slot);
+    const lunchSettings = this.store.data?.family.lunch_away ?? NO_LUNCH_AWAY;
+    const weekEvents = lunchSettings.weekdays.length ? this.store.knownEvents(this.weekStart, addDays(this.weekStart, 7)) : [];
+    const kita = (day: Date) => lunchDay(day, weekEvents, lunchSettings);
     const open = (date: string, slot: Slot) => (this.sheet = { type: "slot", date, slot, entry: at(date, slot) });
 
     const grid = html`<div class="week-grid" role="table" aria-label=${weekLabel}>
@@ -133,6 +154,7 @@ export class MealsView extends StoreElement {
         return html`<div role="columnheader" class="week-grid__day ${date === today ? "week-grid__day--today" : ""} ${date < today ? "week-grid__day--past" : ""}">
           <strong>${dayLabel.format(day)}</strong><span>${dateLabel.format(day)}</span>
           ${date === today ? html`<span class="badge">${t("plan.today")}</span>` : nothing}
+          ${kita(day).closed ? html`<span class="kita-note">${kita(day).closed}</span>` : nothing}
         </div>`;
       })}
       ${SLOTS.map((slot) => {
@@ -142,7 +164,15 @@ export class MealsView extends StoreElement {
             const date = isoDate(day);
             const entry = at(date, slot);
             const recipe = this.store.recipe(entry?.recipe_id);
-            const classes = ["week-cell", entry ? "week-cell--filled" : "week-cell--empty", date === today ? "week-cell--today" : "", date < today ? "week-cell--past" : ""].join(" ");
+            const day_ = slot === "lunch" ? kita(day) : { away: false, closed: null };
+            const classes = [
+              "week-cell",
+              entry ? "week-cell--filled" : "week-cell--empty",
+              !entry && day_.away ? "week-cell--away" : "",
+              !entry && day_.closed ? "week-cell--closed" : "",
+              date === today ? "week-cell--today" : "",
+              date < today ? "week-cell--past" : "",
+            ].join(" ");
             const label = entry ? `${dayLabel.format(day)}, ${slotName}: ${entry.title}` : `${dayLabel.format(day)}: ${t("plan.plan_slot", { slot: slotName })}`;
             return html`<button type="button" role="cell" class=${classes} aria-label=${label} @click=${() => open(date, slot)}>
               ${entry
@@ -152,7 +182,11 @@ export class MealsView extends StoreElement {
                       ${recipe ? html`<span>${t("recipes.servings_count", { n: entry.servings ?? recipe.servings })}</span>` : nothing}
                       ${this.listStatus(this.missingCount(entry, recipe, today))}
                     </span>`
-                : icon(mdiPlus)}
+                : day_.away
+                  ? html`<span class="kita-slot">🏫 ${t("plan.kita")}</span>`
+                  : day_.closed
+                    ? html`${icon(mdiPlus)}<span class="kita-slot kita-slot--closed">${t("plan.kita_closed")}</span>`
+                    : icon(mdiPlus)}
             </button>`;
           })}`;
       })}
@@ -165,14 +199,24 @@ export class MealsView extends StoreElement {
           <h3 class="day__head">
             <span>${dayLabel.format(day)}</span><span class="day__date">${dateLabel.format(day)}</span>
             ${date === today ? html`<span class="badge">${t("plan.today")}</span>` : nothing}
+            ${kita(day).closed ? html`<span class="kita-note">${kita(day).closed}</span>` : nothing}
           </h3>
           ${SLOTS.map((slot) => {
             const entry = at(date, slot);
             const recipe = this.store.recipe(entry?.recipe_id);
             const slotName = t(`plan.slot.${slot}`);
-            return html`<button type="button" class="slot ${entry ? "" : "slot--empty"}" @click=${() => open(date, slot)}>
+            const day_ = slot === "lunch" ? kita(day) : { away: false, closed: null };
+            return html`<button
+              type="button"
+              class="slot ${entry ? "" : "slot--empty"} ${!entry && day_.away ? "slot--away" : ""} ${!entry && day_.closed ? "slot--closed" : ""}"
+              @click=${() => open(date, slot)}
+            >
               <span class="slot__label">${slotName}</span>
-              ${entry
+              ${!entry && day_.away
+                ? html`<span class="slot__meal slot__meal--empty">🏫 ${t("plan.kita")}</span>`
+                : !entry && day_.closed
+                  ? html`<span class="slot__meal slot__meal--empty">${icon(mdiPlus)} ${t("plan.kita_closed_plan")}</span>`
+                  : entry
                 ? html`<span class="slot__meal">
                     <span class="slot__emoji" aria-hidden="true">${recipe?.emoji ?? "🍽️"}</span>
                     <span class="slot__text"><span class="slot__title">${entry.title}</span>${this.listStatus(this.missingCount(entry, recipe, today))}</span>
@@ -195,6 +239,7 @@ export class MealsView extends StoreElement {
         </div>
         <button type="button" class="icon-btn" aria-label=${t("plan.next_week")} @click=${() => (this.weekStart = addDays(this.weekStart, 7))}>${icon(mdiChevronRight)}</button>
       </div>
+      ${this.lunchAwayLine(lunchSettings)}
       ${this.wide ? grid : list}
       <div class="btn-row">
         <button type="button" class="btn" @click=${() => (this.sheet = { type: "shopping", ingredients: this.weekIngredients(entries, today) })}>
@@ -303,7 +348,6 @@ export class MealsView extends StoreElement {
       message: (e: CustomEvent<string>) => this.say(e.detail),
       closed: () => (this.sheet = undefined),
     };
-    const key = JSON.stringify([sheet.type, "id" in sheet ? sheet.id : "date" in sheet ? `${sheet.date}${sheet.slot}` : Date.now()]);
     let element;
     if (sheet.type === "slot") {
       element = html`<fp-plan-slot-sheet .store=${store} .t=${t} .date=${sheet.date} .slot=${sheet.slot} .entry=${sheet.entry} @open-sheet=${events.open} @message=${events.message} @closed=${events.closed}></fp-plan-slot-sheet>`;
@@ -311,9 +355,12 @@ export class MealsView extends StoreElement {
       element = html`<fp-recipe-detail .store=${store} .t=${t} .recipeId=${sheet.id} .initialServings=${sheet.servings ?? null} @open-sheet=${events.open} @message=${events.message} @closed=${events.closed}></fp-recipe-detail>`;
     } else if (sheet.type === "editor") {
       element = html`<fp-recipe-editor .store=${store} .t=${t} .recipeId=${sheet.id} @open-sheet=${events.open} @message=${events.message} @closed=${events.closed}></fp-recipe-editor>`;
+    } else if (sheet.type === "lunch-away") {
+      element = html`<fp-lunch-away-sheet .store=${store} .t=${t} @closed=${events.closed}></fp-lunch-away-sheet>`;
     } else {
       element = html`<fp-to-shopping-sheet .store=${store} .t=${t} .ingredients=${sheet.ingredients} @open-sheet=${events.open} @message=${events.message} @closed=${events.closed}></fp-to-shopping-sheet>`;
     }
-    return keyed(key, element);
+    // A new sheet object = a fresh element; redraws while it is open keep its state
+    return keyed(sheet, element);
   }
 }

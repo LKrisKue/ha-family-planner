@@ -7,6 +7,7 @@ import { categoryEmoji } from "../lib/shopping.ts";
 import { SLOTS } from "../lib/meals.ts";
 import { occurrencesOn } from "../lib/chores.ts";
 import { boxesOn, itemParts, mergeRows, packingDay, planFor } from "../lib/lunchbox.ts";
+import { closedReason, lunchDay, NO_LUNCH_AWAY } from "../lib/kita.ts";
 import {
   icon,
   mdiBroom,
@@ -189,6 +190,11 @@ export class TodayView extends StoreElement {
       const entry = store.plan.find((e) => e.date === todayIso && e.slot === slot);
       return entry ? [{ slot, entry, recipe: store.recipe(entry.recipe_id) }] : [];
     });
+    const lunchSettings = store.data?.family.lunch_away ?? NO_LUNCH_AWAY;
+    const kitaLunch =
+      lunchSettings.weekdays.length > 0 &&
+      !meals.some((m) => m.slot === "lunch") &&
+      lunchDay(now, store.knownEvents(startOfDay(now), addDays(startOfDay(now), 1)), lunchSettings).away;
 
     return html`<div class="home">
       <header class="home-head">
@@ -233,9 +239,16 @@ export class TodayView extends StoreElement {
             <span class="panel__icon tile--meals" aria-hidden="true">${icon(mdiSilverwareForkKnife)}</span>
             <h2>${t("home.meals")}</h2>
           </header>
-          ${meals.length === 0
+          ${meals.length === 0 && !kitaLunch
             ? html`<p class="panel__empty">${t("home.no_meals")}</p>`
             : html`<ul class="agenda">
+                ${kitaLunch
+                  ? html`<li class="agenda__item agenda__item--meal">
+                      <span class="agenda__when">${t("plan.slot.lunch")}</span>
+                      <span class="agenda__what"><strong>${t("plan.kita")}</strong></span>
+                      <span class="agenda__emoji" aria-hidden="true">🏫</span>
+                    </li>`
+                  : nothing}
                 ${meals.map(
                   ({ slot, entry, recipe }) => html`<li class="agenda__item agenda__item--meal">
                     <span class="agenda__when">${t(`plan.slot.${slot}`)}</span>
@@ -317,6 +330,7 @@ export class TodayView extends StoreElement {
     const day = packingDay(now);
     const boxes = boxesOn(planFor(store.lunchboxPlans, day), store.lunchboxItems, day);
     if (!boxes.length) return nothing;
+    const closed = closedReason(day, store.knownEvents(startOfDay(day), addDays(startOfDay(day), 1)), store.data?.family.lunch_away ?? NO_LUNCH_AWAY);
     const today = startOfDay(now);
     const label =
       isoDate(day) === isoDate(today)
@@ -330,7 +344,9 @@ export class TodayView extends StoreElement {
         <h2>${t("home.boxes")}</h2>
         <span class="count-chip">${t("home.boxes_for", { day: label })}</span>
       </header>
-      <ul class="mini-boxes">
+      ${closed
+        ? html`<p class="panel__empty">${t("home.kita_closed", { name: closed })}</p>`
+        : html`<ul class="mini-boxes">
         ${boxes.map(
           ({ box, rows }) => html`<li>
             <strong>${box}</strong>
@@ -347,7 +363,7 @@ export class TodayView extends StoreElement {
             )}
           </li>`
         )}
-      </ul>
+      </ul>`}
       <button
         type="button"
         class="panel__more"

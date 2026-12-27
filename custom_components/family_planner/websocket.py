@@ -143,6 +143,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_set,
         ws_plan_remove,
         ws_plan_copy_week,
+        ws_lunch_away,
         ws_sync_targets,
         ws_sync_set,
         ws_chore_save,
@@ -770,3 +771,18 @@ async def ws_sync_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
         raise PlannerError("not_loaded", "Der Familienplaner ist nicht geladen")
     await store.sync.async_set_target(entity_id)
     return {"current": entity_id, "error": store.sync.last_error}
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/meals/lunch_away",
+        vol.Required("weekdays"): vol.All([vol.All(int, vol.Range(min=1, max=7))], vol.Length(max=7)),
+        vol.Required("closed_words"): vol.All([text(60)], vol.Length(max=10)),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Days with lunch in the Kita (or school), and how closure days are recognised in the calendar."""
+    store.async_set_lunch_away(msg["weekdays"], msg["closed_words"])
