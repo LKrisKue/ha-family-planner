@@ -50,3 +50,11 @@ test("repeat descriptions read naturally", () => {
   assert.equal(describeRepeat(chore({ weekdays: [1, 2, 3, 4, 5] }), t, "de"), "chores.repeat.desc.workdays:");
   assert.equal(describeRepeat(chore(), t, "de"), "chores.repeat.desc.weekly:Mo, Do");
 });
+
+test("a chore moved for one day", () => {
+  const c = chore({ assignee_id: "a", repeat: "daily", weekdays: [], moved: { "2027-01-05": "b", "2027-01-06": "" } });
+  const ids = new Set(["a", "b"]);
+  assert.equal(assigneeFor(c, "2027-01-04", ids), "a");
+  assert.equal(assigneeFor(c, "2027-01-05", ids), "b");
+  assert.equal(assigneeFor(c, "2027-01-06", ids), null);
+});

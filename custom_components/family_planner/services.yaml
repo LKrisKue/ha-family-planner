@@ -10,6 +10,11 @@ set_birthday:
       example: "1956-03-14"
       selector:
         text:
+    nickname:
+      required: false
+      example: "Oma Gisi"
+      selector:
+        text:
 remove_birthday:
   fields:
     name:

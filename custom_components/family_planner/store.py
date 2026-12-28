@@ -720,10 +720,29 @@ class PlannerStore:
             "assignee_id": None if rotation else self.known_member(fields.get("assignee_id")),
             "rotation": rotation,
             "stars": fields["stars"],
+            # One-day moves stay when the chore is edited
+            "moved": (old or {}).get("moved", {}),
             "created_by": old["created_by"] if old else self.known_member(by),
             "created_at": old["created_at"] if old else _now(),
         }
         return self._upsert("chores", chore["id"], chore)
+
+    @callback
+    def async_move_chore(self, chore_id: str, due_date: str, member_id: str | None, always: bool) -> dict[str, Any]:
+        """Someone else does it: just this day, or from now on (not for chores that take turns)."""
+        chore = self._chore(chore_id)
+        date.fromisoformat(due_date)
+        member_id = self.known_member(member_id)
+        if always:
+            if chore["rotation"]:
+                raise PlannerError("invalid", "Eine Aufgabe, die reihum geht, lässt sich nur für einen Tag verschieben")
+            moved = {d: m for d, m in chore.get("moved", {}).items() if d != due_date}
+            return self._upsert("chores", chore_id, {**chore, "assignee_id": member_id, "moved": moved})
+        today = dt_util.now().date().isoformat()
+        # Old moves are history: only today and later are kept
+        moved = {d: m for d, m in chore.get("moved", {}).items() if d >= today}
+        moved[due_date] = member_id or ""
+        return self._upsert("chores", chore_id, {**chore, "moved": moved})
 
     @callback
     def async_delete_chore(self, chore_id: str) -> None:
@@ -915,9 +934,14 @@ class PlannerStore:
         if old is None and len(self.birthdays) >= MAX_BIRTHDAYS:
             raise PlannerError("too_many", "Zu viele Geburtstage")
         member_id = fields["member_id"] if "member_id" in fields else (old or {}).get("member_id")
+        nickname = " ".join((fields.get("nickname") or "").split())
+        if not nickname and (by_name or "nickname" not in fields):
+            # An import without a nickname keeps the one typed in the planner
+            nickname = (old or {}).get("nickname") or ""
         birthday = {
             "id": old["id"] if old else _new_id(),
             "name": name,
+            "nickname": nickname or None,
             "year": year,
             "month": month,
             "day": day,

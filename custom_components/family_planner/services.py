@@ -16,6 +16,8 @@ SET_BIRTHDAY = vol.Schema(
         vol.Required("name"): vol.All(cv.string, vol.Strip, vol.Length(min=1, max=MAX_MEMBER_NAME * 2)),
         # "1958-07-02"; without a year "--07-02" (Apple's 1604 also counts as "no year")
         vol.Required("date"): vol.All(cv.string, vol.Strip, vol.Length(max=12)),
+        # Shown instead of the name ("Oma Gisi"); empty keeps the one already saved
+        vol.Optional("nickname"): vol.Any(None, vol.All(cv.string, vol.Strip, vol.Length(max=MAX_MEMBER_NAME * 2))),
     }
 )
 REMOVE_BIRTHDAY = vol.Schema({vol.Required("name"): vol.All(cv.string, vol.Strip, vol.Length(min=1, max=MAX_MEMBER_NAME * 2))})
@@ -34,7 +36,7 @@ def async_register_services(hass: HomeAssistant) -> None:
             birthday = _store(hass).async_save_birthday(dict(call.data), by_name=True)
         except PlannerError as err:
             raise ServiceValidationError(f"{call.data['name']}: {err}") from err
-        return {"id": birthday["id"], "name": birthday["name"]}
+        return {"id": birthday["id"], "name": birthday["name"], "nickname": birthday["nickname"]}
 
     async def remove_birthday(call: ServiceCall) -> None:
         store = _store(hass)

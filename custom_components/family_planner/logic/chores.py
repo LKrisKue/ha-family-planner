@@ -55,6 +55,10 @@ def occurrence_index(chore: dict[str, Any], day: str) -> int:
 
 
 def assignee_for(chore: dict[str, Any], day: str, member_ids: set[str]) -> str | None:
+    # Moved to someone else for this one day ("" = whoever has time)
+    moved = chore.get("moved") or {}
+    if day in moved:
+        return moved[day] if moved[day] in member_ids else None
     rotation = [m for m in chore.get("rotation", []) if m in member_ids]
     if rotation:
         return rotation[occurrence_index(chore, day) % len(rotation)]

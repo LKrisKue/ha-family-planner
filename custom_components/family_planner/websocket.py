@@ -150,6 +150,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_sync_set,
         ws_chore_save,
         ws_chore_delete,
+        ws_chore_move,
         ws_chore_done,
         ws_reward_save,
         ws_reward_delete,
@@ -796,6 +797,7 @@ def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
         vol.Optional("birthday_id"): ID,
         vol.Required("name"): text(MAX_MEMBER_NAME * 2, 1),
         vol.Required("date"): text(12, 5),
+        vol.Optional("nickname"): vol.Any(None, text(MAX_MEMBER_NAME * 2)),
         vol.Optional("member_id"): OPTIONAL_ID,
     }
 )
@@ -803,7 +805,7 @@ def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
 @with_store
 @manager_only
 def ws_birthday_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
-    fields = {k: msg[k] for k in ("name", "date", "member_id") if k in msg}
+    fields = {k: msg[k] for k in ("name", "date", "nickname", "member_id") if k in msg}
     if msg.get("birthday_id"):
         fields["id"] = msg["birthday_id"]
     return store.async_save_birthday(fields)
@@ -815,3 +817,20 @@ def ws_birthday_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
 @manager_only
 def ws_birthday_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
     store.async_delete_birthday(msg["birthday_id"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/chore/move",
+        vol.Required("chore_id"): ID,
+        vol.Required("due_date"): DAY,
+        vol.Required("member_id"): OPTIONAL_ID,
+        vol.Optional("always", default=False): bool,
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_chore_move(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Drag and drop on the board: the chore goes to someone else (or to "whoever has time")."""
+    return store.async_move_chore(msg["chore_id"], msg["due_date"], msg["member_id"], msg["always"])

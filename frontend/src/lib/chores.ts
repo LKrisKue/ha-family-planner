@@ -56,6 +56,9 @@ export function occurrenceIndex(chore: Chore, date: string): number {
 
 /** Member responsible for an occurrence, or null = anyone in the family. */
 export function assigneeFor(chore: Chore, date: string, memberIds: Set<string>): string | null {
+  // Moved to someone else for this one day ("" = whoever has time)
+  const moved = chore.moved?.[date];
+  if (moved !== undefined) return memberIds.has(moved) ? moved : null;
   const rotation = chore.rotation.filter((id) => memberIds.has(id));
   if (rotation.length > 0) return rotation[occurrenceIndex(chore, date) % rotation.length];
   return chore.assignee_id && memberIds.has(chore.assignee_id) ? chore.assignee_id : null;

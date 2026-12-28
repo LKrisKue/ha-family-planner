@@ -106,3 +106,23 @@ async def test_old_names_are_tidied(hass, hass_storage) -> None:
     # Sending the contact again (with salutation) updates instead of duplicating
     await hass.services.async_call(DOMAIN, "set_birthday", {"name": "Frau Erika Muster", "date": "1956-03-14"}, blocking=True)
     assert len(entry.runtime_data.birthdays) == 2
+
+
+async def test_nickname(hass, entry, hass_ws_client) -> None:
+    store = entry.runtime_data
+    await hass.services.async_call(DOMAIN, "set_birthday", {"name": "Gisela Berg", "date": "1956-03-14", "nickname": "Oma Gisi"}, blocking=True)
+    b = next(iter(store.birthdays.values()))
+    assert b["nickname"] == "Oma Gisi"
+    # Sent again without a nickname: the saved one stays
+    await hass.services.async_call(DOMAIN, "set_birthday", {"name": "Gisela Berg", "date": "1956-03-14", "nickname": ""}, blocking=True)
+    assert store.birthdays[b["id"]]["nickname"] == "Oma Gisi"
+    events = await hass.services.async_call(
+        "calendar", "get_events",
+        {"start_date_time": dt_util.now(), "end_date_time": dt_util.now() + timedelta(days=370)},
+        target={"entity_id": CAL}, blocking=True, return_response=True,
+    )
+    assert events[CAL]["events"][0]["summary"].startswith("🎂 Oma Gisi (")
+    # In the planner the nickname can be cleared again
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": f"{DOMAIN}/birthday/save", "birthday_id": b["id"], "name": "Gisela Berg", "date": "1956-03-14", "nickname": ""})
+    assert (await client.receive_json())["result"]["nickname"] is None

@@ -48,6 +48,10 @@
         "date": {
           "name": "Datum",
           "description": "JJJJ-MM-TT, ohne Jahr --MM-TT."
+        },
+        "nickname": {
+          "name": "Spitzname",
+          "description": "Wird statt des Namens angezeigt. Leer lässt einen schon gespeicherten Spitznamen stehen."
         }
       }
     },

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
 from homeassistant.util import dt as dt_util
 
 from custom_components.family_planner.const import DOMAIN
@@ -117,3 +119,35 @@ async def test_lunchbox_import_and_cells(hass, entry, hass_ws_client) -> None:
     await _call(client, type=f"{DOMAIN}/lunchbox/import", plans=[{**plans[0], "name": "Neu", "items": []}], notes="")
     assert [p["name"] for p in store.data["lunchbox_plans"].values()] == ["Neu"]
     assert store.data["lunchbox_items"] == {}
+
+
+async def test_move_chore(hass, entry, hass_ws_client, hass_read_only_access_token) -> None:
+    store = entry.runtime_data
+    a = store.async_save_member({"name": "Mila", "avatar": "🦄", "color": "sun", "role": "child"})
+    b = store.async_save_member({"name": "Paul", "avatar": "🐢", "color": "mint", "role": "child"})
+    today = dt_util.now().date().isoformat()
+    tomorrow = (dt_util.now().date() + timedelta(days=1)).isoformat()
+    c = store.async_save_chore({"title": "Tisch decken", "emoji": "🍽️", "repeat": "daily", "start_date": today, "assignee_id": a["id"], "stars": 1})
+    ids = {a["id"], b["id"]}
+    client = await hass_ws_client(hass)
+    reply = await _call(client, type=f"{DOMAIN}/chore/move", chore_id=c["id"], due_date=today, member_id=b["id"])
+    assert reply["success"]
+    chore = store.chores[c["id"]]
+    assert assignee_for(chore, today, ids) == b["id"]
+    assert assignee_for(chore, tomorrow, ids) == a["id"]
+    # Ticking it off gives Paul the stars
+    assert store.async_set_done(c["id"], today, True)["completed_by"] == b["id"]
+    # To "whoever has time" for tomorrow, then to Paul for good
+    await _call(client, type=f"{DOMAIN}/chore/move", chore_id=c["id"], due_date=tomorrow, member_id=None)
+    assert assignee_for(store.chores[c["id"]], tomorrow, ids) is None
+    await _call(client, type=f"{DOMAIN}/chore/move", chore_id=c["id"], due_date=tomorrow, member_id=b["id"], always=True)
+    chore = store.chores[c["id"]]
+    assert chore["assignee_id"] == b["id"] and tomorrow not in chore["moved"]
+    # Taking turns: only one day can be moved
+    r = store.async_save_chore({"title": "Müll", "emoji": "🗑️", "repeat": "daily", "start_date": today, "rotation": [a["id"], b["id"]], "stars": 1})
+    reply = await _call(client, type=f"{DOMAIN}/chore/move", chore_id=r["id"], due_date=today, member_id=b["id"], always=True)
+    assert reply["error"]["code"] == "invalid"
+    store.async_save_member({"name": "Tom", "avatar": "🐻", "color": "sky", "role": "adult"})
+    tablet = await hass_ws_client(hass, hass_read_only_access_token)
+    reply = await _call(tablet, type=f"{DOMAIN}/chore/move", chore_id=c["id"], due_date=today, member_id=a["id"])
+    assert reply["error"]["code"] == "unauthorized"

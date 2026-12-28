@@ -39,6 +39,12 @@ export class ChoresView extends StoreElement {
   @state() private sheet?: ChoreSheet;
   /** "+2 ⭐" floating up from what was just ticked off */
   @state() private burst?: { key: string; stars: number };
+  /** A card being dragged to another person's column (board, adults only) */
+  @state() private drag?: { o: ChoreOccurrence; x: number; y: number; target: string | null | undefined };
+  /** Dropped on someone else: "just this day" or "from now on"? */
+  @state() private moving?: { o: ChoreOccurrence; to: string | null };
+  private press?: { o: ChoreOccurrence; x: number; y: number; id: number; timer?: number; el: HTMLElement };
+  private suppressClick = false;
   private burstTimer?: number;
 
   static styles = [base, calendarStyles, choresStyles, css`:host { display: block; }`];
@@ -76,6 +82,10 @@ export class ChoresView extends StoreElement {
   }
 
   private toggle(o: ChoreOccurrence): void {
+    if (this.suppressClick) {
+      this.suppressClick = false;
+      return;
+    }
     const done = !o.completion;
     if (done) {
       this.burst = { key: o.key, stars: o.chore.stars };
@@ -255,6 +265,7 @@ export class ChoresView extends StoreElement {
         <strong class="board__date">${date === today ? `${t("chores.today")}, ${label}` : label}</strong>
         <button type="button" class="icon-btn" aria-label=${t("chores.board.next_day")} @click=${() => shift(1)}>${icon(mdiChevronRight)}</button>
         ${date !== today ? html`<button type="button" class="link-btn" @click=${() => (this.boardDate = today)}>${t("chores.board.back_today")}</button>` : nothing}
+        ${store.canManage ? html`<span class="help-text board__hint">${t("chores.board.drag_hint")}</span>` : nothing}
       </div>
       <div class="board__columns">
         ${columns.map(({ member, items }) => {
@@ -263,8 +274,11 @@ export class ChoresView extends StoreElement {
           const groups = [...TIMES_OF_DAY.map((x) => x.id as string), ANY_TIME]
             .map((time) => ({ time, list: items.filter((o) => (o.chore.time_of_day ?? ANY_TIME) === time) }))
             .filter((g) => g.list.length > 0);
+          const dropKey = member?.id ?? "";
+          const dropping = this.drag && this.drag.target === dropKey && this.drag.o.assigneeId !== (member?.id ?? null);
           return html`<section
-            class="board-col ${member ? "" : "board-col--anyone"} ${open === 0 && items.length ? "board-col--done" : ""}"
+            data-drop=${dropKey}
+            class="board-col ${member ? "" : "board-col--anyone"} ${open === 0 && items.length ? "board-col--done" : ""} ${dropping ? "board-col--drop" : ""}"
             style=${member ? `--member: ${colorHex(member.color)}` : ""}
             aria-label=${name}
           >
@@ -307,10 +321,15 @@ export class ChoresView extends StoreElement {
     return html`<li>
       <button
         type="button"
-        class="board-card ${done ? "board-card--done" : ""} ${o.overdue ? "board-card--overdue" : ""}"
+        class="board-card ${done ? "board-card--done" : ""} ${o.overdue ? "board-card--overdue" : ""} ${this.drag?.o.key === o.key ? "board-card--dragging" : ""}"
         aria-pressed=${done ? "true" : "false"}
         aria-label=${t(done ? "chores.uncheck" : "chores.check", { title: o.chore.title })}
         @click=${() => this.toggle(o)}
+        @pointerdown=${(e: PointerEvent) => this.pressStart(e, o)}
+        @pointermove=${(e: PointerEvent) => this.pressMove(e)}
+        @pointerup=${(e: PointerEvent) => this.pressEnd(e)}
+        @pointercancel=${() => this.pressCancel()}
+        @contextmenu=${(e: Event) => this.store.canManage && e.preventDefault()}
       >
         <span class="board-card__emoji" aria-hidden="true">${o.chore.emoji}</span>
         <span class="board-card__body">
@@ -321,6 +340,130 @@ export class ChoresView extends StoreElement {
         ${this.burstFor(o.key)}
       </button>
     </li>`;
+  }
+
+  // ─── Drag and drop on the board ──────────────────────────────────────────
+  // Pointer events instead of HTML drag and drop, so it works on touch screens (the wall tablet):
+  // mouse: drag right away; touch: hold for a moment, then drag (a quick swipe still scrolls).
+
+  private pressStart(e: PointerEvent, o: ChoreOccurrence): void {
+    if (!this.store.canManage || e.button !== 0) return;
+    const el = e.currentTarget as HTMLElement;
+    this.press = { o, x: e.clientX, y: e.clientY, id: e.pointerId, el };
+    if (e.pointerType !== "mouse") {
+      this.press.timer = window.setTimeout(() => this.startDrag(this.press!.x, this.press!.y), 350);
+    }
+  }
+
+  private startDrag(x: number, y: number): void {
+    const press = this.press;
+    if (!press || this.drag) return;
+    try {
+      press.el.setPointerCapture(press.id);
+    } catch {
+      // The pointer is already gone
+    }
+    navigator.vibrate?.(15);
+    this.drag = { o: press.o, x, y, target: this.columnAt(x, y) };
+  }
+
+  /** Registered for the whole view up front: only then may it stop the page from scrolling while dragging */
+  private blockScroll = (e: TouchEvent): void => {
+    if (this.drag && e.cancelable) e.preventDefault();
+  };
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.addEventListener("touchmove", this.blockScroll, { passive: false });
+  }
+
+  disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.removeEventListener("touchmove", this.blockScroll);
+    this.pressCancel();
+  }
+
+  private columnAt(x: number, y: number): string | null | undefined {
+    const el = (this.renderRoot as ShadowRoot).elementFromPoint(x, y)?.closest<HTMLElement>("[data-drop]");
+    return el ? el.dataset.drop ?? null : undefined;
+  }
+
+  private pressMove(e: PointerEvent): void {
+    const press = this.press;
+    if (!press || e.pointerId !== press.id) return;
+    const moved = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+    if (!this.drag) {
+      if (e.pointerType === "mouse" && moved > 6) this.startDrag(e.clientX, e.clientY);
+      // A touch that moves before the hold is a scroll
+      else if (e.pointerType !== "mouse" && moved > 10) this.pressCancel();
+      return;
+    }
+    this.drag = { ...this.drag, x: e.clientX, y: e.clientY, target: this.columnAt(e.clientX, e.clientY) };
+  }
+
+  private pressEnd(e: PointerEvent): void {
+    const drag = this.drag;
+    this.pressCancel();
+    if (!drag) return;
+    // The click that follows the drop must not tick the chore off
+    this.suppressClick = true;
+    window.setTimeout(() => (this.suppressClick = false), 400);
+    const target = this.columnAt(e.clientX, e.clientY);
+    if (target === undefined) return;
+    const to = target || null;
+    if (to === drag.o.assigneeId) return;
+    // Taking turns or a one-off: only that day can move
+    if (drag.o.chore.rotation.length || drag.o.chore.repeat === "none") this.move(drag.o, to, false);
+    else this.moving = { o: drag.o, to };
+  }
+
+  private pressCancel(): void {
+    clearTimeout(this.press?.timer);
+    this.press = undefined;
+    this.drag = undefined;
+  }
+
+  private async move(o: ChoreOccurrence, to: string | null, always: boolean): Promise<void> {
+    this.moving = undefined;
+    const name = to ? this.store.member(to)?.name ?? "" : this.t("chores.anyone");
+    try {
+      await this.store.moveChore(o.chore, o.date, to, always);
+      this.message = this.t(always ? "chores.moved_always" : "chores.moved_once", { title: o.chore.title, name });
+      clearTimeout(this.messageTimer);
+      this.messageTimer = window.setTimeout(() => (this.message = undefined), 4000);
+    } catch {
+      // The store shows the error
+    }
+  }
+
+  private dragGhost() {
+    const drag = this.drag;
+    if (!drag) return nothing;
+    return html`<div class="drag-ghost" style="left: ${drag.x}px; top: ${drag.y}px" aria-hidden="true">
+      <span>${drag.o.chore.emoji}</span> ${drag.o.chore.title}
+    </div>`;
+  }
+
+  private moveSheet() {
+    const m = this.moving;
+    if (!m) return nothing;
+    const t = this.t;
+    const name = m.to ? this.store.member(m.to)?.name ?? "" : t("chores.anyone");
+    const today = isoDate(new Date());
+    const onceLabel =
+      m.o.date === today
+        ? t("chores.move_once_today")
+        : m.o.date === isoDate(addDays(new Date(), 1))
+          ? t("chores.move_once_tomorrow")
+          : t("chores.move_once", {
+              day: new Intl.DateTimeFormat(this.language, { weekday: "long", day: "numeric", month: "numeric" }).format(parseIsoDate(m.o.date)),
+            });
+    return html`<fp-sheet .heading=${t("chores.move_title", { title: m.o.chore.title, name })} .closeLabel=${t("common.close")} @closed=${() => (this.moving = undefined)}>
+      <div class="stack">
+        <button type="button" class="btn btn--primary" @click=${() => this.move(m.o, m.to, false)}>${onceLabel}</button>
+        <button type="button" class="btn" @click=${() => this.move(m.o, m.to, true)}>${t("chores.move_always")}</button>
+      </div>
+    </fp-sheet>`;
   }
 
   private rewardsView() {
@@ -469,7 +612,7 @@ export class ChoresView extends StoreElement {
                   ? this.weekView()
                   : this.allView()}
       </div>
-      ${this.sheetElement()}`;
+      ${this.sheetElement()} ${this.dragGhost()} ${this.moveSheet()}`;
   }
 
   /** The open sheet; a new element per sheet so its fields start fresh */

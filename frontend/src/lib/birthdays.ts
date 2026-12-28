@@ -32,3 +32,6 @@ export const dateInputValue = (b: Birthday): string =>
 
 export const birthdayValue = (input: string, yearKnown: boolean): string => (yearKnown ? input : `--${input.slice(5)}`);
 
+
+/** The nickname when there is one, else the name */
+export const displayName = (b: Birthday): string => b.nickname || b.name;

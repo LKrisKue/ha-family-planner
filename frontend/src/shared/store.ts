@@ -586,6 +586,11 @@ export class PlannerStore {
     return this.call<Chore>("chore/save", { ...rest, ...(id ? { chore_id: id } : {}), by: this.active?.id ?? null });
   }
 
+  /** Someone else does it: this day only, or from now on */
+  moveChore(chore: Chore, dueDate: string, memberId: string | null, always: boolean): Promise<unknown> {
+    return this.call("chore/move", { chore_id: chore.id, due_date: dueDate, member_id: memberId, always });
+  }
+
   deleteChore(id: string): Promise<unknown> {
     return this.call("chore/delete", { chore_id: id });
   }
@@ -722,7 +727,7 @@ export class PlannerStore {
   }
 
   /** date: "1958-07-02", without a year "--07-02" */
-  saveBirthday(fields: { id?: string; name: string; date: string; member_id: string | null }): Promise<Birthday | undefined> {
+  saveBirthday(fields: { id?: string; name: string; nickname: string; date: string; member_id: string | null }): Promise<Birthday | undefined> {
     const { id, ...rest } = fields;
     return this.call<Birthday>("birthday/save", { ...rest, ...(id ? { birthday_id: id } : {}) });
   }

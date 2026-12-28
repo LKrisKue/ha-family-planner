@@ -1,7 +1,7 @@
 import { css, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import type { FpSheet } from "../components/fp-sheet.ts";
-import { birthdayValue, dateInputValue, upcoming, type NextBirthday } from "../lib/birthdays.ts";
+import { birthdayValue, dateInputValue, displayName, upcoming, type NextBirthday } from "../lib/birthdays.ts";
 import { icon, mdiDelete, mdiPencil, mdiPlus } from "../shared/icons.ts";
 import type { Birthday } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
@@ -11,6 +11,7 @@ import { StoreElement } from "./store-element.ts";
 interface Draft {
   id?: string;
   name: string;
+  nickname: string;
   date: string;
   yearKnown: boolean;
   memberId: string | null;
@@ -23,7 +24,8 @@ export function inDays(n: NextBirthday, t: (k: string, v?: Record<string, string
 
 /** "Oma Erika wird 71" / "Patenkind hat Geburtstag" */
 export function birthdayLine(n: NextBirthday, t: (k: string, v?: Record<string, string | number>) => string): string {
-  return n.age !== null ? t("birthdays.turns", { name: n.birthday.name, age: n.age }) : t("birthdays.has_birthday", { name: n.birthday.name });
+  const name = displayName(n.birthday);
+  return n.age !== null ? t("birthdays.turns", { name, age: n.age }) : t("birthdays.has_birthday", { name });
 }
 
 /** Familie → Geburtstage: everyone's next birthday; adults add and change them. */
@@ -42,7 +44,7 @@ export class BirthdayList extends StoreElement {
       .birthday__cake { font-size: 1.5rem; line-height: 1; flex: none; }
       .birthday__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
       .birthday__text span { color: var(--ink-soft); font-size: var(--fs-small); }
-      .birthday--soon .birthday__text span { color: var(--accent); font-weight: 600; }
+      .birthday--soon .birthday__when { color: var(--accent); font-weight: 600; }
     `,
   ];
 
@@ -52,8 +54,8 @@ export class BirthdayList extends StoreElement {
 
   private open(b?: Birthday): void {
     this.draft = b
-      ? { id: b.id, name: b.name, date: dateInputValue(b), yearKnown: b.year !== null, memberId: b.member_id }
-      : { name: "", date: "", yearKnown: true, memberId: null };
+      ? { id: b.id, name: b.name, nickname: b.nickname ?? "", date: dateInputValue(b), yearKnown: b.year !== null, memberId: b.member_id }
+      : { name: "", nickname: "", date: "", yearKnown: true, memberId: null };
   }
 
   private close(): void {
@@ -66,7 +68,13 @@ export class BirthdayList extends StoreElement {
     if (!d || !d.name.trim() || !d.date || this.busy) return;
     this.busy = true;
     try {
-      await this.store.saveBirthday({ id: d.id, name: d.name.trim(), date: birthdayValue(d.date, d.yearKnown), member_id: d.memberId });
+      await this.store.saveBirthday({
+        id: d.id,
+        name: d.name.trim(),
+        nickname: d.nickname.trim(),
+        date: birthdayValue(d.date, d.yearKnown),
+        member_id: d.memberId,
+      });
       this.close();
     } catch {
       // The store shows the error
@@ -77,7 +85,7 @@ export class BirthdayList extends StoreElement {
 
   private async deleteEntry(): Promise<void> {
     const d = this.draft;
-    if (!d?.id || !confirm(this.t("birthdays.delete_confirm", { name: d.name }))) return;
+    if (!d?.id || !confirm(this.t("birthdays.delete_confirm", { name: d.nickname.trim() || d.name }))) return;
     try {
       await this.store.deleteBirthday(d.id);
       this.close();
@@ -96,6 +104,11 @@ export class BirthdayList extends StoreElement {
         <label class="field">
           <span class="field__label">${t("birthdays.name")}</span>
           <input class="input" .value=${d.name} maxlength="80" required @input=${(e: Event) => set({ name: (e.target as HTMLInputElement).value })} />
+        </label>
+        <label class="field">
+          <span class="field__label">${t("birthdays.nickname")}</span>
+          <input class="input" .value=${d.nickname} maxlength="80" placeholder=${t("birthdays.nickname_example")} @input=${(e: Event) => set({ nickname: (e.target as HTMLInputElement).value })} />
+          <span class="help-text">${t("birthdays.nickname_help")}</span>
         </label>
         <label class="field">
           <span class="field__label">${t("birthdays.date")}</span>
@@ -134,11 +147,12 @@ export class BirthdayList extends StoreElement {
                     ? html`<fp-avatar .member=${store.member(n.birthday.member_id)!} size="xs"></fp-avatar>`
                     : html`<span class="birthday__cake" aria-hidden="true">🎂</span>`}
                   <span class="birthday__text">
-                    <strong>${n.birthday.name}</strong>
-                    <span>${format.format(n.date)}${n.age !== null ? ` · ${t("birthdays.age", { age: n.age })}` : ""} · ${inDays(n, t)}</span>
+                    <strong>${displayName(n.birthday)}</strong>
+                    ${n.birthday.nickname ? html`<span>${n.birthday.name}</span>` : nothing}
+                    <span class="birthday__when">${format.format(n.date)}${n.age !== null ? ` · ${t("birthdays.age", { age: n.age })}` : ""} · ${inDays(n, t)}</span>
                   </span>
                   ${store.canManage
-                    ? html`<button type="button" class="icon-btn" aria-label=${`${t("birthdays.edit")}: ${n.birthday.name}`} @click=${() => this.open(n.birthday)}>${icon(mdiPencil)}</button>`
+                    ? html`<button type="button" class="icon-btn" aria-label=${`${t("birthdays.edit")}: ${displayName(n.birthday)}`} @click=${() => this.open(n.birthday)}>${icon(mdiPencil)}</button>`
                     : nothing}
                 </li>`
               )}

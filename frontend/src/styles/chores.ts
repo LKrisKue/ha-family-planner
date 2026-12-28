@@ -403,4 +403,15 @@ export const choresStyles = css`
 .segments--wrap .segment { flex: 1 1 auto; }
 .segments--wrap .segment span { padding: 0 var(--sp-2); white-space: nowrap; }
 .file-pick svg { width: 28px; height: 28px; flex: none; }
+
+/* Drag and drop on the board */
+.board-card { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.board-card--dragging { opacity: 0.35; }
+.board-col--drop { outline: 3px dashed var(--accent); outline-offset: -3px; background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.drag-ghost {
+  position: fixed; z-index: 10; transform: translate(-50%, -120%); pointer-events: none;
+  display: flex; align-items: center; gap: var(--sp-2); padding: 8px 14px; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-weight: 600; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); white-space: nowrap;
+}
+.board__hint { margin-left: auto; }
 `;

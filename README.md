@@ -73,6 +73,8 @@ Design, hell, dunkel oder eigenes Theme.
 - **Abhaken dürfen alle**, auch Kinder am Wandtablet. Die Sterne bekommt, wer dran war; bei „wer Zeit hat“
   das Profil, das gerade vorne ist. Eine einmalige Aufgabe bleibt auf der Liste, bis sie erledigt ist.
 - Auf breiten Bildschirmen (Wandtablet quer) wird „Heute“ zur **Tafel** mit einer Spalte pro Person.
+  Erwachsene ziehen eine Aufgabe in die Spalte von jemand anderem (am Touchscreen: kurz halten, dann ziehen) –
+  nur für diesen Tag oder ab jetzt immer.
 - **Belohnungen**: pro Kind ein Ziel mit Sternpreis und Fortschrittsbalken. Einlösen dürfen nur Erwachsene;
   Home Assistant prüft, ob genug Sterne gespart sind. Gelöschte Aufgaben nehmen verdiente Sterne nicht mit.
 - **To-do-Entität „<Familie> Aufgaben heute“** (z. B. `todo.familie_berger_aufgaben_heute`): die Aufgaben des
@@ -95,6 +97,8 @@ auf der Startseite.
 
 **Aus den iPhone-Kontakten übernehmen:** Die Aktion `family_planner.set_birthday` (Name, Datum `JJJJ-MM-TT`)
 legt einen Geburtstag an oder ändert einen gleichnamigen – mehrfaches Übertragen macht keine Doppelten.
+Anreden wie „Herr“ oder „Frau“ lässt der Planer weg. Ein Spitzname (`nickname`, z. B. „Oma Gisi“) wird statt des
+Namens angezeigt; ein leerer lässt einen im Planer eingetragenen stehen.
 Eine Automation mit Webhook genügt:
 
 ```yaml

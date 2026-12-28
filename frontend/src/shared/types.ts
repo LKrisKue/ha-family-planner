@@ -138,6 +138,8 @@ export interface Chore {
   assignee_id: string | null;
   rotation: string[];
   stars: number;
+  /** Moved to someone else for single days: date → member id ("" = whoever has time) */
+  moved?: Record<string, string>;
   created_by: string | null;
   created_at: string;
 }
@@ -165,6 +167,8 @@ export interface Reward {
 export interface Birthday {
   id: string;
   name: string;
+  /** Shown instead of the name when set ("Oma Gisi") */
+  nickname?: string | null;
   /** null: year unknown */
   year: number | null;
   month: number;

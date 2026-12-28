@@ -87,7 +87,7 @@ const data: Snapshot = {
   lunchbox_plans: fresh ? [] : [{ id: "p1", name: "Herbst/Winter", from_month: 10, to_month: 4, cycle_weeks: 2, cycle_start: cycleStartFor(new Date(), 1), notes: "Brotdosen abends packen", created_at: now() }],
   lunchbox_items: boxItems,
   birthdays: fresh ? [] : [
-    (() => { const d = addDays(today, 3); return { id: "b1", name: "Oma Gisela", year: 1956, month: d.getMonth() + 1, day: d.getDate(), member_id: null, created_at: now() }; })(),
+    (() => { const d = addDays(today, 3); return { id: "b1", name: "Gisela Berger", nickname: "Oma Gisi", year: 1956, month: d.getMonth() + 1, day: d.getDate(), member_id: null, created_at: now() }; })(),
     (() => { const d = addDays(today, 40); return { id: "b2", name: "Mila", year: 2020, month: d.getMonth() + 1, day: d.getDate(), member_id: "m3", created_at: now() }; })(),
     { id: "b3", name: "Patenonkel Jens", year: null, month: 8, day: 12, member_id: null, created_at: now() },
   ],
@@ -175,7 +175,7 @@ const handlers: Record<string, (m: Msg) => unknown> = {
   "birthday/save": (m) => {
     const [y, mo, d] = m.date.startsWith("--") ? [null, ...m.date.slice(2).split("-").map(Number)] : m.date.split("-").map(Number);
     const old = data.birthdays.find((b) => b.id === m.birthday_id);
-    const row = { id: old?.id ?? id(), name: m.name, year: y, month: mo, day: d, member_id: m.member_id ?? null, created_at: now() };
+    const row = { id: old?.id ?? id(), name: m.name, nickname: m.nickname || null, year: y, month: mo, day: d, member_id: m.member_id ?? null, created_at: now() };
     data.birthdays = [...data.birthdays.filter((b) => b.id !== row.id), row];
     emit("birthdays", "upsert", row.id, row);
     return row;
@@ -203,6 +203,11 @@ const handlers: Record<string, (m: Msg) => unknown> = {
     const old = data.chores.find((c) => c.id === m.chore_id);
     const { type: _t, chore_id: _c, by: _b, id: _i, ...fields } = m;
     return upsertAny("chores", { ...(old ?? chore(m.title, m.emoji, {})), ...fields });
+  },
+  "chore/move": (m) => {
+    const c = data.chores.find((x) => x.id === m.chore_id)!;
+    const row = m.always ? { ...c, assignee_id: m.member_id, moved: {} } : { ...c, moved: { ...(c.moved ?? {}), [m.due_date]: m.member_id ?? "" } };
+    return upsertAny("chores", row);
   },
   "chore/delete": (m) => { data.chores = data.chores.filter((c) => c.id !== m.chore_id); emit("chores", "delete", m.chore_id); },
   "chore/done": (m) => {
@@ -325,7 +330,7 @@ function ownEvents(from: Date, to: Date) {
     [from.getFullYear(), from.getFullYear() + 1].map((y) => {
       const s = new Date(y, b.month - 1, b.day);
       const age = b.year ? y - b.year : null;
-      return { start: { date: isoDate(s) }, end: { date: isoDate(addDays(s, 1)) }, summary: `🎂 ${b.name}${age ? ` (${age})` : ""}`, uid: `birthday-${b.id}`, recurrence_id: null, s, en: addDays(s, 1) };
+      return { start: { date: isoDate(s) }, end: { date: isoDate(addDays(s, 1)) }, summary: `🎂 ${b.nickname || b.name}${age ? ` (${age})` : ""}`, uid: `birthday-${b.id}`, recurrence_id: null, s, en: addDays(s, 1) };
     })
   ).filter((o) => o.s < to && o.en > from);
   return [...birthdays, ...data.events.flatMap((e) => {

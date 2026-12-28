@@ -433,6 +433,17 @@ const de: Record<string, string> = {
   "birthdays.turns": "{name} wird {age}",
   "birthdays.has_birthday": "{name} hat Geburtstag",
   "home.birthdays": "Geburtstage",
+  "birthdays.nickname": "Spitzname",
+  "birthdays.nickname_example": "z. B. Oma Gisi",
+  "birthdays.nickname_help": "Steht dann statt des Namens im Kalender und auf der Startseite.",
+  "chores.move_title": "„{title}“ an {name}",
+  "chores.move_once": "Nur am {day}",
+  "chores.move_once_today": "Nur heute",
+  "chores.move_once_tomorrow": "Nur morgen",
+  "chores.move_always": "Ab jetzt immer",
+  "chores.moved_once": "„{title}“ macht diesmal {name}.",
+  "chores.moved_always": "„{title}“ macht ab jetzt {name}.",
+  "chores.board.drag_hint": "Tipp: Aufgaben lassen sich zu jemand anderem ziehen.",
 };
 
 const en: typeof de = {
@@ -869,6 +880,17 @@ const en: typeof de = {
   "birthdays.turns": "{name} turns {age}",
   "birthdays.has_birthday": "{name}’s birthday",
   "home.birthdays": "Birthdays",
+  "birthdays.nickname": "Nickname",
+  "birthdays.nickname_example": "e.g. Granny Gisi",
+  "birthdays.nickname_help": "Shown instead of the name in the calendar and on the start page.",
+  "chores.move_title": "“{title}” to {name}",
+  "chores.move_once": "Only on {day}",
+  "chores.move_once_today": "Only today",
+  "chores.move_once_tomorrow": "Only tomorrow",
+  "chores.move_always": "From now on",
+  "chores.moved_once": "{name} does “{title}” this time.",
+  "chores.moved_always": "{name} does “{title}” from now on.",
+  "chores.board.drag_hint": "Tip: drag chores to someone else.",
 };
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

@@ -56,5 +56,10 @@ def occurrences(birthday: dict, start: date, end: date) -> list[tuple[date, int 
     return result
 
 
+def display_name(birthday: dict) -> str:
+    """The nickname when there is one ("Oma Gisi"), else the name."""
+    return birthday.get("nickname") or birthday["name"]
+
+
 def title(birthday: dict, age: int | None) -> str:
-    return f"🎂 {birthday['name']}" + (f" ({age})" if age else "")
+    return f"🎂 {display_name(birthday)}" + (f" ({age})" if age else "")

@@ -48,6 +48,10 @@
         "date": {
           "name": "Date",
           "description": "YYYY-MM-DD, without a year --MM-DD."
+        },
+        "nickname": {
+          "name": "Nickname",
+          "description": "Shown instead of the name. Empty keeps a nickname already saved."
         }
       }
     },
