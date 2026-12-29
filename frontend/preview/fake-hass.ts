@@ -186,6 +186,11 @@ const handlers: Record<string, (m: Msg) => unknown> = {
     return row;
   },
   "birthday/delete": (m) => { data.birthdays = data.birthdays.filter((b) => b.id !== m.birthday_id); emit("birthdays", "delete", m.birthday_id); },
+  "chores/lists": (m) => {
+    data.family = { ...data.family, chore_lists: m.lists };
+    emit("family", "replace", "family", data.family);
+    return { errors: {} };
+  },
   "reminders/lists": (m) => {
     data.family = { ...data.family, reminder_lists: m.lists.map((l: { entity_id: string; member_id?: string | null }) => ({ entity_id: l.entity_id, member_id: l.member_id ?? null })) };
     emit("family", "replace", "family", data.family);

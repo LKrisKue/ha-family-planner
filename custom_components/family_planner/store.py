@@ -41,6 +41,7 @@ from .logic.quantity import merge_quantities, parse_shopping_input
 from .logic.shopping import capitalize, guess_category, normalize, split_list
 
 if TYPE_CHECKING:
+    from .chore_sync import ChoreListSync
     from .sync import ShoppingSync
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
@@ -108,11 +109,16 @@ class PlannerStore:
             # To-do lists (e.g. iOS reminders via CalDAV) shown on the start page: who sees which
             # (member_id None = everyone)
             "reminder_lists": [],
+            # Each person's chores of the next days go into their to-do list: [{member_id, entity_id}]
+            "chore_lists": [],
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
         # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
         self.sync_known: dict[str, dict[str, Any]] = {}
         self.sync: ShoppingSync | None = None
+        self.chore_sync: ChoreListSync | None = None
+        # Chores written into people's to-do lists: entity → occurrence key → uid and last seen status
+        self.chore_sync_known: dict[str, dict[str, dict[str, Any]]] = {}
 
     # ─── Loading, saving, listening ────────────────────────────────────────
 
@@ -122,6 +128,7 @@ class PlannerStore:
             return
         self.family = {**self.family, **stored.get("family", {})}
         self.sync_known = dict(stored.get("sync_known", {}))
+        self.chore_sync_known = dict(stored.get("chore_sync_known", {}))
         for collection in COLLECTIONS:
             self.data[collection] = dict(stored.get(collection, {}))
         # The meal plan only looks back a few weeks ("copy last week", "when did we last have it")
@@ -140,7 +147,7 @@ class PlannerStore:
         self.family["star_carry"] = carry
 
     def _serialize(self) -> dict[str, Any]:
-        return {"family": self.family, "sync_known": self.sync_known, **self.data}
+        return {"family": self.family, "sync_known": self.sync_known, "chore_sync_known": self.chore_sync_known, **self.data}
 
     async def async_flush(self) -> None:
         await self._store.async_save(self._serialize())
@@ -190,6 +197,15 @@ class PlannerStore:
     @callback
     def async_set_family(self, name: str) -> None:
         self.family = {**self.family, "name": name.strip()}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_chore_lists(self, lists: list[dict[str, Any]]) -> None:
+        by_member: dict[str, dict[str, Any]] = {}
+        for entry in lists:
+            if entry["member_id"] in self.members:
+                by_member[entry["member_id"]] = {"member_id": entry["member_id"], "entity_id": entry["entity_id"]}
+        self.family = {**self.family, "chore_lists": list(by_member.values())}
         self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     @callback

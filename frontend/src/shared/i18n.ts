@@ -460,6 +460,12 @@ const de: Record<string, string> = {
   "reminders.save": "Speichern",
   "reminders.setup": "Listen wählen",
   "reminders.setup_text": "Erinnerungen vom iPhone hier zeigen – für jede Person ihre eigenen.",
+  "chores.lists.title": "Aufgaben in Erinnerungen",
+  "chores.lists.help": "Die Aufgaben einer Person für die nächsten 7 Tage landen in ihrer Liste – z. B. ihren iOS-Erinnerungen (über iCloud in Home Assistant), jeweils fällig an ihrem Tag. Abhaken dort hakt sie hier ab, mit Sternen, und umgekehrt. Andere Einträge der Liste bleiben unberührt.",
+  "chores.lists.none": "Keine",
+  "chores.lists.save": "Speichern",
+  "chores.lists.busy": "Wird übertragen …",
+  "chores.lists.failed": "Das Übertragen hat gerade nicht geklappt: {error}",
 };
 
 const en: typeof de = {
@@ -923,6 +929,12 @@ const en: typeof de = {
   "reminders.save": "Save",
   "reminders.setup": "Choose lists",
   "reminders.setup_text": "Show iPhone reminders here – everyone sees their own.",
+  "chores.lists.title": "Chores in reminders",
+  "chores.lists.help": "A person’s chores for the next 7 days go into their list – e.g. their iOS reminders (via iCloud in Home Assistant), each due on its day. Ticking one off there ticks it off here, stars included, and the other way round. Other items of the list are left alone.",
+  "chores.lists.none": "None",
+  "chores.lists.save": "Save",
+  "chores.lists.busy": "Sending …",
+  "chores.lists.failed": "Sending didn’t work just now: {error}",
 };
 
 export type Translate = (key: string, values?: Record<string, string | number>) => string;

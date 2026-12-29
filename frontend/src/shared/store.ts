@@ -780,8 +780,10 @@ export class PlannerStore {
   remindersFor(memberId: string | null): { entityId: string; item: TodoItem; memberId: string | null }[] {
     const lists = this.reminderLists.filter((l) => !l.member_id || !memberId || l.member_id === memberId);
     const due = (i: TodoItem) => (i.due ? new Date(i.due.length === 10 ? `${i.due}T23:59:59` : i.due).getTime() : Infinity);
+    // Chores written into the same list already have their own panel
+    const chores = new Set(this.chores.map((c) => `${c.emoji} ${c.title}`));
     return lists
-      .flatMap((l) => (this.reminderItems.get(l.entity_id) ?? []).filter((i) => i.status === "needs_action").map((item) => ({ entityId: l.entity_id, item, memberId: l.member_id })))
+      .flatMap((l) => (this.reminderItems.get(l.entity_id) ?? []).filter((i) => i.status === "needs_action" && !chores.has(i.summary)).map((item) => ({ entityId: l.entity_id, item, memberId: l.member_id })))
       .sort((a, b) => due(a.item) - due(b.item) || a.item.summary.localeCompare(b.item.summary));
   }
 
@@ -797,6 +799,10 @@ export class PlannerStore {
         this.notify();
         throw e;
       });
+  }
+
+  setChoreLists(lists: { member_id: string; entity_id: string }[]): Promise<{ errors: Record<string, string> } | undefined> {
+    return this.call("chores/lists", { lists });
   }
 
   setReminderLists(lists: ReminderList[]): Promise<unknown> {

@@ -5,7 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { describeRepeat, occurrencesOn, starsByMember, timeEmoji, TIMES_OF_DAY, type ChoreOccurrence } from "../lib/chores.ts";
 import { colorHex } from "../lib/constants.ts";
 import { addDays, isoDate, parseIsoDate, startOfWeek } from "../lib/dates.ts";
-import { icon, mdiAccountGroup, mdiCheck, mdiChevronLeft, mdiChevronRight, mdiPlus } from "../shared/icons.ts";
+import { icon, mdiAccountGroup, mdiBellOutline, mdiCheck, mdiChevronLeft, mdiChevronRight, mdiPlus } from "../shared/icons.ts";
 import type { Member, Reward } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
@@ -18,7 +18,10 @@ const VIEW_KEY = "family_planner.chores_view";
 const ALL = "all";
 const ANY_TIME = "any";
 
-export type ChoreSheet = { type: "chore"; id: string | null; assigneeId?: string | null } | { type: "reward"; id: string | null; memberId?: string | null };
+export type ChoreSheet =
+  | { type: "chore"; id: string | null; assigneeId?: string | null }
+  | { type: "reward"; id: string | null; memberId?: string | null }
+  | { type: "lists" };
 
 const readView = (): View => {
   try {
@@ -567,14 +570,19 @@ export class ChoresView extends StoreElement {
         <header class="page-head">
           <h1>${t("chores.title")}</h1>
           ${store.canManage
-            ? html`<button
+            ? html`<span class="page-head__actions">
+                <button type="button" class="icon-btn" aria-label=${t("chores.lists.title")} @click=${() => (this.sheet = { type: "lists" })}>
+                  ${icon(mdiBellOutline)}
+                </button>
+                <button
                 type="button"
                 class="icon-btn icon-btn--primary"
                 aria-label=${t(rewards ? "rewards.new" : "chores.new")}
                 @click=${() => (rewards ? this.openReward() : (this.sheet = { type: "chore", id: null }))}
               >
                 ${icon(mdiPlus)}
-              </button>`
+              </button>
+              </span>`
             : nothing}
         </header>
         ${board ? nothing : this.familyRow(stars)}
@@ -621,6 +629,7 @@ export class ChoresView extends StoreElement {
     if (!sheet) return nothing;
     const closed = () => (this.sheet = undefined);
     const key = JSON.stringify(sheet);
+    if (sheet.type === "lists") return keyed(key, html`<fp-chore-lists-sheet .store=${this.store} .t=${this.t} @closed=${closed}></fp-chore-lists-sheet>`);
     if (sheet.type === "chore")
       return keyed(
         key,

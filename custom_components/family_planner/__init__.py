@@ -16,6 +16,7 @@ from homeassistant.helpers.typing import ConfigType
 from .const import DOMAIN, PANEL_PATH, PANEL_URL, STATIC_URL, VERSION
 from .services import async_register_services
 from .store import PlannerStore
+from .chore_sync import ChoreListSync
 from .sync import ShoppingSync
 from .websocket import async_register_websocket
 
@@ -53,6 +54,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> b
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     store.sync = ShoppingSync(hass, store)
     store.sync.async_start()
+    store.chore_sync = ChoreListSync(hass, store)
+    store.chore_sync.async_start()
     return True
 
 
@@ -61,6 +64,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> 
     if unloaded:
         if entry.runtime_data.sync:
             entry.runtime_data.sync.async_stop()
+        if entry.runtime_data.chore_sync:
+            entry.runtime_data.chore_sync.async_stop()
         async_remove_panel(hass, PANEL_PATH)
         await entry.runtime_data.async_flush()
     return unloaded

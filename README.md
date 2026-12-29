@@ -96,6 +96,13 @@ Startseite unter **Erinnerungen → ⚙** (nur Erwachsene) wählt ihr, welche Li
 Person sieht dann ihre offenen Erinnerungen (früheste Fälligkeit zuerst, Überfälliges rot) und die der Familie;
 Abhaken hakt sie auch auf dem iPhone ab.
 
+## Aufgaben in die Erinnerungen
+
+Unter **Aufgaben → 🔔** (nur Erwachsene) bekommt jede Person auf Wunsch eine To-do-Liste, z. B. ihre
+iOS-Erinnerungen. Der Planer schreibt dort ihre Aufgaben der nächsten 7 Tage hinein, jeweils fällig an ihrem Tag
+(„🗑️ Müll rausbringen“). Abhaken auf dem iPhone hakt sie im Planer ab – mit Sternen – und umgekehrt; verschobene,
+gelöschte und vergangene Aufgaben verschwinden wieder. Andere Einträge der Liste fasst der Planer nicht an.
+
 ## Geburtstage
 
 Unter **Familie → Geburtstage** einmal eintragen (Name, Datum, Geburtsjahr darf fehlen). Sie erscheinen jedes Jahr

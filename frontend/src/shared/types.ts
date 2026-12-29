@@ -113,6 +113,8 @@ export interface Family {
   lunch_away?: LunchAway;
   /** To-do lists (e.g. iOS reminders) on the start page; member_id null = for everyone */
   reminder_lists?: ReminderList[];
+  /** Each person's chores of the next 7 days go into this to-do list */
+  chore_lists?: { member_id: string; entity_id: string }[];
 }
 
 export interface ReminderList {
