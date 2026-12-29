@@ -39,17 +39,19 @@ Design, hell, dunkel oder eigenes Theme.
 
 ## Einstellungen
 
-Über das Zahnrad oben rechts (nur Erwachsene) liegt alles an einem Ort: eine Karte **pro Person** mit ihren
-Kalendern, ihren Erinnerungslisten für die Startseite und der Liste, in die ihre Aufgaben übertragen werden,
-und eine Karte **Familie** mit gemeinsamen Kalendern, Feiertagen und Ferien, Erinnerungen für alle, dem
-Abgleich der Einkaufsliste und den Kita-Tagen. „Zuordnen“ öffnet alle Kalender und Listen zum Ankreuzen; was
-gerade jemand anderem gehört, wandert beim Ankreuzen herüber.
+Über das Zahnrad oben rechts (nur Erwachsene) stehen alle Kalender und To-do-Listen aus Home Assistant in einer
+Liste, gruppiert nach ihrer Herkunft: je iCloud- bzw. CalDAV-Konto (mit Adresse), Bring! und Home Assistant.
+Jede Zeile hat genau eine Auswahl, wofür sie da ist, und wird sofort gespeichert:
 
-Kalender und Listen, die noch nirgends zugeordnet sind, schlägt der Planer anhand ihrer Namen vor: Heißt einer
-wie eine Person („… Paul“), gehört er ihr; „Familie“ gehört allen; Feiertage und Ferien werden erkannt. Sonst
-entscheidet das iCloud-Konto – steht der Vorname einer Person in der Adresse, gehören die Listen dieses Kontos
-ihr. Eine Liste wie „Familienaufgaben“ wird als Aufgabenliste des Kontoinhabers vorgeschlagen, Einkaufslisten
-gar nicht. Die Kontoadresse wird in der Anzeige weggelassen.
+- **Kalender:** Nicht zeigen, Alle, eine Person oder Feiertage/Ferien.
+- **Listen:** Nicht verwenden, Erinnerungen einer Person oder aller (auf der Startseite), Aufgaben einer Person
+  (der Planer schreibt ihre Aufgaben der nächsten 7 Tage hinein; eine Liste pro Person) oder Einkaufsliste
+  (Abgleich in beide Richtungen, eine Liste).
+
+Darunter stellt ihr die Kita-Tage ein. Neue, noch nicht verwendete Kalender und Listen bekommen einen Vorschlag
+anhand ihres Namens: Heißt einer wie eine Person („… Paul“), gehört er ihr; „Familie“ gehört allen; Feiertage und
+Ferien werden erkannt. Sonst entscheidet das Konto – steht der Vorname einer Person in der Adresse, gehören die
+Listen dieses Kontos ihr; „Familienaufgaben“ wird ihre Aufgabenliste. Einkaufslisten werden nicht vorgeschlagen.
 
 ## Kalender
 

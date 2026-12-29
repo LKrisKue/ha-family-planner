@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applyProposals, assignTo, proposals, shortName, suggestOwner } from "../src/lib/owners.ts";
+import { applyProposals, calendarRole, groupBySource, listRole, proposals, setCalendarRole, setListRole, shortName, suggestOwner } from "../src/lib/owners.ts";
 import type { Member } from "../src/shared/types.ts";
 
 const member = (id: string, name: string, role: "adult" | "child" = "adult") =>
@@ -48,26 +48,32 @@ test("proposals skip what is used, shopping lists, and give the chore list to th
   assert.deepEqual(next.chores, [{ member_id: "t", entity_id: "todo.f" }]);
 });
 
-test("editing one person moves calendars over and keeps the others", () => {
-  const current = {
-    calendars: [
-      { entity_id: "calendar.a", member_id: "m", holidays: false },
-      { entity_id: "calendar.b", member_id: "t", holidays: false },
-      { entity_id: "calendar.h", member_id: null, holidays: true },
-    ],
-    reminders: [{ entity_id: "todo.r", member_id: null }],
-    chores: [{ member_id: "t", entity_id: "todo.f" }],
-  };
-  const next = assignTo(current, "t", { calendars: ["calendar.a"], reminders: ["todo.r"], chores: null });
-  assert.deepEqual(next.calendars, [
-    { entity_id: "calendar.h", member_id: null, holidays: true },
-    { entity_id: "calendar.a", member_id: "t", holidays: false },
+test("roles of calendars and lists", () => {
+  let now = { calendars: [{ entity_id: "calendar.a", member_id: "m", holidays: false }], reminders: [], chores: [] } as Parameters<typeof setListRole>[0];
+  assert.equal(calendarRole("calendar.a", now), "m");
+  assert.equal(calendarRole("calendar.x", now), "off");
+  now = setCalendarRole(now, "calendar.a", "holidays");
+  assert.deepEqual(now.calendars, [{ entity_id: "calendar.a", member_id: null, holidays: true }]);
+  now = setCalendarRole(now, "calendar.a", "off");
+  assert.deepEqual(now.calendars, []);
+  now = setListRole(now, "todo.r", "r:family");
+  assert.equal(listRole("todo.r", now, null), "r:family");
+  now = setListRole(now, "todo.f", "c:t");
+  now = setListRole(now, "todo.r", "c:t"); // Tom has one chore list: this one replaces todo.f
+  assert.deepEqual(now.reminders, []);
+  assert.deepEqual(now.chores, [{ member_id: "t", entity_id: "todo.r" }]);
+  assert.equal(listRole("todo.r", now, "todo.r"), "shopping");
+});
+
+test("grouped by where they come from", () => {
+  const groups = groupBySource([
+    { entity_id: "todo.z", name: "Zuhause", integration: "bring" },
+    { entity_id: "calendar.h", name: "Feiertage" },
+    { entity_id: "todo.r", name: "tom.berger@icloud.com Erinnerungen", integration: "caldav" },
   ]);
-  assert.deepEqual(next.reminders, [{ entity_id: "todo.r", member_id: "t" }]);
-  assert.deepEqual(next.chores, []);
-  // The family's sheet: holiday calendars belong to it too
-  const family = assignTo(current, "family", { calendars: ["calendar.h"], holidays: ["calendar.h"], reminders: [] });
-  assert.deepEqual(family.calendars.at(-1), { entity_id: "calendar.h", member_id: null, holidays: true });
-  assert.deepEqual(family.reminders, []);
-  assert.deepEqual(family.chores, current.chores);
+  assert.deepEqual(groups.map((g) => [g.source.kind, g.source.account, g.items.length]), [
+    ["icloud", "tom.berger@icloud.com", 1],
+    ["bring", null, 1],
+    ["ha", null, 1],
+  ]);
 });

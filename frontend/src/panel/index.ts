@@ -14,7 +14,7 @@ import { LunchboxCellSheet, LunchboxImportSheet, LunchboxView } from "./lunchbox
 import { PlanSlotSheet, RecipeDetail, RecipeEditor, ToShoppingSheet } from "./meal-sheets.ts";
 import { MealsView } from "./meals-view.ts";
 import { ShoppingView } from "./shopping-view.ts";
-import { OwnerSheet, ProposalSheet, SettingsView } from "./settings-view.ts";
+import { SettingsView } from "./settings-view.ts";
 import { TodayView } from "./today-view.ts";
 
 define("fp-avatar", FpAvatar);
@@ -39,7 +39,5 @@ define("fp-shopping-sync", ShoppingSyncSheet);
 define("fp-lunch-away-sheet", LunchAwaySheet);
 define("fp-birthday-list", BirthdayList);
 define("fp-settings-view", SettingsView);
-define("fp-owner-sheet", OwnerSheet);
-define("fp-proposal-sheet", ProposalSheet);
 define("family-planner-panel", FamilyPlannerPanel);
 logVersion("FAMILIENPLANER");

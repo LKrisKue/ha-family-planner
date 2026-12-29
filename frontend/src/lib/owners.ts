@@ -129,30 +129,89 @@ export function calendarOwner(setting: CalendarSetting): Owner {
   return setting.holidays ? "holidays" : setting.member_id ?? "family";
 }
 
+/** What a calendar is used for: a person's id, or "family", "holidays", "off" */
+export type CalendarRole = Owner | "off";
+
 /**
- * The assignments after editing one owner's sheet: `calendars` and `reminders` are
- * the entity ids now ticked for this owner (for the family: `holidays` marks holiday
- * calendars), `chores` the person's chore list. Others keep what they had, except
- * what was moved over to this owner.
+ * What a to-do list is used for: "off", "shopping" (synced with the shopping list),
+ * "r:<member id>" / "r:family" (reminders on the start page), "c:<member id>" (chores go there)
  */
-export function assignTo(
-  current: Assignments,
-  owner: string | "family",
-  chosen: { calendars: string[]; holidays?: string[]; reminders: string[]; chores?: string | null }
-): Assignments {
-  const memberId = owner === "family" ? null : owner;
-  const mine = (id: string | null, holidays = false) => (owner === "family" ? id === null || holidays : id === owner && !holidays);
-  const calendarIds = new Set(chosen.calendars);
-  const holidays = new Set(chosen.holidays ?? []);
-  const calendars = current.calendars.filter((c) => !calendarIds.has(c.entity_id) && !mine(c.member_id, c.holidays));
-  for (const id of chosen.calendars) calendars.push({ entity_id: id, member_id: memberId, holidays: owner === "family" && holidays.has(id) });
-  const reminderIds = new Set(chosen.reminders);
-  const reminders = current.reminders.filter((l) => !reminderIds.has(l.entity_id) && !mine(l.member_id));
-  for (const id of chosen.reminders) reminders.push({ entity_id: id, member_id: memberId });
-  let chores = current.chores;
-  if (memberId && chosen.chores !== undefined) {
-    chores = chores.filter((c) => c.member_id !== memberId);
-    if (chosen.chores) chores.push({ member_id: memberId, entity_id: chosen.chores });
+export type ListRole = string;
+
+export function calendarRole(entityId: string, current: Assignments): CalendarRole {
+  const setting = current.calendars.find((c) => c.entity_id === entityId);
+  return setting ? calendarOwner(setting) : "off";
+}
+
+export function setCalendarRole(current: Assignments, entityId: string, role: CalendarRole): Assignments {
+  const calendars = current.calendars.filter((c) => c.entity_id !== entityId);
+  if (role !== "off") {
+    const memberId = role === "family" || role === "holidays" ? null : role;
+    const at = current.calendars.findIndex((c) => c.entity_id === entityId);
+    const row = { entity_id: entityId, member_id: memberId, holidays: role === "holidays" };
+    calendars.splice(at < 0 ? calendars.length : at, 0, row); // keeps the order
   }
-  return { calendars, reminders, chores };
+  return { ...current, calendars };
+}
+
+export function listRole(entityId: string, current: Assignments, shopping: string | null): ListRole {
+  if (shopping === entityId) return "shopping";
+  const chores = current.chores.find((c) => c.entity_id === entityId);
+  if (chores) return `c:${chores.member_id}`;
+  const reminders = current.reminders.find((l) => l.entity_id === entityId);
+  if (reminders) return `r:${reminders.member_id ?? "family"}`;
+  return "off";
+}
+
+/** The assignments with the list in its new role; a person has one chore list */
+export function setListRole(current: Assignments, entityId: string, role: ListRole): Assignments {
+  const reminders = current.reminders.filter((l) => l.entity_id !== entityId);
+  let chores = current.chores.filter((c) => c.entity_id !== entityId);
+  if (role.startsWith("r:")) {
+    const who = role.slice(2);
+    reminders.push({ entity_id: entityId, member_id: who === "family" ? null : who });
+  } else if (role.startsWith("c:")) {
+    const who = role.slice(2);
+    chores = [...chores.filter((c) => c.member_id !== who), { member_id: who, entity_id: entityId }];
+  }
+  return { ...current, reminders, chores };
+}
+
+/** The role a proposal stands for */
+export function proposalRole(p: Proposal): string {
+  if (p.kind === "calendar") return p.owner;
+  return p.kind === "chores" ? `c:${p.owner}` : `r:${p.owner === "holidays" ? "family" : p.owner}`;
+}
+
+export interface Source {
+  /** stable key to group by */
+  key: string;
+  kind: "icloud" | "caldav" | "bring" | "ha";
+  account: string | null;
+}
+
+/** Where a calendar or list comes from: an iCloud account, Bring!, or Home Assistant itself */
+export function sourceOf(name: string, integration: string | null | undefined): Source {
+  const account = accountOf(name);
+  if (account) {
+    const icloud = /@(icloud|me|mac)\.com$/.test(account);
+    return { key: `account:${account}`, kind: icloud ? "icloud" : "caldav", account };
+  }
+  if (integration === "bring") return { key: "bring", kind: "bring", account: null };
+  return { key: "ha", kind: "ha", account: null };
+}
+
+const SOURCE_ORDER = { icloud: 0, caldav: 1, bring: 2, ha: 3 };
+
+/** Entities grouped by source: accounts first, then Bring!, then Home Assistant */
+export function groupBySource<T extends NamedEntity & { integration?: string | null }>(entities: T[]): { source: Source; items: T[] }[] {
+  const groups = new Map<string, { source: Source; items: T[] }>();
+  for (const e of entities) {
+    const source = sourceOf(e.name, e.integration);
+    if (!groups.has(source.key)) groups.set(source.key, { source, items: [] });
+    groups.get(source.key)!.items.push(e);
+  }
+  return [...groups.values()].sort(
+    (a, b) => SOURCE_ORDER[a.source.kind] - SOURCE_ORDER[b.source.kind] || (a.source.account ?? "").localeCompare(b.source.account ?? "")
+  );
 }
