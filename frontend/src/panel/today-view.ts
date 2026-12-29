@@ -17,7 +17,6 @@ import {
   mdiCalendarMonth,
   mdiCart,
   mdiCheck,
-  mdiCog,
   mdiChevronRight,
   mdiFoodApple,
   mdiSilverwareForkKnife,
@@ -386,7 +385,6 @@ export class TodayView extends StoreElement {
     </section>`;
   }
 
-  @state() private reminderSettingsOpen = false;
 
   /** "überfällig", "heute 18:00", "morgen", "Do, 31.12." */
   private dueLabel(due: string | null | undefined, now: Date): { text: string; overdue: boolean } | null {
@@ -410,9 +408,6 @@ export class TodayView extends StoreElement {
     const t = this.t;
     const store = this.store;
     const manage = store.canManage;
-    const settings = this.reminderSettingsOpen
-      ? html`<fp-reminder-settings .store=${store} .t=${t} @closed=${() => (this.reminderSettingsOpen = false)}></fp-reminder-settings>`
-      : nothing;
     if (!store.reminderLists.length) {
       return manage
         ? html`<section class="panel panel--hint">
@@ -421,9 +416,8 @@ export class TodayView extends StoreElement {
                 <h2>${t("reminders.title")}</h2>
               </header>
               <p class="panel__empty">${t("reminders.setup_text")}</p>
-              <button type="button" class="panel__more" @click=${() => (this.reminderSettingsOpen = true)}>${t("reminders.setup")} ${icon(mdiChevronRight)}</button>
-            </section>
-            ${settings}`
+              <button type="button" class="panel__more" @click=${() => this.openPage("einstellungen")}>${t("reminders.setup")} ${icon(mdiChevronRight)}</button>
+            </section>`
         : nothing;
     }
     const active = store.active ?? null;
@@ -434,11 +428,6 @@ export class TodayView extends StoreElement {
           <span class="panel__icon tile--calendar" aria-hidden="true">${icon(mdiBellOutline)}</span>
           <h2>${active ? t("reminders.title_for", { name: active.name }) : t("reminders.title")}</h2>
           ${all.length ? html`<span class="count-chip">${all.length}</span>` : nothing}
-          ${manage
-            ? html`<button type="button" class="icon-btn icon-btn--small panel__action" aria-label=${t("reminders.settings")} @click=${() => (this.reminderSettingsOpen = true)}>
-                ${icon(mdiCog)}
-              </button>`
-            : nothing}
         </header>
         ${shown.length === 0
           ? html`<p class="panel__empty">${t("reminders.none")}</p>`
@@ -465,7 +454,7 @@ export class TodayView extends StoreElement {
             </ul>`}
         ${all.length > shown.length ? html`<p class="panel__empty">${t("reminders.more", { n: all.length - shown.length })}</p>` : nothing}
       </section>
-      ${settings}`;
+`;
   }
 
   /** Birthdays in the next two weeks: time for a present */

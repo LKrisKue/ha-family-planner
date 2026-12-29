@@ -8,6 +8,7 @@ import {
   mdiBroom,
   mdiCalendarMonth,
   mdiCart,
+  mdiCog,
   mdiHome,
   mdiSilverwareForkKnife,
 } from "../shared/icons.ts";
@@ -87,6 +88,20 @@ export class FamilyPlannerPanel extends LitElement {
         font-weight: 700;
         letter-spacing: -0.01em;
       }
+      .topbar__settings {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+      }
+      .topbar__settings svg { width: 24px; height: 24px; }
+      .topbar__settings[aria-current="page"] { background: var(--surface-2); color: var(--accent); }
+      .topbar__settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       .topbar__me {
         padding: 2px;
         border: 0;
@@ -244,14 +259,11 @@ export class FamilyPlannerPanel extends LitElement {
     const tab = this.tab;
     const props = { store: this.store, t: this.t };
     if (tab === "today")
-      return html`<fp-today-view
-        .store=${props.store}
-        .t=${props.t}
-        @navigate=${(e: CustomEvent<string>) => this.go((Object.keys(TAB_PATHS) as Tab[]).find((id) => TAB_PATHS[id] === e.detail) ?? "today")}
-      ></fp-today-view>`;
+      return html`<fp-today-view .store=${props.store} .t=${props.t}></fp-today-view>`;
     if (tab === "shopping") return html`<fp-shopping-view .store=${props.store} .t=${props.t}></fp-shopping-view>`;
     if (tab === "meals") return html`<fp-meals-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-meals-view>`;
     if (tab === "calendar") return html`<fp-calendar-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-calendar-view>`;
+    if (tab === "settings") return html`<fp-settings-view .store=${props.store} .t=${props.t}></fp-settings-view>`;
     if (tab === "family")
       return html`<fp-family-view .store=${props.store} .t=${props.t} @switch-profile=${() => (this.switcherOpen = true)}></fp-family-view>`;
     return html`<fp-chores-view .store=${props.store} .t=${props.t} ?wide=${this.wide}></fp-chores-view>`;
@@ -343,6 +355,17 @@ export class FamilyPlannerPanel extends LitElement {
         ${this.narrow ? menu : nothing}
         <h1 class="topbar__family">${store.data.family.name}</h1>
         ${this.wide ? html`<nav class="tabs" aria-label=${t("nav.label")}>${this.tabButtons("tabs")}</nav>` : nothing}
+        ${store.canManage
+          ? html`<button
+              type="button"
+              class="topbar__settings"
+              @click=${() => this.go("settings")}
+              aria-label=${t("settings.title")}
+              aria-current=${this.tab === "settings" ? "page" : "false"}
+            >
+              ${icon(mdiCog)}
+            </button>`
+          : nothing}
         <button
           type="button"
           class="topbar__me"
@@ -353,7 +376,12 @@ export class FamilyPlannerPanel extends LitElement {
           ${active ? html`<fp-avatar .member=${active} size="s" ?active=${this.tab === "family"}></fp-avatar>` : nothing}
         </button>
       </div>
-      <main class="content ${["calendar", "today", "meals", "chores"].includes(this.tab) ? "content--wide" : ""}">${this.view()}</main>
+      <main
+        class="content ${["calendar", "today", "meals", "chores", "settings"].includes(this.tab) ? "content--wide" : ""}"
+        @navigate=${(e: CustomEvent<string>) => this.go((Object.keys(TAB_PATHS) as Tab[]).find((id) => TAB_PATHS[id] === e.detail) ?? "today")}
+      >
+        ${this.view()}
+      </main>
       ${this.wide ? nothing : html`<nav class="tabbar" aria-label=${t("nav.label")}>${this.tabButtons("tabbar")}</nav>`}
       ${this.switcher()}
     `;

@@ -208,6 +208,8 @@ const handlers: Record<string, (m: Msg) => unknown> = {
       { entity_id: "todo.erinnerungen_tom", name: "familie@example.com Tom", integration: "caldav" },
       { entity_id: "todo.erinnerungen_jana", name: "familie@example.com Jana", integration: "caldav" },
       { entity_id: "todo.erinnerungen_familie", name: "familie@example.com Familie", integration: "caldav" },
+      { entity_id: "todo.tom_erinnerungen", name: "tom.berger@example.com Erinnerungen", integration: "caldav" },
+      { entity_id: "todo.tom_familienaufgaben", name: "tom.berger@example.com Familienaufgaben", integration: "caldav" },
     ],
     current: data.family.shopping_sync ?? null,
     error: null,
@@ -327,6 +329,8 @@ const external: Record<string, { summary: string; start: Date | string; end: Dat
     { summary: "2. Weihnachtstag", start: isoDate(addDays(today, 2)), end: isoDate(addDays(today, 3)) },
   ],
   "calendar.schulferien": [],
+  "calendar.cloud_mila": [],
+  "calendar.fussball": [],
 };
 const states = Object.fromEntries(
   [
@@ -336,6 +340,8 @@ const states = Object.fromEntries(
     ["calendar.cloud_emma", "familie@example.com Emma"],
     ["calendar.feiertage", "Feiertage"],
     ["calendar.schulferien", "Schulferien"],
+    ["calendar.cloud_mila", "familie@example.com Mila"],
+    ["calendar.fussball", "Fußballverein"],
   ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } as Record<string, unknown> }])
 );
 states["weather.zuhause"] = { entity_id: "weather.zuhause", state: "partlycloudy", attributes: { friendly_name: "Zuhause", temperature: 3.4, temperature_unit: "°C" } };

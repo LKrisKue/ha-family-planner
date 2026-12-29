@@ -14,6 +14,11 @@ export class StoreElement extends LitElement {
     this.requestUpdate(); // changes made while the element was not in the document
   }
 
+  /** Opens another part of the planner, e.g. "einstellungen" */
+  protected openPage(path: string): void {
+    this.dispatchEvent(new CustomEvent("navigate", { detail: path, bubbles: true, composed: true }));
+  }
+
   disconnectedCallback(): void {
     super.disconnectedCallback();
     this.store.detach(this);

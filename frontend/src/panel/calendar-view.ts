@@ -69,7 +69,6 @@ export class CalendarView extends StoreElement {
   @state() private selected = isoDate(new Date());
   @state() private editing?: { occurrence?: Occurrence; date?: string };
   @state() private showing?: Occurrence;
-  @state() private choosing = false;
   @state() private now = new Date();
   private timer?: number;
 
@@ -352,11 +351,6 @@ export class CalendarView extends StoreElement {
         <header class="page-head">
           <h1>${t("calendar.title")}</h1>
           <div class="head-actions">
-            ${store.canManage
-              ? html`<button type="button" class="icon-btn" aria-label=${t("calendar.calendars")} @click=${() => (this.choosing = true)}>
-                  ${icon(mdiCalendarCheck)}
-                </button>`
-              : nothing}
             <button type="button" class="icon-btn icon-btn--primary" aria-label=${t("calendar.new")} @click=${() => (this.editing = { date: this.view === "month" ? this.selected : undefined })}>
               ${icon(mdiPlus)}
             </button>
@@ -366,7 +360,7 @@ export class CalendarView extends StoreElement {
         ${chosen === 0 && store.canManage
           ? html`<div class="notice hint">
               <p>${t("calendar.setup_hint")}</p>
-              <button type="button" class="btn btn--small" @click=${() => (this.choosing = true)}>${t("calendar.setup")}</button>
+              <button type="button" class="btn btn--small" @click=${() => this.openPage("einstellungen")}>${t("calendar.setup")}</button>
             </div>`
           : nothing}
 
@@ -441,7 +435,6 @@ export class CalendarView extends StoreElement {
             @closed=${() => (this.editing = undefined)}
           ></fp-event-editor>`
         : nothing}
-      ${this.choosing ? html`<fp-calendar-settings .store=${store} .t=${t} @closed=${() => (this.choosing = false)}></fp-calendar-settings>` : nothing}
       ${this.detailSheet()}
     `;
   }

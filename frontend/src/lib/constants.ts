@@ -15,7 +15,7 @@ export const colorHex = (id: string): string => (COLORS.find((c) => c.id === id)
 export const AVATARS = ["🦊", "🐻", "🐼", "🐸", "🦁", "🐰", "🐧", "🦉", "🐯", "🐨", "🦄", "🐢", "🐙", "🦖", "🐝", "🐳"];
 
 export const TABS = ["today", "calendar", "meals", "shopping", "chores"] as const;
-export type Tab = (typeof TABS)[number] | "family";
+export type Tab = (typeof TABS)[number] | "family" | "settings";
 
 /** Path segments in the address bar: /familie/einkauf */
 export const TAB_PATHS: Record<Tab, string> = {
@@ -25,4 +25,5 @@ export const TAB_PATHS: Record<Tab, string> = {
   shopping: "einkauf",
   chores: "aufgaben",
   family: "familie",
+  settings: "einstellungen",
 };

@@ -5,7 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { describeRepeat, occurrencesOn, starsByMember, timeEmoji, TIMES_OF_DAY, type ChoreOccurrence } from "../lib/chores.ts";
 import { colorHex } from "../lib/constants.ts";
 import { addDays, isoDate, parseIsoDate, startOfWeek } from "../lib/dates.ts";
-import { icon, mdiAccountGroup, mdiBellOutline, mdiCheck, mdiChevronLeft, mdiChevronRight, mdiPlus } from "../shared/icons.ts";
+import { icon, mdiAccountGroup, mdiCheck, mdiChevronLeft, mdiChevronRight, mdiPlus } from "../shared/icons.ts";
 import type { Member, Reward } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
@@ -20,8 +20,7 @@ const ANY_TIME = "any";
 
 export type ChoreSheet =
   | { type: "chore"; id: string | null; assigneeId?: string | null }
-  | { type: "reward"; id: string | null; memberId?: string | null }
-  | { type: "lists" };
+  | { type: "reward"; id: string | null; memberId?: string | null };
 
 const readView = (): View => {
   try {
@@ -571,9 +570,6 @@ export class ChoresView extends StoreElement {
           <h1>${t("chores.title")}</h1>
           ${store.canManage
             ? html`<span class="page-head__actions">
-                <button type="button" class="icon-btn" aria-label=${t("chores.lists.title")} @click=${() => (this.sheet = { type: "lists" })}>
-                  ${icon(mdiBellOutline)}
-                </button>
                 <button
                 type="button"
                 class="icon-btn icon-btn--primary"
@@ -629,7 +625,6 @@ export class ChoresView extends StoreElement {
     if (!sheet) return nothing;
     const closed = () => (this.sheet = undefined);
     const key = JSON.stringify(sheet);
-    if (sheet.type === "lists") return keyed(key, html`<fp-chore-lists-sheet .store=${this.store} .t=${this.t} @closed=${closed}></fp-chore-lists-sheet>`);
     if (sheet.type === "chore")
       return keyed(
         key,

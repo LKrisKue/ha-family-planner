@@ -37,12 +37,23 @@ Design, hell, dunkel oder eigenes Theme.
   ersten Öffnen fragt der Planer „Wer bist du?“; das Gerät merkt sich das Profil, Wechsel über
   „Profil wechseln“. Mit einem Kinderprofil vorne sind die Verwaltungsknöpfe auch auf einem Elternkonto aus.
 
+## Einstellungen
+
+Über das Zahnrad oben rechts (nur Erwachsene) liegt alles an einem Ort: eine Karte **pro Person** mit ihren
+Kalendern, ihren Erinnerungslisten für die Startseite und der Liste, in die ihre Aufgaben übertragen werden,
+und eine Karte **Familie** mit gemeinsamen Kalendern, Feiertagen und Ferien, Erinnerungen für alle, dem
+Abgleich der Einkaufsliste und den Kita-Tagen. „Zuordnen“ öffnet alle Kalender und Listen zum Ankreuzen; was
+gerade jemand anderem gehört, wandert beim Ankreuzen herüber.
+
+Kalender und Listen, die noch nirgends zugeordnet sind, schlägt der Planer anhand ihrer Namen vor: Heißt einer
+wie eine Person („… Paul“), gehört er ihr; „Familie“ gehört allen; Feiertage und Ferien werden erkannt. Sonst
+entscheidet das iCloud-Konto – steht der Vorname einer Person in der Adresse, gehören die Listen dieses Kontos
+ihr. Eine Liste wie „Familienaufgaben“ wird als Aufgabenliste des Kontoinhabers vorgeschlagen, Einkaufslisten
+gar nicht. Die Kontoadresse wird in der Anzeige weggelassen.
+
 ## Kalender
 
-- Unter **Kalender → Kalender auswählen** (Symbol oben rechts, nur Erwachsene) legt ihr fest, welche
-  Kalender aus Home Assistant der Planer zeigt und wem sie gehören. Kalender, deren Name auf einen
-  Profilnamen endet („… Paul“), werden dabei schon passend vorgeschlagen; Feiertags- und Ferienkalender
-  werden rot hervorgehoben.
+- Welche Kalender aus Home Assistant der Planer zeigt und wem sie gehören, legt ihr unter **Einstellungen** fest.
 - Der Filter mit den Tieren zeigt die Termine einer Person plus die der ganzen Familie.
 - **Neue Termine** landen im eigenen Kalender des Familienplaners („<Familie> Kalender“, z. B.
   `calendar.familie_berger_kalender`). Er erscheint auch im Kalender von Home Assistant, in Karten und für
@@ -92,13 +103,13 @@ Woche lässt diese Tage aus.
 ## Erinnerungen (iOS)
 
 iOS-Erinnerungen kommen über die CalDAV-Integration (iCloud-Konto) als To-do-Listen in Home Assistant. Auf der
-Startseite unter **Erinnerungen → ⚙** (nur Erwachsene) wählt ihr, welche Liste wem gehört oder für alle gilt. Jede
+**Einstellungen** wählt ihr, welche Liste wem gehört oder für alle gilt. Jede
 Person sieht dann ihre offenen Erinnerungen (früheste Fälligkeit zuerst, Überfälliges rot) und die der Familie;
 Abhaken hakt sie auch auf dem iPhone ab.
 
 ## Aufgaben in die Erinnerungen
 
-Unter **Aufgaben → 🔔** (nur Erwachsene) bekommt jede Person auf Wunsch eine To-do-Liste, z. B. ihre
+Unter **Einstellungen** bekommt jede Person auf Wunsch eine To-do-Liste, z. B. ihre
 iOS-Erinnerungen. Der Planer schreibt dort ihre Aufgaben der nächsten 7 Tage hinein, jeweils fällig an ihrem Tag
 („🗑️ Müll rausbringen“). Abhaken auf dem iPhone hakt sie im Planer ab – mit Sternen – und umgekehrt; verschobene,
 gelöschte und vergangene Aufgaben verschwinden wieder. Andere Einträge der Liste fasst der Planer nicht an.
