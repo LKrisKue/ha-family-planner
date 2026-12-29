@@ -2,6 +2,8 @@ import { svg, type SVGTemplateResult } from "lit";
 export {
   mdiAccountGroup,
   mdiAccountSwitch,
+  mdiBellOutline,
+  mdiCog,
   mdiBroom,
   mdiCalendarCheck,
   mdiCalendarMonth,

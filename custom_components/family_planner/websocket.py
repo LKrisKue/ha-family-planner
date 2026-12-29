@@ -144,6 +144,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_remove,
         ws_plan_copy_week,
         ws_lunch_away,
+        ws_reminder_lists,
         ws_birthday_save,
         ws_birthday_delete,
         ws_sync_targets,
@@ -834,3 +835,25 @@ def ws_birthday_delete(hass, connection, msg, store):  # noqa: ANN001, ANN201
 def ws_chore_move(hass, connection, msg, store):  # noqa: ANN001, ANN201
     """Drag and drop on the board: the chore goes to someone else (or to "whoever has time")."""
     return store.async_move_chore(msg["chore_id"], msg["due_date"], msg["member_id"], msg["always"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/reminders/lists",
+        vol.Required("lists"): vol.All(
+            [{vol.Required("entity_id"): cv.entity_domain("todo"), vol.Optional("member_id"): OPTIONAL_ID}],
+            vol.Length(max=30),
+        ),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_reminder_lists(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Which to-do lists (iOS reminders and others) the start page shows, and for whom."""
+    registry = er.async_get(hass)
+    for entry in msg["lists"]:
+        reg = registry.async_get(entry["entity_id"])
+        if hass.states.get(entry["entity_id"]) is None or (reg and reg.platform == DOMAIN):
+            raise PlannerError("not_found", "Diese Liste gibt es nicht")
+    store.async_set_reminder_lists(msg["lists"])

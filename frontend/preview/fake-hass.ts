@@ -104,6 +104,11 @@ const data: Snapshot = {
     name: "Familie Berger",
     star_carry: fresh ? {} : { m3: 12, m4: 4 },
     lunch_away: { weekdays: fresh ? [] : [1, 2, 3, 4, 5], closed_words: ["Kita geschlossen"] },
+    reminder_lists: fresh ? [] : [
+      { entity_id: "todo.erinnerungen_tom", member_id: "m1" },
+      { entity_id: "todo.erinnerungen_jana", member_id: "m2" },
+      { entity_id: "todo.erinnerungen_familie", member_id: null },
+    ],
     lunchbox_notes: fresh ? "" : "Packregeln\nNüsse – bitte keine ganzen Nüsse\nTrinken – nur Wasser oder ungesüßter Tee",
     calendars: params.has("nocal") ? [] : [
       { entity_id: "calendar.cloud_familie", member_id: null, holidays: false },
@@ -181,6 +186,11 @@ const handlers: Record<string, (m: Msg) => unknown> = {
     return row;
   },
   "birthday/delete": (m) => { data.birthdays = data.birthdays.filter((b) => b.id !== m.birthday_id); emit("birthdays", "delete", m.birthday_id); },
+  "reminders/lists": (m) => {
+    data.family = { ...data.family, reminder_lists: m.lists.map((l: { entity_id: string; member_id?: string | null }) => ({ entity_id: l.entity_id, member_id: l.member_id ?? null })) };
+    emit("family", "replace", "family", data.family);
+  },
+  call_service: () => null,
   "meals/lunch_away": (m) => {
     data.family = { ...data.family, lunch_away: { weekdays: m.weekdays, closed_words: m.closed_words } };
     emit("family", "replace", "family", data.family);
@@ -190,6 +200,9 @@ const handlers: Record<string, (m: Msg) => unknown> = {
       { entity_id: "todo.wocheneinkauf", name: "Wocheneinkauf", integration: "bring" },
       { entity_id: "todo.baumarkt", name: "Baumarkt", integration: "bring" },
       { entity_id: "todo.notizen", name: "Notizen", integration: "local_todo" },
+      { entity_id: "todo.erinnerungen_tom", name: "familie@example.com Tom", integration: "caldav" },
+      { entity_id: "todo.erinnerungen_jana", name: "familie@example.com Jana", integration: "caldav" },
+      { entity_id: "todo.erinnerungen_familie", name: "familie@example.com Familie", integration: "caldav" },
     ],
     current: data.family.shopping_sync ?? null,
     error: null,
@@ -364,6 +377,20 @@ export const fakeHass = {
   },
   connection: {
     async subscribeMessage(callback: (msg: unknown) => void, msg: Msg) {
+      if (msg.type === "todo/item/subscribe") {
+        const due = (d: number, h?: number) => (h === undefined ? isoDate(addDays(today, d)) : new Date(addDays(today, d).setHours(h, 0, 0, 0)).toISOString());
+        const items: Record<string, unknown[]> = {
+          "todo.erinnerungen_tom": [
+            { uid: "r1", summary: "Reifenwechsel-Termin machen", status: "needs_action", due: due(-1) },
+            { uid: "r2", summary: "Paket zur Post bringen", status: "needs_action", due: due(0, 17) },
+            { uid: "r3", summary: "Geschenk für Oma Gisi besorgen", status: "needs_action", due: due(2) },
+          ],
+          "todo.erinnerungen_familie": [{ uid: "r4", summary: "Kita-Gebühren überweisen", status: "needs_action", due: due(3) }, { uid: "r5", summary: "Fotobuch bestellen", status: "needs_action" }],
+          "todo.erinnerungen_jana": [{ uid: "r6", summary: "Zahnarzt anrufen", status: "needs_action", due: due(1) }],
+        };
+        setTimeout(() => callback({ items: items[msg.entity_id as string] ?? [] }), 40);
+        return async () => {};
+      }
       if (msg.type === "weather/subscribe_forecast") {
         setTimeout(() => callback({ type: "daily", forecast: [{ datetime: today.toISOString(), temperature: 5.2, templow: -1.3 }] }), 30);
         return async () => {};

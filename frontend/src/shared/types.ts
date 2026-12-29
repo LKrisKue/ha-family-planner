@@ -111,6 +111,23 @@ export interface Family {
   shopping_sync?: string | null;
   /** Lunch in the Kita (or school) on these ISO weekdays, unless a holiday or closure day */
   lunch_away?: LunchAway;
+  /** To-do lists (e.g. iOS reminders) on the start page; member_id null = for everyone */
+  reminder_lists?: ReminderList[];
+}
+
+export interface ReminderList {
+  entity_id: string;
+  member_id: string | null;
+}
+
+/** An item of a Home Assistant to-do list */
+export interface TodoItem {
+  uid: string;
+  summary: string;
+  status: "needs_action" | "completed";
+  /** "2026-12-31" or a date and time */
+  due?: string | null;
+  description?: string | null;
 }
 
 export interface LunchAway {

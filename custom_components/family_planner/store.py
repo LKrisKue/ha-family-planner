@@ -105,6 +105,9 @@ class PlannerStore:
             # Lunch is eaten elsewhere (Kita, school) on these ISO weekdays – unless a holiday or a
             # closure day: an event whose title contains one of the words
             "lunch_away": {"weekdays": [], "closed_words": ["Kita geschlossen"]},
+            # To-do lists (e.g. iOS reminders via CalDAV) shown on the start page: who sees which
+            # (member_id None = everyone)
+            "reminder_lists": [],
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
         # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
@@ -187,6 +190,14 @@ class PlannerStore:
     @callback
     def async_set_family(self, name: str) -> None:
         self.family = {**self.family, "name": name.strip()}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_reminder_lists(self, lists: list[dict[str, Any]]) -> None:
+        seen: dict[str, dict[str, Any]] = {}
+        for entry in lists:
+            seen[entry["entity_id"]] = {"entity_id": entry["entity_id"], "member_id": self.known_member(entry.get("member_id"))}
+        self.family = {**self.family, "reminder_lists": list(seen.values())}
         self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     @callback

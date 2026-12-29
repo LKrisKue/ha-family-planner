@@ -132,3 +132,15 @@ async def test_a_rename_that_gets_a_new_uid_keeps_the_item(hass, tmp_path, entry
     assert item["name"] == "Dinkelmehl"
     assert item["remote_uid"] not in (None, old_uid)
     assert set(await _items(hass)) == {"Dinkelmehl"}
+
+
+async def test_reminder_lists(hass, tmp_path, entry, hass_ws_client) -> None:
+    await _other_list(hass, tmp_path)
+    store = entry.runtime_data
+    tom = store.async_save_member({"name": "Tom", "avatar": "🐻", "color": "sky", "role": "adult"})
+    client = await hass_ws_client(hass)
+    reply = await _ws(client, type=f"{DOMAIN}/reminders/lists", lists=[{"entity_id": OTHER, "member_id": tom["id"]}])
+    assert reply["success"]
+    assert store.family["reminder_lists"] == [{"entity_id": OTHER, "member_id": tom["id"]}]
+    reply = await _ws(client, type=f"{DOMAIN}/reminders/lists", lists=[{"entity_id": "todo.familie_test_shopping_list"}])
+    assert reply["error"]["code"] == "not_found"

@@ -11,8 +11,10 @@ import type {
   Completion,
   LunchboxItem,
   LunchboxPlan,
+  ReminderList,
   Reward,
   SyncTargets,
+  TodoItem,
   Family,
   FamilyEvent,
   ImportedRecipe,
@@ -114,6 +116,9 @@ export class PlannerStore {
   private windows = new Map<string, CalendarWindow>();
   private calendarFetches = new Map<string, Promise<void>>();
   private calendarGeneration = 0;
+  /** Open subscriptions to the reminder lists, and their items as Home Assistant sends them */
+  private reminderSubs = new Map<string, Promise<() => void>>();
+  private reminderItems = new Map<string, TodoItem[]>();
   private knownChanged = false;
   private unsubscribe?: Promise<() => void>;
   private activeId: string | null = readActive();
@@ -149,6 +154,8 @@ export class PlannerStore {
     const unsubscribe = this.unsubscribe;
     this.unsubscribe = undefined;
     unsubscribe?.then((stop) => stop()).catch(() => {});
+    for (const sub of this.reminderSubs.values()) sub.then((stop) => stop()).catch(() => {});
+    this.reminderSubs.clear();
   }
 
   /** Applies a message from the backend. Public for the preview and tests. */
@@ -160,11 +167,13 @@ export class PlannerStore {
       this.fatal = undefined;
       if (first) this.prefetchStart();
       else this.reloadCalendar();
+      this.syncReminders();
     } else if (event.type === "session") {
       this.session = event.session;
     } else if (this.data) {
       if (event.collection === "family") {
         this.data = { ...this.data, family: event.item as Family };
+        this.syncReminders();
       } else {
         this.data = { ...this.data, [event.collection]: this.apply(event.collection, event) };
       }
@@ -734,5 +743,63 @@ export class PlannerStore {
 
   deleteBirthday(id: string): Promise<unknown> {
     return this.call("birthday/delete", { birthday_id: id });
+  }
+
+  // ─── Reminders (to-do lists such as iOS reminders) ───────────────────────
+
+  get reminderLists(): ReminderList[] {
+    return this.data?.family.reminder_lists ?? [];
+  }
+
+  /** Follows the chosen lists: Home Assistant sends their items now and after every change */
+  private syncReminders(): void {
+    const hass = this.hass;
+    if (!hass) return;
+    const wanted = new Set(this.reminderLists.map((l) => l.entity_id));
+    for (const [id, sub] of this.reminderSubs) {
+      if (wanted.has(id)) continue;
+      sub.then((stop) => stop()).catch(() => {});
+      this.reminderSubs.delete(id);
+      this.reminderItems.delete(id);
+    }
+    for (const id of wanted) {
+      if (this.reminderSubs.has(id)) continue;
+      const sub = hass.connection.subscribeMessage<{ items: TodoItem[] }>(
+        (msg) => {
+          this.reminderItems.set(id, msg.items ?? []);
+          this.notify();
+        },
+        { type: "todo/item/subscribe", entity_id: id }
+      );
+      sub.catch(() => this.reminderSubs.delete(id));
+      this.reminderSubs.set(id, sub);
+    }
+  }
+
+  /** Open reminders for a person: their lists and the lists for everyone, earliest due first */
+  remindersFor(memberId: string | null): { entityId: string; item: TodoItem; memberId: string | null }[] {
+    const lists = this.reminderLists.filter((l) => !l.member_id || !memberId || l.member_id === memberId);
+    const due = (i: TodoItem) => (i.due ? new Date(i.due.length === 10 ? `${i.due}T23:59:59` : i.due).getTime() : Infinity);
+    return lists
+      .flatMap((l) => (this.reminderItems.get(l.entity_id) ?? []).filter((i) => i.status === "needs_action").map((item) => ({ entityId: l.entity_id, item, memberId: l.member_id })))
+      .sort((a, b) => due(a.item) - due(b.item) || a.item.summary.localeCompare(b.item.summary));
+  }
+
+  /** Ticked off on the start page: done in iOS too */
+  completeReminder(entityId: string, uid: string): Promise<unknown> {
+    const before = this.reminderItems.get(entityId) ?? [];
+    this.reminderItems.set(entityId, before.filter((i) => i.uid !== uid));
+    this.notify();
+    return this.hass!
+      .callWS({ type: "call_service", domain: "todo", service: "update_item", service_data: { item: uid, status: "completed" }, target: { entity_id: entityId } })
+      .catch((e: unknown) => {
+        this.reminderItems.set(entityId, before);
+        this.notify();
+        throw e;
+      });
+  }
+
+  setReminderLists(lists: ReminderList[]): Promise<unknown> {
+    return this.call("reminders/lists", { lists });
   }
 }

@@ -12,10 +12,12 @@ import { upcoming } from "../lib/birthdays.ts";
 import { birthdayLine, inDays } from "./birthdays.ts";
 import {
   icon,
+  mdiBellOutline,
   mdiBroom,
   mdiCalendarMonth,
   mdiCart,
   mdiCheck,
+  mdiCog,
   mdiChevronRight,
   mdiFoodApple,
   mdiSilverwareForkKnife,
@@ -28,6 +30,7 @@ import { StoreElement } from "./store-element.ts";
 
 const MAX_ITEMS = 10;
 const MAX_CHORES = 8;
+const MAX_REMINDERS = 6;
 
 /** Home Assistant's weather conditions → a picture a child understands */
 const WEATHER_EMOJI: Record<string, string> = {
@@ -265,7 +268,7 @@ export class TodayView extends StoreElement {
           <button type="button" class="panel__more" @click=${() => this.go("essen")}>${t("home.to_meals")} ${icon(mdiChevronRight)}</button>
         </section>
 
-        ${this.birthdaysPanel(now)} ${this.choresPanel(isoDate(today))} ${this.boxesPanel(now)}
+        ${this.remindersPanel(now)} ${this.birthdaysPanel(now)} ${this.choresPanel(isoDate(today))} ${this.boxesPanel(now)}
 
         <section class="panel">
           <header class="panel__head">
@@ -381,6 +384,88 @@ export class TodayView extends StoreElement {
         ${t("home.to_boxes")} ${icon(mdiChevronRight)}
       </button>
     </section>`;
+  }
+
+  @state() private reminderSettingsOpen = false;
+
+  /** "überfällig", "heute 18:00", "morgen", "Do, 31.12." */
+  private dueLabel(due: string | null | undefined, now: Date): { text: string; overdue: boolean } | null {
+    if (!due) return null;
+    const t = this.t;
+    const language = this.store.hass?.language ?? "de";
+    const dateOnly = due.length === 10;
+    const at = dateOnly ? new Date(`${due}T00:00:00`) : new Date(due);
+    const day = startOfDay(at);
+    const today = startOfDay(now);
+    const time = dateOnly ? "" : ` ${new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit" }).format(at)}`;
+    const overdue = dateOnly ? day < today : at < now;
+    if (overdue) return { text: t("reminders.overdue"), overdue };
+    if (+day === +today) return { text: `${t("reminders.today")}${time}`, overdue };
+    if (+day === +addDays(today, 1)) return { text: `${t("reminders.tomorrow")}${time}`, overdue };
+    return { text: `${new Intl.DateTimeFormat(language, { weekday: "short", day: "numeric", month: "numeric" }).format(at)}${time}`, overdue };
+  }
+
+  /** iOS reminders (and other to-do lists) of the active profile and the whole family */
+  private remindersPanel(now: Date) {
+    const t = this.t;
+    const store = this.store;
+    const manage = store.canManage;
+    const settings = this.reminderSettingsOpen
+      ? html`<fp-reminder-settings .store=${store} .t=${t} @closed=${() => (this.reminderSettingsOpen = false)}></fp-reminder-settings>`
+      : nothing;
+    if (!store.reminderLists.length) {
+      return manage
+        ? html`<section class="panel panel--hint">
+              <header class="panel__head">
+                <span class="panel__icon tile--calendar" aria-hidden="true">${icon(mdiBellOutline)}</span>
+                <h2>${t("reminders.title")}</h2>
+              </header>
+              <p class="panel__empty">${t("reminders.setup_text")}</p>
+              <button type="button" class="panel__more" @click=${() => (this.reminderSettingsOpen = true)}>${t("reminders.setup")} ${icon(mdiChevronRight)}</button>
+            </section>
+            ${settings}`
+        : nothing;
+    }
+    const active = store.active ?? null;
+    const all = store.remindersFor(active?.id ?? null);
+    const shown = all.slice(0, MAX_REMINDERS);
+    return html`<section class="panel">
+        <header class="panel__head">
+          <span class="panel__icon tile--calendar" aria-hidden="true">${icon(mdiBellOutline)}</span>
+          <h2>${active ? t("reminders.title_for", { name: active.name }) : t("reminders.title")}</h2>
+          ${all.length ? html`<span class="count-chip">${all.length}</span>` : nothing}
+          ${manage
+            ? html`<button type="button" class="icon-btn icon-btn--small panel__action" aria-label=${t("reminders.settings")} @click=${() => (this.reminderSettingsOpen = true)}>
+                ${icon(mdiCog)}
+              </button>`
+            : nothing}
+        </header>
+        ${shown.length === 0
+          ? html`<p class="panel__empty">${t("reminders.none")}</p>`
+          : html`<ul class="checklist">
+              ${shown.map(({ entityId, item, memberId }) => {
+                const due = this.dueLabel(item.due, now);
+                const owner = !active && memberId ? store.member(memberId) : undefined;
+                return html`<li>
+                  <button
+                    type="button"
+                    class="checklist__row"
+                    aria-label=${t("reminders.complete", { title: item.summary })}
+                    @click=${() => store.completeReminder(entityId, item.uid).catch(() => {})}
+                  >
+                    <span class="checklist__box" aria-hidden="true">${icon(mdiCheck)}</span>
+                    <span class="checklist__title">
+                      ${item.summary}
+                      ${due ? html`<span class="reminder-due ${due.overdue ? "reminder-due--overdue" : ""}">${due.text}</span>` : nothing}
+                    </span>
+                    ${owner ? html`<fp-avatar .member=${owner} size="xs"></fp-avatar>` : nothing}
+                  </button>
+                </li>`;
+              })}
+            </ul>`}
+        ${all.length > shown.length ? html`<p class="panel__empty">${t("reminders.more", { n: all.length - shown.length })}</p>` : nothing}
+      </section>
+      ${settings}`;
   }
 
   /** Birthdays in the next two weeks: time for a present */

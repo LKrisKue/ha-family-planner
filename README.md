@@ -89,6 +89,13 @@ mit „Kita zu“. Schließtage sind Termine in einem der gewählten Kalender, d
 (die Wörter lassen sich ändern). An Schließtagen zeigen die Kita-Boxen keine Boxen, und der Einkauf für nächste
 Woche lässt diese Tage aus.
 
+## Erinnerungen (iOS)
+
+iOS-Erinnerungen kommen über die CalDAV-Integration (iCloud-Konto) als To-do-Listen in Home Assistant. Auf der
+Startseite unter **Erinnerungen → ⚙** (nur Erwachsene) wählt ihr, welche Liste wem gehört oder für alle gilt. Jede
+Person sieht dann ihre offenen Erinnerungen (früheste Fälligkeit zuerst, Überfälliges rot) und die der Familie;
+Abhaken hakt sie auch auf dem iPhone ab.
+
 ## Geburtstage
 
 Unter **Familie → Geburtstage** einmal eintragen (Name, Datum, Geburtsjahr darf fehlen). Sie erscheinen jedes Jahr

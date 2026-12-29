@@ -163,4 +163,9 @@ export const homeStyles = css`
 .mini-boxes__row { display: flex; align-items: flex-start; gap: var(--sp-2); color: var(--ink-soft); font-size: 0.9375rem; }
 .mini-boxes__who { display: flex; flex: none; }
 .mini-boxes__who fp-avatar + fp-avatar { margin-left: -8px; }
+
+.reminder-due { display: block; margin-top: 2px; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 500; }
+.reminder-due--overdue { color: var(--danger); font-weight: 600; }
+.panel__action { margin-left: auto; }
+.panel__head .count-chip + .panel__action { margin-left: var(--sp-2); }
 `;
