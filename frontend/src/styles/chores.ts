@@ -414,4 +414,23 @@ export const choresStyles = css`
   background: var(--ink); color: var(--surface); font-weight: 600; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); white-space: nowrap;
 }
 .board__hint { margin-left: auto; }
+.reminder-group { display: flex; flex-direction: column; gap: var(--sp-1); }
+.reminder-group__title { font-size: var(--fs-body); color: var(--ink-soft); }
+.reminder-group__title--overdue { color: var(--danger); }
+.reminder-list { list-style: none; margin: 0; padding: 0 var(--sp-3); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-sm); }
+.reminder { display: flex; align-items: center; gap: var(--sp-3); min-height: 56px; }
+.reminder + .reminder { border-top: 1px solid var(--border); }
+.reminder__box {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border-radius: 8px;
+  border: 2px solid var(--border-strong); background: none; color: transparent; cursor: pointer;
+}
+.reminder__box svg { width: 16px; height: 16px; }
+.reminder__box:hover, .reminder__box:focus-visible { color: var(--accent); border-color: var(--accent); }
+.reminder__main {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: var(--sp-2) 0;
+  border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.reminder__title { font-weight: 600; overflow-wrap: anywhere; }
+.reminder__meta { display: flex; flex-wrap: wrap; gap: 0 var(--sp-2); color: var(--ink-soft); font-size: var(--fs-small); font-weight: 600; }
+.reminder__due--overdue { color: var(--danger); }
 `;

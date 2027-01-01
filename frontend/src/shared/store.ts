@@ -832,6 +832,59 @@ export class PlannerStore {
       });
   }
 
+  /** The reminder lists a person sees (theirs and the family's), with their names */
+  reminderListsFor(memberId: string | null): { entityId: string; name: string; memberId: string | null }[] {
+    return this.reminderLists
+      .filter((l) => !l.member_id || !memberId || l.member_id === memberId)
+      .map((l) => ({
+        entityId: l.entity_id,
+        name: String((this.hass?.states ?? {})[l.entity_id]?.attributes?.friendly_name ?? l.entity_id.replace(/^todo\./, "")).replace(/^\S+@\S+\s+/, ""),
+        memberId: l.member_id,
+      }));
+  }
+
+  private todoService(service: string, entityId: string, data: Record<string, unknown>): Promise<unknown> {
+    return this.hass!.callWS({ type: "call_service", domain: "todo", service, service_data: data, target: { entity_id: entityId } });
+  }
+
+  addReminder(entityId: string, summary: string, due: Record<string, string>): Promise<unknown> {
+    return this.todoService("add_item", entityId, { item: summary, ...due });
+  }
+
+  /** New title and due date; `due` empty = no date */
+  async updateReminder(entityId: string, uid: string, summary: string, due: Record<string, string>): Promise<void> {
+    const item = (this.reminderItems.get(entityId) ?? []).find((i) => i.uid === uid);
+    if (!Object.keys(due).length && item?.due) {
+      // Home Assistant removes a date only by adding the item anew
+      await this.todoService("add_item", entityId, { item: summary, ...(item.description ? { description: item.description } : {}) });
+      await this.todoService("remove_item", entityId, { item: uid });
+      return;
+    }
+    await this.todoService("update_item", entityId, { item: uid, rename: summary, ...due });
+  }
+
+  /** Into another list: added there, then removed here */
+  async moveReminder(from: string, uid: string, to: string, summary: string, due: Record<string, string>): Promise<void> {
+    const item = (this.reminderItems.get(from) ?? []).find((i) => i.uid === uid);
+    await this.todoService("add_item", to, { item: summary, ...due, ...(item?.description ? { description: item.description } : {}) });
+    await this.todoService("remove_item", from, { item: uid });
+  }
+
+  deleteReminder(entityId: string, uid: string): Promise<unknown> {
+    const before = this.reminderItems.get(entityId) ?? [];
+    this.reminderItems.set(entityId, before.filter((i) => i.uid !== uid));
+    this.notify();
+    return this.todoService("remove_item", entityId, { item: uid }).catch((e: unknown) => {
+      this.reminderItems.set(entityId, before);
+      this.notify();
+      throw e;
+    });
+  }
+
+  reminderItem(entityId: string, uid: string): TodoItem | undefined {
+    return (this.reminderItems.get(entityId) ?? []).find((i) => i.uid === uid);
+  }
+
   setChoreLists(lists: { member_id: string; entity_id: string }[]): Promise<{ errors: Record<string, string> } | undefined> {
     return this.call("chores/lists", { lists });
   }

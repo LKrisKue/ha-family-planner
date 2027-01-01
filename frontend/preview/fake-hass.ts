@@ -23,6 +23,19 @@ const sug = (name: string, category: string, use_count: number): Suggestion => (
 const fresh = params.has("fresh");
 const today = startOfDay(new Date());
 const at = (days: number, h: number, m = 0) => { const d = addDays(today, days); d.setHours(h, m, 0, 0); return d; };
+const due = (d: number, h?: number) => (h === undefined ? isoDate(addDays(today, d)) : new Date(addDays(today, d).setHours(h, 0, 0, 0)).toISOString());
+type FakeTodo = { uid: string; summary: string; status: string; due?: string | null };
+const todoItems: Record<string, FakeTodo[]> = {
+  "todo.erinnerungen_tom": [
+    { uid: "r1", summary: "Reifenwechsel-Termin machen", status: "needs_action", due: due(-1) },
+    { uid: "r2", summary: "Paket zur Post bringen", status: "needs_action", due: due(0, 17) },
+    { uid: "r3", summary: "Geschenk für Oma Gisi besorgen", status: "needs_action", due: due(2) },
+    { uid: "r7", summary: "Fahrrad zur Inspektion", status: "needs_action", due: due(12) },
+  ],
+  "todo.erinnerungen_familie": [{ uid: "r4", summary: "Kita-Gebühren überweisen", status: "needs_action", due: due(3) }, { uid: "r5", summary: "Fotobuch bestellen", status: "needs_action" }],
+  "todo.erinnerungen_jana": [{ uid: "r6", summary: "Zahnarzt anrufen", status: "needs_action", due: due(1) }],
+};
+const todoWatchers = new Map<string, (msg: unknown) => void>();
 const ev = (title: string, start: Date, end: Date, extra: Partial<FamilyEvent> = {}): FamilyEvent => ({
   id: id(), title, start: localIso(start), end: localIso(end), repeat: "none", until: null, exdates: [], member_ids: [], location: null, notes: null, created_at: now(), ...extra,
 });
@@ -196,7 +209,20 @@ const handlers: Record<string, (m: Msg) => unknown> = {
     data.family = { ...data.family, reminder_lists: m.lists.map((l: { entity_id: string; member_id?: string | null }) => ({ entity_id: l.entity_id, member_id: l.member_id ?? null })) };
     emit("family", "replace", "family", data.family);
   },
-  call_service: () => null,
+  call_service: (m) => {
+    const entity = (m.target as { entity_id: string }).entity_id;
+    const d = m.service_data as Record<string, string>;
+    const list = (todoItems[entity] ??= []);
+    const due = d.due_datetime ? new Date(d.due_datetime.replace(" ", "T")).toISOString() : d.due_date ?? null;
+    if (m.service === "add_item") list.push({ uid: id(), summary: d.item, status: "needs_action", due });
+    if (m.service === "remove_item") todoItems[entity] = list.filter((i) => i.uid !== d.item);
+    if (m.service === "update_item") {
+      const item = list.find((i) => i.uid === d.item);
+      if (item) Object.assign(item, d.rename ? { summary: d.rename } : {}, d.status ? { status: d.status } : {}, d.due_date || d.due_datetime ? { due } : {});
+    }
+    setTimeout(() => todoWatchers.get(entity)?.({ items: structuredClone(todoItems[entity]) }), 30);
+    return null;
+  },
   weather: (m) => {
     data.family = { ...data.family, weather: m.entity_id };
     emit("family", "replace", "family", data.family);
@@ -422,17 +448,9 @@ export const fakeHass = {
   connection: {
     async subscribeMessage(callback: (msg: unknown) => void, msg: Msg) {
       if (msg.type === "todo/item/subscribe") {
-        const due = (d: number, h?: number) => (h === undefined ? isoDate(addDays(today, d)) : new Date(addDays(today, d).setHours(h, 0, 0, 0)).toISOString());
-        const items: Record<string, unknown[]> = {
-          "todo.erinnerungen_tom": [
-            { uid: "r1", summary: "Reifenwechsel-Termin machen", status: "needs_action", due: due(-1) },
-            { uid: "r2", summary: "Paket zur Post bringen", status: "needs_action", due: due(0, 17) },
-            { uid: "r3", summary: "Geschenk für Oma Gisi besorgen", status: "needs_action", due: due(2) },
-          ],
-          "todo.erinnerungen_familie": [{ uid: "r4", summary: "Kita-Gebühren überweisen", status: "needs_action", due: due(3) }, { uid: "r5", summary: "Fotobuch bestellen", status: "needs_action" }],
-          "todo.erinnerungen_jana": [{ uid: "r6", summary: "Zahnarzt anrufen", status: "needs_action", due: due(1) }],
-        };
-        setTimeout(() => callback({ items: items[msg.entity_id as string] ?? [] }), 40);
+        const entity = msg.entity_id as string;
+        todoWatchers.set(entity, callback);
+        setTimeout(() => callback({ items: todoItems[entity] ?? [] }), 40);
         return async () => {};
       }
       if (msg.type === "weather/subscribe_forecast") {

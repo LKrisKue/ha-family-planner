@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "family_planner"
-VERSION = "0.15.0"
+VERSION = "0.16.0"
 
 STORAGE_VERSION = 1
 

@@ -25,6 +25,7 @@ import type { Member } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
 import { homeStyles } from "../styles/home.ts";
+import { dueLabel } from "../lib/reminders.ts";
 import { pickWeather } from "../lib/weather.ts";
 import { StoreElement } from "./store-element.ts";
 
@@ -386,22 +387,19 @@ export class TodayView extends StoreElement {
   }
 
 
-  /** "überfällig", "heute 18:00", "morgen", "Do, 31.12." */
-  private dueLabel(due: string | null | undefined, now: Date): { text: string; overdue: boolean } | null {
-    if (!due) return null;
-    const t = this.t;
-    const language = this.store.hass?.language ?? "de";
-    const dateOnly = due.length === 10;
-    const at = dateOnly ? new Date(`${due}T00:00:00`) : new Date(due);
-    const day = startOfDay(at);
-    const today = startOfDay(now);
-    const time = dateOnly ? "" : ` ${new Intl.DateTimeFormat(language, { hour: "2-digit", minute: "2-digit" }).format(at)}`;
-    const overdue = dateOnly ? day < today : at < now;
-    if (overdue) return { text: t("reminders.overdue"), overdue };
-    if (+day === +today) return { text: `${t("reminders.today")}${time}`, overdue };
-    if (+day === +addDays(today, 1)) return { text: `${t("reminders.tomorrow")}${time}`, overdue };
-    return { text: `${new Intl.DateTimeFormat(language, { weekday: "short", day: "numeric", month: "numeric" }).format(at)}${time}`, overdue };
+  private dueLabel(due: string | null | undefined, now: Date) {
+    return dueLabel(due, now, this.t, this.store.hass?.language ?? "de");
   }
+
+  /** The reminders in the chores tab */
+  private openReminders = (): void => {
+    try {
+      localStorage.setItem("family_planner.chores_view", "reminders");
+    } catch {
+      // The tab opens on its last view
+    }
+    this.openPage("aufgaben");
+  };
 
   /** iOS reminders (and other to-do lists) of the active profile and the whole family */
   private remindersPanel(now: Date) {
@@ -452,7 +450,9 @@ export class TodayView extends StoreElement {
                 </li>`;
               })}
             </ul>`}
-        ${all.length > shown.length ? html`<p class="panel__empty">${t("reminders.more", { n: all.length - shown.length })}</p>` : nothing}
+        <button type="button" class="panel__more" @click=${this.openReminders}>
+          ${all.length > shown.length ? t("reminders.more_open", { n: all.length - shown.length }) : t("reminders.open")} ${icon(mdiChevronRight)}
+        </button>
       </section>
 `;
   }

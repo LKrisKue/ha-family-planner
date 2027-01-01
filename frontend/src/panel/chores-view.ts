@@ -5,6 +5,7 @@ import { repeat } from "lit/directives/repeat.js";
 import { describeRepeat, occurrencesOn, starsByMember, timeEmoji, TIMES_OF_DAY, type ChoreOccurrence } from "../lib/chores.ts";
 import { colorHex } from "../lib/constants.ts";
 import { addDays, isoDate, parseIsoDate, startOfWeek } from "../lib/dates.ts";
+import { dueLabel, groupByDue } from "../lib/reminders.ts";
 import { icon, mdiAccountGroup, mdiCheck, mdiChevronLeft, mdiChevronRight, mdiPlus } from "../shared/icons.ts";
 import type { Member, Reward } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
@@ -12,15 +13,16 @@ import { calendarStyles } from "../styles/calendar.ts";
 import { choresStyles } from "../styles/chores.ts";
 import { StoreElement } from "./store-element.ts";
 
-type View = "today" | "week" | "all" | "rewards";
-const VIEWS: View[] = ["today", "week", "all", "rewards"];
+type View = "today" | "week" | "all" | "rewards" | "reminders";
+const VIEWS: View[] = ["today", "week", "all", "reminders", "rewards"];
 const VIEW_KEY = "family_planner.chores_view";
 const ALL = "all";
 const ANY_TIME = "any";
 
 export type ChoreSheet =
   | { type: "chore"; id: string | null; assigneeId?: string | null }
-  | { type: "reward"; id: string | null; memberId?: string | null };
+  | { type: "reward"; id: string | null; memberId?: string | null }
+  | { type: "reminder"; entityId: string | null; uid: string | null; memberId: string | null };
 
 const readView = (): View => {
   try {
@@ -553,6 +555,70 @@ export class ChoresView extends StoreElement {
         : nothing}`;
   }
 
+  /** Reminders of the chosen person (their lists and the family's), by when they are due */
+  private remindersView() {
+    const { store, t } = this;
+    const filter = this.currentFilter;
+    const memberId = filter === ALL ? null : filter;
+    if (!store.reminderLists.length) {
+      return html`<div class="placeholder placeholder--compact">
+        <span class="placeholder__icon tile--chores" aria-hidden="true">🔔</span>
+        <h2>${t("reminders.title")}</h2>
+        <p>${t("reminders.setup_text")}</p>
+        ${store.canManage ? html`<button type="button" class="btn btn--primary" @click=${() => this.openPage("einstellungen")}>${t("reminders.setup")}</button>` : nothing}
+      </div>`;
+    }
+    const now = new Date();
+    const language = store.hass?.language ?? "de";
+    const lists = new Map(store.reminderListsFor(null).map((l) => [l.entityId, l]));
+    const entries = store.remindersFor(memberId);
+    if (!entries.length) {
+      return html`<div class="placeholder placeholder--compact">
+        <span class="placeholder__icon tile--chores" aria-hidden="true">🎉</span>
+        <h2>${t("reminders.none")}</h2>
+        <button type="button" class="btn btn--primary" @click=${() => this.openReminder(null, null)}>${icon(mdiPlus)} ${t("reminders.new")}</button>
+      </div>`;
+    }
+    return html`${groupByDue(entries, now).map(
+      (g) => html`<section class="reminder-group">
+        <h2 class="reminder-group__title ${g.group === "overdue" ? "reminder-group__title--overdue" : ""}">${t(`reminders.group.${g.group}`)}</h2>
+        <ul class="reminder-list">
+          ${repeat(
+            g.entries,
+            (e) => e.entityId + e.item.uid,
+            ({ entityId, item, memberId: owner }) => {
+              const due = dueLabel(item.due, now, t, language);
+              const person = owner ? store.member(owner) : undefined;
+              return html`<li class="reminder">
+                <button
+                  type="button"
+                  class="reminder__box"
+                  aria-label=${t("reminders.complete", { title: item.summary })}
+                  @click=${() => store.completeReminder(entityId, item.uid).catch(() => {})}
+                >
+                  ${icon(mdiCheck)}
+                </button>
+                <button type="button" class="reminder__main" @click=${() => this.openReminder(entityId, item.uid)}>
+                  <span class="reminder__title">${item.summary}</span>
+                  <span class="reminder__meta">
+                    ${due ? html`<span class=${due.overdue ? "reminder__due reminder__due--overdue" : "reminder__due"}>${due.text}</span>` : nothing}
+                    <span>${lists.get(entityId)?.name ?? entityId}</span>
+                  </span>
+                </button>
+                ${person && filter === ALL ? html`<fp-avatar .member=${person} size="xs"></fp-avatar>` : nothing}
+              </li>`;
+            }
+          )}
+        </ul>
+      </section>`
+    )}`;
+  }
+
+  private openReminder(entityId: string | null, uid: string | null): void {
+    const filter = this.currentFilter;
+    this.sheet = { type: "reminder", entityId, uid, memberId: filter === ALL ? null : filter };
+  }
+
   private openReward(): void {
     const filter = this.currentFilter;
     this.sheet = { type: "reward", id: null, memberId: filter === ALL ? null : filter };
@@ -565,10 +631,15 @@ export class ChoresView extends StoreElement {
     const hasChores = store.chores.length > 0;
     const board = this.wide && this.view === "today" && hasChores;
     const rewards = this.view === "rewards";
+    const reminders = this.view === "reminders";
     return html`<div class="stack stack--wide">
         <header class="page-head">
           <h1>${t("chores.title")}</h1>
-          ${store.canManage
+          ${reminders
+            ? html`<span class="page-head__actions">
+                <button type="button" class="icon-btn icon-btn--primary" aria-label=${t("reminders.new")} @click=${() => this.openReminder(null, null)}>${icon(mdiPlus)}</button>
+              </span>`
+            : store.canManage
             ? html`<span class="page-head__actions">
                 <button
                 type="button"
@@ -597,7 +668,9 @@ export class ChoresView extends StoreElement {
               <button type="button" class="btn btn--small" @click=${() => store.dismissError()}>${t("common.ok")}</button>
             </div>`
           : nothing}
-        ${rewards
+        ${reminders
+          ? this.remindersView()
+          : rewards
           ? this.rewardsView()
           : !hasChores
             ? html`<div class="placeholder placeholder--compact">
@@ -625,6 +698,11 @@ export class ChoresView extends StoreElement {
     if (!sheet) return nothing;
     const closed = () => (this.sheet = undefined);
     const key = JSON.stringify(sheet);
+    if (sheet.type === "reminder")
+      return keyed(
+        key,
+        html`<fp-reminder-sheet .store=${this.store} .t=${this.t} .entityId=${sheet.entityId} .uid=${sheet.uid} .memberId=${sheet.memberId} @closed=${closed}></fp-reminder-sheet>`
+      );
     if (sheet.type === "chore")
       return keyed(
         key,

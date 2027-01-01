@@ -14,6 +14,7 @@ import { LunchboxCellSheet, LunchboxImportSheet, LunchboxView } from "./lunchbox
 import { PlanSlotSheet, RecipeDetail, RecipeEditor, ToShoppingSheet } from "./meal-sheets.ts";
 import { MealsView } from "./meals-view.ts";
 import { ShoppingView } from "./shopping-view.ts";
+import { ReminderSheet } from "./reminder-sheet.ts";
 import { SettingsView } from "./settings-view.ts";
 import { TodayView } from "./today-view.ts";
 
@@ -39,5 +40,6 @@ define("fp-shopping-sync", ShoppingSyncSheet);
 define("fp-lunch-away-sheet", LunchAwaySheet);
 define("fp-birthday-list", BirthdayList);
 define("fp-settings-view", SettingsView);
+define("fp-reminder-sheet", ReminderSheet);
 define("family-planner-panel", FamilyPlannerPanel);
 logVersion("FAMILIENPLANER");

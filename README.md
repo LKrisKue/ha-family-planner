@@ -125,6 +125,11 @@ iOS-Erinnerungen kommen über die CalDAV-Integration (iCloud-Konto) als To-do-Li
 Person sieht dann ihre offenen Erinnerungen (früheste Fälligkeit zuerst, Überfälliges rot) und die der Familie;
 Abhaken hakt sie auch auf dem iPhone ab.
 
+Auf der Startseite steht eine kurze Vorschau. Alle Erinnerungen stehen unter **Aufgaben → Erinnerungen**, nach
+Fälligkeit gruppiert (überfällig, heute, morgen, diese Woche, später, ohne Datum) und mit der Person oben
+gefiltert. Dort lassen sich Erinnerungen anlegen, umbenennen, mit Datum und Uhrzeit versehen, in eine andere
+Liste verschieben, abhaken und löschen – die Änderungen landen direkt in der Liste, also auch auf dem iPhone.
+
 ## Aufgaben in die Erinnerungen
 
 Unter **Einstellungen** bekommt jede Person auf Wunsch eine To-do-Liste, z. B. ihre
