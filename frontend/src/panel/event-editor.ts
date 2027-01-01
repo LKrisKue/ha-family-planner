@@ -2,6 +2,7 @@ import { css, html, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
 import type { FpSheet } from "../components/fp-sheet.ts";
 import { addDays, fromInputs, isoDate, localIso, parseIsoDate, toTimeInput } from "../lib/dates.ts";
+import { CATEGORY_EMOJI, EVENT_CATEGORIES, REMIND_MINUTES } from "../lib/categories.ts";
 import { REPEATS, type Occurrence, type Repeat } from "../lib/events.ts";
 import { icon, mdiDelete } from "../shared/icons.ts";
 import type { Scope } from "../shared/store.ts";
@@ -38,6 +39,11 @@ export class EventEditor extends StoreElement {
   @state() private who: string[] = [];
   @state() private location = "";
   @state() private notes = "";
+  @state() private category: string | null = null;
+  @state() private responsible: string | null = null;
+  @state() private remind: number | null = null;
+  /** Also enter picking up as an event of its own */
+  @state() private pickup = false;
   @state() private scope: Scope = "one";
   @state() private busy = false;
 
@@ -79,6 +85,9 @@ export class EventEditor extends StoreElement {
     this.who = series?.member_ids ?? (this.memberId ? [this.memberId] : []);
     this.location = series?.location ?? "";
     this.notes = series?.notes ?? "";
+    this.category = series?.category ?? null;
+    this.responsible = series?.responsible_id ?? null;
+    this.remind = series?.remind ?? null;
     this.scope = o?.recurrenceId ? "one" : "all";
   }
 
@@ -119,6 +128,9 @@ export class EventEditor extends StoreElement {
       member_ids: this.who,
       location: this.location.trim() || null,
       notes: this.notes.trim() || null,
+      category: this.category,
+      responsible_id: this.responsible,
+      remind: this.remind,
     };
     this.busy = true;
     try {
@@ -145,6 +157,23 @@ export class EventEditor extends StoreElement {
         await this.store.saveEvent({ ...fields, start: seriesStart, end: seriesEnd }, { id: o.uid });
       } else {
         await this.store.saveEvent(fields, o?.uid ? { id: o.uid } : undefined);
+      }
+      if (this.pickup && this.responsible && !this.allDay) {
+        // Picking up is a trip of its own – at the end, for the person who drives
+        const pickupStart = this.range().endDate;
+        await this.store.saveEvent({
+          title: this.t("calendar.pickup_title", { title: fields.title }),
+          start: localIso(pickupStart),
+          end: localIso(new Date(pickupStart.getTime() + 15 * 60000)),
+          repeat: fields.repeat,
+          until: fields.until,
+          member_ids: [this.responsible],
+          location: fields.location,
+          notes: null,
+          category: fields.category,
+          responsible_id: this.responsible,
+          remind: fields.remind,
+        });
       }
       this.close();
     } catch {
@@ -280,6 +309,61 @@ export class EventEditor extends StoreElement {
             )}
           </div>
         </fieldset>
+
+        <fieldset class="field">
+          <legend class="field__label">${t("calendar.field.category")}</legend>
+          <div class="segments segments--wrap">
+            ${EVENT_CATEGORIES.map(
+              (c) => html`<label class="segment">
+                <input
+                  type="checkbox"
+                  .checked=${this.category === c}
+                  @change=${(e: Event) => (this.category = (e.target as HTMLInputElement).checked ? c : null)}
+                />
+                <span>${CATEGORY_EMOJI[c]} ${t(`calendar.category.${c}`)}</span>
+              </label>`
+            )}
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field__label">🚗 ${t("calendar.field.responsible")}</legend>
+          <p class="help-text">${t("calendar.field.responsible_help")}</p>
+          <div class="member-picker">
+            ${this.store.members.map(
+              (m) => html`<button
+                type="button"
+                class="member-pick"
+                aria-pressed=${this.responsible === m.id ? "true" : "false"}
+                @click=${() => (this.responsible = this.responsible === m.id ? null : m.id)}
+              >
+                <fp-avatar .member=${m} size="m" ?active=${this.responsible === m.id}></fp-avatar>
+                <span>${m.name}</span>
+              </button>`
+            )}
+          </div>
+          ${this.responsible && !this.allDay && !o
+            ? html`<label class="check-row">
+                <input type="checkbox" .checked=${this.pickup} @change=${(e: Event) => (this.pickup = (e.target as HTMLInputElement).checked)} />
+                <span>${t("calendar.field.pickup", { time: this.to })}</span>
+              </label>`
+            : nothing}
+        </fieldset>
+
+        <label class="field">
+          <span class="field__label">⏰ ${t("calendar.field.remind")}</span>
+          <select
+            class="input input--short"
+            @change=${(e: Event) => {
+              const v = (e.target as HTMLSelectElement).value;
+              this.remind = v ? Number(v) : null;
+            }}
+          >
+            <option value="" ?selected=${this.remind === null}>${t("calendar.remind.none")}</option>
+            ${REMIND_MINUTES.map((m) => html`<option value=${m} ?selected=${this.remind === m}>${t(`calendar.remind.${m}`)}</option>`)}
+          </select>
+          <span class="help-text">${t("calendar.field.remind_help")}</span>
+        </label>
 
         <label class="field">
           <span class="field__label">${t("calendar.field.location")}</span>

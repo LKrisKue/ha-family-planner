@@ -34,6 +34,9 @@ export interface Occurrence {
   memberIds: string[];
   /** A birthday from the planner's birthday list (read-only in the calendar) */
   birthday?: boolean;
+  /** Own events: category and who brings or picks up */
+  category?: string | null;
+  responsibleId?: string | null;
 }
 
 function moment(value: HaCalendarEvent["start"]): { date: Date; allDay: boolean } {
@@ -45,7 +48,7 @@ function moment(value: HaCalendarEvent["start"]): { date: Date; allDay: boolean 
 export function toOccurrence(
   entityId: string,
   e: HaCalendarEvent,
-  options: { own: boolean; holiday: boolean; memberIds: string[]; birthday?: boolean }
+  options: { own: boolean; holiday: boolean; memberIds: string[]; birthday?: boolean; category?: string | null; responsibleId?: string | null }
 ): Occurrence {
   const start = moment(e.start);
   const end = moment(e.end);
@@ -65,6 +68,8 @@ export function toOccurrence(
     end: end.date,
     memberIds: options.memberIds,
     birthday: options.birthday ?? false,
+    category: options.category ?? null,
+    responsibleId: options.responsibleId ?? null,
   };
 }
 

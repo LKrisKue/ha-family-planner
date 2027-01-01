@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "family_planner"
-VERSION = "0.14.0"
+VERSION = "0.15.0"
 
 STORAGE_VERSION = 1
 
@@ -52,3 +52,9 @@ MAX_REWARDS = 200
 COMPLETIONS_KEEP_DAYS = 120
 MAX_LUNCHBOX_PLANS = 10
 MAX_LUNCHBOX_ITEMS = 2000
+
+# Categories of own events (filter in the calendar)
+EVENT_CATEGORIES = ("school", "sport", "music", "doctor", "work", "leisure", "family")
+# Reminder before an event, in minutes
+REMIND_MINUTES = (5, 10, 15, 30, 60, 120, 1440)
+WEEKDAYS = (1, 2, 3, 4, 5, 6, 7)

@@ -96,7 +96,8 @@ const data: Snapshot = {
   ],
   own_calendar: "calendar.familie_berger_kalender",
   events: fresh ? [] : [
-    ev("Schwimmkurs", at(0, 16), at(0, 17), { member_ids: ["m3"], location: "Stadtbad", repeat: "weekly" }),
+    ev("Schwimmkurs", at(0, 16), at(0, 17), { member_ids: ["m3"], location: "Stadtbad", repeat: "weekly", category: "sport", responsible_id: "m1", remind: 30 }),
+    ev("Klavier", at(0, 16, 30), at(0, 17, 15), { member_ids: ["m4"], category: "music", responsible_id: "m2" }),
     ev("Elternabend Kita", at(2, 19, 30), at(2, 21), { member_ids: ["m1", "m2"] }),
     ev("Oma kommt zum Kaffee", at(5, 15), at(5, 17)),
   ],
@@ -286,11 +287,38 @@ const handlers: Record<string, (m: Msg) => unknown> = {
   },
   "event/save": (m) => {
     const old = data.events.find((e) => e.id === m.event_id);
-    const row = { ...(old ?? ev(m.title, new Date(m.start), new Date(m.end))), title: m.title, start: m.start, end: m.end, repeat: m.repeat ?? "none", member_ids: m.member_ids ?? [], location: m.location ?? null, notes: m.notes ?? null };
+    const row = { ...(old ?? ev(m.title, new Date(m.start), new Date(m.end))), title: m.title, start: m.start, end: m.end, repeat: m.repeat ?? "none", member_ids: m.member_ids ?? [], location: m.location ?? null, notes: m.notes ?? null, category: m.category ?? null, responsible_id: m.responsible_id ?? null, remind: m.remind ?? null };
     if (!old) data.events.push(row); else data.events[data.events.indexOf(old)] = row;
     emit("events", "upsert", row.id, row);
     return row;
   },
+  "notify/targets": () => ({
+    devices: [
+      { service: "mobile_app_iphone_tom", name: "iPhone Tom", os: "ios" },
+      { service: "mobile_app_ipad_kueche", name: "iPad Küche", os: "ipados" },
+      { service: "mobile_app_pixel_jana", name: "Pixel Jana", os: "android" },
+    ],
+    members: Object.fromEntries(
+      data.members.map((m) => {
+        const auto = m.id === "m1" ? ["mobile_app_iphone_tom"] : m.id === "m2" ? ["mobile_app_pixel_jana"] : [];
+        const chosen = (data.family.notify ?? {})[m.id];
+        return [m.id, { auto, services: chosen ?? auto }];
+      })
+    ),
+  }),
+  "notify/set": (m) => {
+    const notify = { ...(data.family.notify ?? {}) };
+    if (m.services === null) delete notify[m.member_id];
+    else notify[m.member_id] = m.services;
+    data.family = { ...data.family, notify };
+    emit("family", "replace", "family", data.family);
+  },
+  "notify/test": (m) => ({ services: m.member_id === "m1" ? ["mobile_app_iphone_tom"] : ["mobile_app_pixel_jana"] }),
+  "preview/set": (m) => {
+    data.family = { ...data.family, weekly_preview: { enabled: m.enabled, weekday: m.weekday, time: m.time } };
+    emit("family", "replace", "family", data.family);
+  },
+  "preview/send": () => ({ title: "📅 Die Woche", message: "…", services: ["mobile_app_iphone_tom", "mobile_app_pixel_jana"] }),
   "event/delete": (m) => { data.events = data.events.filter((e) => e.id !== m.event_id); emit("events", "delete", m.event_id); },
   users: () => [{ id: "u1", name: "Tom" }, { id: "u2", name: "Jana" }, { id: "u9", name: "Küche" }],
   "family/save": (m) => { data.family = { name: m.name }; setTimeout(() => listener?.({ type: "change", collection: "family", op: "replace", item: data.family }), 30); },

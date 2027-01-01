@@ -113,6 +113,9 @@ export interface Family {
   lunch_away?: LunchAway;
   /** weather entity for the start page; null = Open-Meteo first */
   weather?: string | null;
+  /** member_id → notify services; a missing person = their phones */
+  notify?: Record<string, string[]>;
+  weekly_preview?: WeeklyPreview;
   /** To-do lists (e.g. iOS reminders) on the start page; member_id null = for everyone */
   reminder_lists?: ReminderList[];
   /** Each person's chores of the next 7 days go into this to-do list */
@@ -210,6 +213,17 @@ export interface LunchboxPlan {
   created_at: string;
 }
 
+export interface NotifyTargets {
+  devices: { service: string; name: string; os: string }[];
+  members: Record<string, { auto: string[]; services: string[] }>;
+}
+
+export interface WeeklyPreview {
+  enabled: boolean;
+  weekday: number;
+  time: string;
+}
+
 export interface LunchboxItem {
   id: string;
   plan_id: string;
@@ -233,6 +247,9 @@ export interface FamilyEvent {
   member_ids: string[];
   location: string | null;
   notes: string | null;
+  responsible_id?: string | null;
+  category?: string | null;
+  remind?: number | null;
   created_at: string;
 }
 

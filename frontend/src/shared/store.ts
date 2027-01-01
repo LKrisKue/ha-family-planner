@@ -3,6 +3,7 @@ import { balanceOf } from "../lib/chores.ts";
 import { addDays, startOfDay, startOfWeek } from "../lib/dates.ts";
 import { toOccurrence, type HaCalendarEvent, type Occurrence } from "../lib/events.ts";
 import type {
+  NotifyTargets,
   CalendarSetting,
   Birthday,
   Chore,
@@ -89,6 +90,9 @@ export interface EventFields {
   member_ids: string[];
   location: string | null;
   notes: string | null;
+  responsible_id?: string | null;
+  category?: string | null;
+  remind?: number | null;
 }
 
 export type Scope = "one" | "future" | "all";
@@ -421,8 +425,11 @@ export class PlannerStore {
       sources.map(async (source) => {
         try {
           const list = await hass.callApi<HaCalendarEvent[]>("GET", `calendars/${source.entityId}?${range}`);
-          return list.map((e) =>
-            toOccurrence(source.entityId, e, {
+          return list.map((e) => {
+            const mine = source.own ? events.find((x) => x.id === e.uid) : undefined;
+            return toOccurrence(source.entityId, e, {
+              category: mine?.category ?? null,
+              responsibleId: mine?.responsible_id ?? null,
               // Birthdays come through the planner's calendar but are edited in the birthday list
               own: source.own && !e.uid?.startsWith(BIRTHDAY_UID),
               birthday: source.own && !!e.uid?.startsWith(BIRTHDAY_UID),
@@ -435,8 +442,8 @@ export class PlannerStore {
                 : source.memberId
                   ? [source.memberId]
                   : [],
-            })
-          );
+            });
+          });
         } catch {
           return source.entityId;
         }
@@ -723,6 +730,26 @@ export class PlannerStore {
       return [];
     }
     return window.items.filter((o) => o.start < to && o.end > from);
+  }
+
+  notifyTargets(): Promise<NotifyTargets> {
+    return this.call<NotifyTargets>("notify/targets") as Promise<NotifyTargets>;
+  }
+
+  setNotify(memberId: string, services: string[] | null): Promise<unknown> {
+    return this.call("notify/set", { member_id: memberId, services });
+  }
+
+  testNotify(memberId: string): Promise<{ services: string[] }> {
+    return this.call<{ services: string[] }>("notify/test", { member_id: memberId }) as Promise<{ services: string[] }>;
+  }
+
+  setWeeklyPreview(enabled: boolean, weekday: number, time: string): Promise<unknown> {
+    return this.call("preview/set", { enabled, weekday, time });
+  }
+
+  sendPreview(): Promise<{ title: string; message: string; services: string[] }> {
+    return this.call<{ title: string; message: string; services: string[] }>("preview/send") as Promise<{ title: string; message: string; services: string[] }>;
   }
 
   setWeather(entityId: string | null): Promise<unknown> {

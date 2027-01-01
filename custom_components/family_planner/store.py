@@ -42,6 +42,7 @@ from .logic.shopping import capitalize, guess_category, normalize, split_list
 
 if TYPE_CHECKING:
     from .chore_sync import ChoreListSync
+    from .reminders import Notifier
     from .sync import ShoppingSync
 
 # Collections are dicts keyed by id (suggestions: by normalized name)
@@ -92,6 +93,7 @@ class PlannerStore:
 
     def __init__(self, hass: HomeAssistant, entry_id: str, family_name: str) -> None:
         self.hass = hass
+        self.entry_id = entry_id
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry_id}")
         self._listeners: set[Listener] = set()
         # calendars: Home Assistant calendars shown in the panel, each optionally belonging to a member
@@ -113,12 +115,18 @@ class PlannerStore:
             "chore_lists": [],
             # Weather entity for the start page; None = chosen by the panel (Open-Meteo first)
             "weather": None,
+            # Where a person's push notifications go: member_id → notify services ("mobile_app_…");
+            # a missing person = their phones, found through their Home Assistant account
+            "notify": {},
+            # Overview of the coming week, sent to the adults
+            "weekly_preview": {"enabled": False, "weekday": 7, "time": "18:00"},
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
         # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
         self.sync_known: dict[str, dict[str, Any]] = {}
         self.sync: ShoppingSync | None = None
         self.chore_sync: ChoreListSync | None = None
+        self.notifier: Notifier | None = None
         # Chores written into people's to-do lists: entity → occurrence key → uid and last seen status
         self.chore_sync_known: dict[str, dict[str, dict[str, Any]]] = {}
 
@@ -225,6 +233,21 @@ class PlannerStore:
             **self.family,
             "lunch_away": {"weekdays": sorted(set(weekdays)), "closed_words": list(dict.fromkeys(words))},
         }
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_notify(self, member_id: str, services: list[str] | None) -> None:
+        if member_id not in self.members:
+            raise PlannerError("not_found", "Profil nicht gefunden")
+        notify = {k: v for k, v in (self.family.get("notify") or {}).items() if k in self.members and k != member_id}
+        if services is not None:
+            notify[member_id] = list(dict.fromkeys(services))
+        self.family = {**self.family, "notify": notify}
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_weekly_preview(self, enabled: bool, weekday: int, time: str) -> None:
+        self.family = {**self.family, "weekly_preview": {"enabled": enabled, "weekday": weekday, "time": time}}
         self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     @callback
@@ -518,6 +541,7 @@ class PlannerStore:
             "start": start.isoformat(),
             "end": end.isoformat(),
             "member_ids": [m for m in event.get("member_ids", []) if m in self.members],
+            "responsible_id": self.known_member(event.get("responsible_id")),
             "until": event.get("until") if event.get("repeat", "none") != "none" else None,
         }
 
@@ -542,6 +566,9 @@ class PlannerStore:
                 "member_ids": fields.get("member_ids", []),
                 "location": (fields.get("location") or "").strip() or None,
                 "notes": (fields.get("notes") or "").strip() or None,
+                "responsible_id": fields.get("responsible_id"),
+                "category": fields.get("category"),
+                "remind": fields.get("remind"),
                 "created_at": old["created_at"] if old else _now(),
             }
         )

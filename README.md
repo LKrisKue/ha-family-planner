@@ -64,6 +64,22 @@ Listen dieses Kontos ihr; „Familienaufgaben“ wird ihre Aufgabenliste. Einkau
   und alle folgenden oder alle gemeint sind.
 - Termine aus anderen Kalendern (z. B. iCloud über CalDAV) sind im Panel nur lesbar: Home Assistant bietet
   für sie kein Ändern an. Ändern geht weiter in der jeweiligen App.
+- Eigene Termine haben zusätzlich eine **Kategorie** (Schule & Kita, Sport, Musik, Arzt, Arbeit, Freizeit,
+  Familie), die im Filter ein- und ausgeblendet werden kann, und **wer bringt oder abholt** (🚗). Auf Wunsch
+  trägt der Editor das Abholen als eigenen Termin am Ende ein.
+- **Überschneidungen** zeitlich begrenzter Termine am selben Tag sind mit ⚠️ markiert – der volle Nachmittag
+  mit zwei Fahrten fällt sofort auf. Termine über 12 Stunden (z. B. ein Besuch über mehrere Tage) zählen nicht.
+
+## Benachrichtigungen
+
+- **Erinnerung vor einem Termin** (5 Minuten bis 1 Tag): Sie geht an alle Beteiligten und die Person, die
+  bringt oder abholt; ohne Beteiligte an alle. Nur für Termine im eigenen Kalender des Planers.
+- **Wochenvorschau**: an einem wählbaren Tag und zu einer Uhrzeit (Standard: Sonntag 18 Uhr) bekommen die
+  Erwachsenen die nächsten sieben Tage – Termine der gezeigten Kalender, Kita-Schließtage, Geburtstage,
+  wer fährt und wo sich Termine überschneiden. „Vorschau jetzt senden“ schickt sie sofort.
+- Wohin: automatisch an die Handys mit der Home-Assistant-App, die zum Home-Assistant-Konto der Person
+  gehören (iPhone/Android vor iPad und Mac). In den Einstellungen lässt sich pro Person ein anderes Gerät oder
+  „Keine“ wählen; „Test senden“ prüft, ob es ankommt.
 
 ## Essen
 

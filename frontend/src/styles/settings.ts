@@ -51,6 +51,10 @@ export const settingsStyles = css`
 }
 .assign-item--off .role-select { color: var(--ink-soft); font-weight: 500; }
 .role-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.assign-item--stack { flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+.preview-when { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.preview-when .role-select { max-width: none; }
+.notice-line { color: var(--ink-soft); }
 .suggest {
   padding: 0;
   border: 0;

@@ -132,6 +132,10 @@ export const calendarStyles = css`
 }
 .event__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .event__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-large); line-height: 1.25; }
+.event__flags { display: flex; flex-wrap: wrap; gap: 2px var(--sp-2); }
+.event__flag { font-size: var(--fs-small); font-weight: 700; color: var(--ink-soft); }
+.event__flag--clash { color: var(--danger, #b3261e); }
+.cal-filters__cats { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .event__meta { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-soft); font-size: var(--fs-small); font-weight: 600; }
 .event__people { display: flex; }
 .event__people fp-avatar + fp-avatar { margin-left: -8px; }

@@ -1,3 +1,4 @@
+import { categoryEmoji, categoryKey, EVENT_CATEGORIES, overlapKeys } from "../lib/categories.ts";
 import { css, html, nothing, type PropertyValues } from "lit";
 import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
@@ -27,6 +28,16 @@ const VIEW_KEY = "family_planner.calendar_view";
 const HOLIDAYS_KEY = "family_planner.calendar_holidays";
 
 const ONLY_OWN_KEY = "family_planner.calendar_only_own";
+/** Hidden categories, per device */
+const CATEGORIES_KEY = "family_planner.calendar_hidden_categories";
+
+const readHiddenCategories = (): Set<string> => {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(CATEGORIES_KEY) ?? "[]") as string[]);
+  } catch {
+    return new Set();
+  }
+};
 
 const readOnlyOwn = (): boolean => {
   try {
@@ -62,6 +73,7 @@ export class CalendarView extends StoreElement {
   @state() private showHolidays = readHolidays();
   /** With a person chosen: only their events, without the whole family's */
   @state() private onlyOwn = readOnlyOwn();
+  @state() private hiddenCategories = readHiddenCategories();
   @state() private filtersOpen = false;
   @state() private listDays = LIST_STEP;
   @state() private weekStart = startOfWeek(new Date());
@@ -125,6 +137,7 @@ export class CalendarView extends StoreElement {
   /** Someone's calendar = their events plus the whole family's */
   private visible(o: Occurrence): boolean {
     if (o.holiday && !this.showHolidays) return false;
+    if (!o.holiday && !o.birthday && this.hiddenCategories.has(categoryKey(o))) return false;
     if (this.filter !== ALL && this.onlyOwn) return o.memberIds.includes(this.filter);
     return this.filter === ALL || o.memberIds.length === 0 || o.memberIds.includes(this.filter);
   }
@@ -133,6 +146,18 @@ export class CalendarView extends StoreElement {
     this.onlyOwn = only;
     try {
       localStorage.setItem(ONLY_OWN_KEY, only ? "1" : "0");
+    } catch {
+      // Only until reload
+    }
+  }
+
+  private toggleCategory(key: string, show: boolean): void {
+    const next = new Set(this.hiddenCategories);
+    if (show) next.delete(key);
+    else next.add(key);
+    this.hiddenCategories = next;
+    try {
+      localStorage.setItem(CATEGORIES_KEY, JSON.stringify([...next]));
     } catch {
       // Only until reload
     }
@@ -168,7 +193,7 @@ export class CalendarView extends StoreElement {
 
   // ─── Pieces ──────────────────────────────────────────────────────────────
 
-  private row(o: Occurrence, day: Date, compact = false) {
+  private row(o: Occurrence, day: Date, compact = false, overlaps?: Set<string>) {
     const t = this.t;
     const people = o.memberIds.map((id) => this.store.member(id)).filter((m) => m !== undefined);
     const color = o.holiday ? undefined : people[0] ? colorHex(people[0].color) : undefined;
@@ -187,7 +212,15 @@ export class CalendarView extends StoreElement {
       >
         <span class="event__time">${happening ? html`<span class="event__now">${t("calendar.now")}</span>` : timeLabel(o, day, t, this.language)}</span>
         <span class="event__main">
-          <span class="event__title">${o.title}</span>
+          <span class="event__title">${categoryEmoji(o.category) ? html`<span aria-hidden="true">${categoryEmoji(o.category)} </span>` : nothing}${o.title}</span>
+          ${o.responsibleId || overlaps?.has(o.key)
+            ? html`<span class="event__flags">
+                ${o.responsibleId ? html`<span class="event__flag">🚗 ${this.store.member(o.responsibleId)?.name ?? ""}</span>` : nothing}
+                ${overlaps?.has(o.key)
+                  ? html`<span class="event__flag event__flag--clash" title=${t("calendar.overlap")}>⚠️${compact ? html`<span class="visually-hidden"> ${t("calendar.overlap")}</span>` : ` ${t("calendar.overlap")}`}</span>`
+                  : nothing}
+              </span>`
+            : nothing}
           ${!compact && o.location ? html`<span class="event__meta">${icon(mdiMapMarker)} ${o.location}</span>` : nothing}
           ${!compact && !o.own && source && !source.memberId && !o.holiday ? html`<span class="event__calendar">${source.name}</span>` : nothing}
         </span>
@@ -200,7 +233,8 @@ export class CalendarView extends StoreElement {
 
   private dayList(day: Date, items: Occurrence[], compact = false) {
     if (!items.length) return html`<p class="help-text">${this.t("calendar.empty_day")}</p>`;
-    return html`<ul class="event-list">${repeat(items, (o) => o.key, (o) => this.row(o, day, compact))}</ul>`;
+    const overlaps = overlapKeys(items);
+    return html`<ul class="event-list">${repeat(items, (o) => o.key, (o) => this.row(o, day, compact, overlaps))}</ul>`;
   }
 
   private nav(label: string, prev: () => void, next: () => void, isCurrent: boolean, toCurrent: () => void) {
@@ -337,7 +371,7 @@ export class CalendarView extends StoreElement {
 
   render() {
     const hasHolidays = !!this.store.data?.family.calendars.some((c) => c.holidays);
-    const filtered = (hasHolidays && !this.showHolidays) || (this.filter !== ALL && this.onlyOwn);
+    const filtered = (hasHolidays && !this.showHolidays) || (this.filter !== ALL && this.onlyOwn) || this.hiddenCategories.size > 0;
     const t = this.t;
     const store = this.store;
     const occurrences = this.occurrences;
@@ -410,6 +444,17 @@ export class CalendarView extends StoreElement {
                       <span>${t("calendar.show_holidays")}</span>
                     </label>`
                   : nothing}
+                <fieldset class="cal-filters__cats">
+                  <legend class="field__label">${t("calendar.field.category")}</legend>
+                  <div class="segments segments--wrap">
+                    ${[...EVENT_CATEGORIES, "none"].map(
+                      (c) => html`<label class="segment">
+                        <input type="checkbox" .checked=${!this.hiddenCategories.has(c)} @change=${(e: Event) => this.toggleCategory(c, (e.target as HTMLInputElement).checked)} />
+                        <span>${c === "none" ? t("calendar.category.none") : `${categoryEmoji(c)} ${t(`calendar.category.${c}`)}`}</span>
+                      </label>`
+                    )}
+                  </div>
+                </fieldset>
               </div>`
             : nothing}
         </div>

@@ -17,6 +17,7 @@ from .const import DOMAIN, PANEL_PATH, PANEL_URL, STATIC_URL, VERSION
 from .services import async_register_services
 from .store import PlannerStore
 from .chore_sync import ChoreListSync
+from .reminders import Notifier
 from .sync import ShoppingSync
 from .websocket import async_register_websocket
 
@@ -56,6 +57,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> b
     store.sync.async_start()
     store.chore_sync = ChoreListSync(hass, store)
     store.chore_sync.async_start()
+    store.notifier = Notifier(hass, store)
+    store.notifier.async_start()
     return True
 
 
@@ -66,6 +69,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: PlannerConfigEntry) -> 
             entry.runtime_data.sync.async_stop()
         if entry.runtime_data.chore_sync:
             entry.runtime_data.chore_sync.async_stop()
+        if entry.runtime_data.notifier:
+            entry.runtime_data.notifier.async_stop()
         async_remove_panel(hass, PANEL_PATH)
         await entry.runtime_data.async_flush()
     return unloaded

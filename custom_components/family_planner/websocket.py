@@ -25,6 +25,9 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
 
 from .const import (
+    WEEKDAYS,
+    EVENT_CATEGORIES,
+    REMIND_MINUTES,
     CATEGORIES,
     COLORS,
     DOMAIN,
@@ -40,6 +43,7 @@ from .const import (
     SLOTS,
 )
 from .net import FetchError, fetch_public_text
+from .reminders import auto_services, phone_services
 from .logic.recipe_parser import parse_recipe_html
 from .logic.chores import REPEATS as CHORE_REPEATS
 from .logic.chores import TIMES_OF_DAY
@@ -145,6 +149,11 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_copy_week,
         ws_lunch_away,
         ws_weather,
+        ws_notify_targets,
+        ws_notify_set,
+        ws_notify_test,
+        ws_preview_set,
+        ws_preview_send,
         ws_reminder_lists,
         ws_chore_lists,
         ws_birthday_save,
@@ -390,6 +399,11 @@ EVENT_FIELDS = {
     vol.Optional("member_ids", default=[]): vol.All([ID], vol.Length(max=20)),
     vol.Optional("location"): vol.Any(None, text(MAX_LOCATION)),
     vol.Optional("notes"): vol.Any(None, text(MAX_NOTES)),
+    # Who brings or picks up – answers "who takes care of it?"
+    vol.Optional("responsible_id"): vol.Any(None, ID),
+    vol.Optional("category"): vol.Any(None, vol.In(EVENT_CATEGORIES)),
+    # Push reminder this many minutes before, to everyone involved
+    vol.Optional("remind"): vol.Any(None, vol.In(REMIND_MINUTES)),
 }
 
 
@@ -443,7 +457,7 @@ def ws_event_save(hass, connection, msg, store):  # noqa: ANN001, ANN201
     return store.async_save_event(fields)
 
 
-EVENT_FIELDS_KEYS = ("title", "start", "end", "repeat", "until", "member_ids", "location", "notes")
+EVENT_FIELDS_KEYS = ("title", "start", "end", "repeat", "until", "member_ids", "location", "notes", "responsible_id", "category", "remind")
 
 
 @websocket_api.websocket_command(
@@ -806,6 +820,82 @@ def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
 def ws_weather(hass, connection, msg, store):  # noqa: ANN001, ANN201
     """The weather shown on the start page (None: the panel picks, Open-Meteo first)."""
     store.async_set_weather(msg["entity_id"])
+
+
+# ─── Notifications ─────────────────────────────────────────────────────────
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/notify/targets"})
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_notify_targets(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """The Companion apps, and where each person's notifications go now (and would go automatically)."""
+    phones = phone_services(hass)
+    return {
+        "devices": [{"service": p["service"], "name": p["name"], "os": p["os"]} for p in phones],
+        "members": {
+            member_id: {"auto": auto_services(phones, member.get("user_id")), "services": store.notifier.services_for(member_id, phones) if store.notifier else []}
+            for member_id, member in store.members.items()
+        },
+    }
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/notify/set",
+        vol.Required("member_id"): ID,
+        # None: automatically the person's phones
+        vol.Required("services"): vol.Any(None, vol.All([vol.All(str, vol.Match(r"^[a-z0-9_]+$"))], vol.Length(max=10))),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_notify_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    store.async_set_notify(msg["member_id"], msg["services"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/notify/test", vol.Required("member_id"): ID})
+@websocket_api.async_response
+@with_store
+@manager_only
+async def ws_notify_test(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """A test notification to one person; the devices it went to"""
+    member = store.members.get(msg["member_id"])
+    if member is None or store.notifier is None:
+        raise PlannerError("not_found", "Profil nicht gefunden")
+    sent = await store.notifier.async_send([member["id"]], "👋 Test vom Familienplaner", f"Erinnerungen für {member['name']} kommen hier an.", "test")
+    return {"services": sent}
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/preview/set",
+        vol.Required("enabled"): bool,
+        vol.Required("weekday"): vol.In(WEEKDAYS),
+        vol.Required("time"): vol.Match(r"^([01]\d|2[0-3]):[0-5]\d$"),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_preview_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Overview of the coming week: on or off, which day and time"""
+    store.async_set_weekly_preview(msg["enabled"], msg["weekday"], msg["time"])
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/preview/send"})
+@websocket_api.async_response
+@with_store
+@manager_only
+async def ws_preview_send(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """Sends the overview now; its text and the devices it went to"""
+    if store.notifier is None:
+        raise PlannerError("not_ready", "Noch nicht bereit")
+    title, message = await store.notifier.async_preview_text()
+    sent = await store.notifier.async_send([m["id"] for m in store.members.values() if m.get("role") != "child"], title, message, "weekly-preview")
+    return {"title": title, "message": message, "services": sent}
 
 
 @websocket_api.websocket_command(

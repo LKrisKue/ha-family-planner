@@ -17,7 +17,7 @@ import {
   type Proposal,
   type Source,
 } from "../lib/owners.ts";
-import type { SyncTargets } from "../shared/types.ts";
+import type { NotifyTargets, SyncTargets } from "../shared/types.ts";
 import type { PlannerStore } from "../shared/store.ts";
 import { base } from "../styles/base.ts";
 import { settingsStyles } from "../styles/settings.ts";
@@ -62,6 +62,9 @@ export class SettingsView extends StoreElement {
   @state() private saving?: string;
   @state() private problem?: { entity: string; text: string };
   @state() private kitaOpen = false;
+  @state() private notify?: NotifyTargets;
+  /** Result of a test or the preview sent now */
+  @state() private notice?: { key: string; text: string };
 
   static styles = [base, settingsStyles, css`:host { display: block; }`];
 
@@ -70,8 +73,16 @@ export class SettingsView extends StoreElement {
     this.loadTargets();
   }
 
+  private loadNotify(): void {
+    this.store
+      .notifyTargets()
+      .then((targets) => (this.notify = targets))
+      .catch(() => {});
+  }
+
   private loadTargets(): void {
     if (!this.store.canManage) return;
+    this.loadNotify();
     this.store
       .syncTargets()
       .then((targets) => (this.targets = targets))
@@ -169,6 +180,119 @@ export class SettingsView extends StoreElement {
         ${options.map(([value, label]) => html`<option value=${value} ?selected=${value === role}>${label}</option>`)}
       </select>
     </li>`;
+  }
+
+  private notifySection() {
+    const { store, t } = this;
+    const targets = this.notify;
+    const devices = targets?.devices ?? [];
+    const deviceName = (service: string) => devices.find((d) => d.service === service)?.name ?? service;
+    const preview = store.data?.family.weekly_preview ?? { enabled: false, weekday: 7, time: "18:00" };
+    const chosen = store.data?.family.notify ?? {};
+    const weekdays = [1, 2, 3, 4, 5, 6, 7];
+    const dayName = (d: number) => new Intl.DateTimeFormat(this.language, { weekday: "long" }).format(new Date(2024, 0, d)); // 1.1.2024 was a Monday
+    const setPreview = (change: Partial<typeof preview>) => {
+      const next = { ...preview, ...change };
+      this.run("preview", async () => {
+        await store.setWeeklyPreview(next.enabled, next.weekday, next.time);
+        return undefined;
+      });
+    };
+    const noticeFor = (key: string) =>
+      this.notice?.key === key ? html`<span class="help-text notice-line" role="status">${this.notice.text}</span>` : nothing;
+    return html`<section class="settings-section" aria-labelledby="settings-notify">
+      <h2 id="settings-notify">🔔 ${t("settings.notify")}</h2>
+      <p class="help-text">${t("settings.notify_help")}</p>
+      ${!targets
+        ? html`<p class="help-text">${t("common.loading")}</p>`
+        : html`<ul class="assign-items">
+            ${store.members.map((m) => {
+              const info = targets.members[m.id] ?? { auto: [], services: [] };
+              const value = m.id in chosen ? (chosen[m.id].length ? chosen[m.id][0] : "none") : "";
+              const auto = info.auto.length ? info.auto.map(deviceName).join(", ") : t("settings.notify_auto_none");
+              return html`<li class="assign-item">
+                <div class="assign-item__name">
+                  <span>${m.name}</span>
+                  ${info.services.length
+                    ? html`<button
+                        type="button"
+                        class="suggest"
+                        ?disabled=${this.saving === `test-${m.id}`}
+                        @click=${() =>
+                          this.run(`test-${m.id}`, async () => {
+                            const answer = await store.testNotify(m.id);
+                            this.notice = { key: m.id, text: t("settings.notify_sent", { devices: (answer?.services ?? []).map(deviceName).join(", ") }) };
+                            return undefined;
+                          })}
+                      >
+                        ${t("settings.notify_test")}
+                      </button>`
+                    : nothing}
+                  ${noticeFor(m.id)}
+                </div>
+                <select
+                  class="role-select"
+                  aria-label=${t("settings.notify_for", { name: m.name })}
+                  ?disabled=${this.saving === `notify-${m.id}`}
+                  @change=${(ev: Event) => {
+                    const v = (ev.target as HTMLSelectElement).value;
+                    this.run(`notify-${m.id}`, async () => {
+                      await store.setNotify(m.id, v === "" ? null : v === "none" ? [] : [v]);
+                      this.loadNotify();
+                      return undefined;
+                    });
+                  }}
+                >
+                  <option value="" ?selected=${value === ""}>${t("settings.notify_auto", { devices: auto })}</option>
+                  ${devices.map((d) => html`<option value=${d.service} ?selected=${value === d.service}>${d.name}</option>`)}
+                  <option value="none" ?selected=${value === "none"}>${t("settings.notify_none")}</option>
+                </select>
+              </li>`;
+            })}
+            <li class="assign-item assign-item--stack">
+              <label class="check-row">
+                <input type="checkbox" .checked=${preview.enabled} ?disabled=${this.saving === "preview"} @change=${(e: Event) => setPreview({ enabled: (e.target as HTMLInputElement).checked })} />
+                <span>${t("settings.preview")}</span>
+              </label>
+              <span class="help-text">${t("settings.preview_help")}</span>
+              ${preview.enabled
+                ? html`<div class="preview-when">
+                    <select class="role-select" aria-label=${t("settings.preview_day")} @change=${(e: Event) => setPreview({ weekday: Number((e.target as HTMLSelectElement).value) })}>
+                      ${weekdays.map((d) => html`<option value=${d} ?selected=${preview.weekday === d}>${dayName(d)}</option>`)}
+                    </select>
+                    <input
+                      class="input input--short"
+                      type="time"
+                      step="900"
+                      aria-label=${t("settings.preview_time")}
+                      .value=${preview.time}
+                      @change=${(e: Event) => {
+                        const v = (e.target as HTMLInputElement).value;
+                        if (/^\d{2}:\d{2}$/.test(v)) setPreview({ time: v });
+                      }}
+                    />
+                  </div>`
+                : nothing}
+              <button
+                type="button"
+                class="btn btn--small"
+                ?disabled=${this.saving === "preview-send"}
+                @click=${() =>
+                  this.run("preview-send", async () => {
+                    const answer = await store.sendPreview();
+                    this.notice = {
+                      key: "preview",
+                      text: answer?.services.length ? t("settings.notify_sent", { devices: answer.services.map(deviceName).join(", ") }) : t("settings.preview_nobody"),
+                    };
+                    return undefined;
+                  })}
+              >
+                ${t("settings.preview_now")}
+              </button>
+              ${noticeFor("preview")}
+            </li>
+          </ul>`}
+    </section>`;
   }
 
   private weatherSection() {
@@ -297,6 +421,7 @@ export class SettingsView extends StoreElement {
           ${this.targets?.error ? html`<p class="error-text" role="alert">${t("settings.shopping_failed", { error: this.targets.error })}</p>` : nothing}
         </section>
 
+        ${this.notifySection()}
         ${this.weatherSection()}
 
         <section class="settings-section" aria-labelledby="settings-kita">
