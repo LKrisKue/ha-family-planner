@@ -196,6 +196,10 @@ const handlers: Record<string, (m: Msg) => unknown> = {
     emit("family", "replace", "family", data.family);
   },
   call_service: () => null,
+  weather: (m) => {
+    data.family = { ...data.family, weather: m.entity_id };
+    emit("family", "replace", "family", data.family);
+  },
   "meals/lunch_away": (m) => {
     data.family = { ...data.family, lunch_away: { weekdays: m.weekdays, closed_words: m.closed_words } };
     emit("family", "replace", "family", data.family);
@@ -344,7 +348,8 @@ const states = Object.fromEntries(
     ["calendar.fussball", "Fußballverein"],
   ].map(([entity_id, name]) => [entity_id, { entity_id, state: "off", attributes: { friendly_name: name } as Record<string, unknown> }])
 );
-states["weather.zuhause"] = { entity_id: "weather.zuhause", state: "partlycloudy", attributes: { friendly_name: "Zuhause", temperature: 3.4, temperature_unit: "°C" } };
+states["weather.zuhause"] = { entity_id: "weather.zuhause", state: "partlycloudy", attributes: { friendly_name: "Zuhause", temperature: 3.4, temperature_unit: "°C", attribution: "Open-Meteo.com (CC BY 4.0)" } };
+states["weather.dwd_station"] = { entity_id: "weather.dwd_station", state: "rainy", attributes: { friendly_name: "DWD Station", temperature: 2.9, temperature_unit: "°C", attribution: "Deutscher Wetterdienst" } };
 states["todo.wocheneinkauf"] = { entity_id: "todo.wocheneinkauf", state: "3", attributes: { friendly_name: "Wocheneinkauf" } };
 const moment = (v: Date | string) => (typeof v === "string" ? { date: v } : { dateTime: v.toISOString() });
 

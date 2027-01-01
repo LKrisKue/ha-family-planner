@@ -25,6 +25,7 @@ import type { Member } from "../shared/types.ts";
 import { base } from "../styles/base.ts";
 import { calendarStyles } from "../styles/calendar.ts";
 import { homeStyles } from "../styles/home.ts";
+import { pickWeather } from "../lib/weather.ts";
 import { StoreElement } from "./store-element.ts";
 
 const MAX_ITEMS = 10;
@@ -90,10 +91,9 @@ export class TodayView extends StoreElement {
     this.stopForecast();
   }
 
-  /** The first weather entity of Home Assistant (e.g. the DWD integration) */
+  /** The weather chosen in the settings, else one with Open-Meteo data */
   private get weatherEntity(): string | undefined {
-    const states = this.store.hass?.states ?? {};
-    return Object.keys(states).filter((id) => id.startsWith("weather.")).sort()[0];
+    return pickWeather(this.store.hass?.states ?? {}, this.store.data?.family.weather);
   }
 
   private stopForecast(): void {

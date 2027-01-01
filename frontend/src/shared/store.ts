@@ -725,6 +725,10 @@ export class PlannerStore {
     return window.items.filter((o) => o.start < to && o.end > from);
   }
 
+  setWeather(entityId: string | null): Promise<unknown> {
+    return this.call("weather", { entity_id: entityId });
+  }
+
   setLunchAway(weekdays: number[], closedWords: string[]): Promise<unknown> {
     return this.call("meals/lunch_away", { weekdays, closed_words: closedWords });
   }

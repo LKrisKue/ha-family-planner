@@ -157,3 +157,17 @@ async def test_lunch_away_settings(hass, entry, hass_ws_client, hass_read_only_a
     tablet = await hass_ws_client(hass, hass_read_only_access_token)
     await tablet.send_json_auto_id({"type": "family_planner/meals/lunch_away", "weekdays": [], "closed_words": []})
     assert (await tablet.receive_json())["error"]["code"] == "unauthorized"
+
+
+async def test_weather_setting(hass, entry, hass_ws_client) -> None:
+    store = entry.runtime_data
+    assert store.family["weather"] is None
+    client = await hass_ws_client(hass)
+    await client.send_json_auto_id({"type": "family_planner/weather", "entity_id": "weather.home"})
+    assert (await client.receive_json())["success"]
+    assert store.family["weather"] == "weather.home"
+    await client.send_json_auto_id({"type": "family_planner/weather", "entity_id": "sensor.nope"})
+    assert not (await client.receive_json())["success"]
+    await client.send_json_auto_id({"type": "family_planner/weather", "entity_id": None})
+    assert (await client.receive_json())["success"]
+    assert store.family["weather"] is None

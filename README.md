@@ -48,7 +48,7 @@ Jede Zeile hat genau eine Auswahl, wofür sie da ist, und wird sofort gespeicher
   (der Planer schreibt ihre Aufgaben der nächsten 7 Tage hinein; eine Liste pro Person) oder Einkaufsliste
   (Abgleich in beide Richtungen, eine Liste).
 
-Darunter stellt ihr die Kita-Tage ein. Neue, noch nicht verwendete Kalender und Listen bekommen einen Vorschlag
+Darunter wählt ihr die Wetterquelle für die Startseite (automatisch nimmt der Planer eine Wetter-Entität mit Daten von Open-Meteo, z. B. aus der Integration „Open-Meteo“) und stellt die Kita-Tage ein. Neue, noch nicht verwendete Kalender und Listen bekommen einen Vorschlag
 anhand ihres Namens: Heißt einer wie eine Person („… Paul“), gehört er ihr; „Familie“ gehört allen; Feiertage und
 Ferien werden erkannt. Sonst entscheidet das Konto – steht der Vorname einer Person in der Adresse, gehören die
 Listen dieses Kontos ihr; „Familienaufgaben“ wird ihre Aufgabenliste. Einkaufslisten werden nicht vorgeschlagen.

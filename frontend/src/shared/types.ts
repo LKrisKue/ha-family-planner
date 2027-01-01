@@ -111,6 +111,8 @@ export interface Family {
   shopping_sync?: string | null;
   /** Lunch in the Kita (or school) on these ISO weekdays, unless a holiday or closure day */
   lunch_away?: LunchAway;
+  /** weather entity for the start page; null = Open-Meteo first */
+  weather?: string | null;
   /** To-do lists (e.g. iOS reminders) on the start page; member_id null = for everyone */
   reminder_lists?: ReminderList[];
   /** Each person's chores of the next 7 days go into this to-do list */

@@ -111,6 +111,8 @@ class PlannerStore:
             "reminder_lists": [],
             # Each person's chores of the next days go into their to-do list: [{member_id, entity_id}]
             "chore_lists": [],
+            # Weather entity for the start page; None = chosen by the panel (Open-Meteo first)
+            "weather": None,
         }
         self.data: dict[str, dict[str, dict[str, Any]]] = {c: {} for c in COLLECTIONS}
         # The other to-do list (e.g. Bring!) as seen at the last sync – not sent to the panel
@@ -223,6 +225,11 @@ class PlannerStore:
             **self.family,
             "lunch_away": {"weekdays": sorted(set(weekdays)), "closed_words": list(dict.fromkeys(words))},
         }
+        self._changed({"collection": "family", "op": "replace", "item": self.family})
+
+    @callback
+    def async_set_weather(self, entity_id: str | None) -> None:
+        self.family = {**self.family, "weather": entity_id}
         self._changed({"collection": "family", "op": "replace", "item": self.family})
 
     @callback

@@ -144,6 +144,7 @@ def async_register_websocket(hass: HomeAssistant) -> None:
         ws_plan_remove,
         ws_plan_copy_week,
         ws_lunch_away,
+        ws_weather,
         ws_reminder_lists,
         ws_chore_lists,
         ws_birthday_save,
@@ -791,6 +792,20 @@ async def ws_sync_set(hass, connection, msg, store):  # noqa: ANN001, ANN201
 def ws_lunch_away(hass, connection, msg, store):  # noqa: ANN001, ANN201
     """Days with lunch in the Kita (or school), and how closure days are recognised in the calendar."""
     store.async_set_lunch_away(msg["weekdays"], msg["closed_words"])
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/weather",
+        vol.Required("entity_id"): vol.Any(None, vol.All(str, vol.Match(r"^weather\.[a-z0-9_]+$"))),
+    }
+)
+@websocket_api.async_response
+@with_store
+@manager_only
+def ws_weather(hass, connection, msg, store):  # noqa: ANN001, ANN201
+    """The weather shown on the start page (None: the panel picks, Open-Meteo first)."""
+    store.async_set_weather(msg["entity_id"])
 
 
 @websocket_api.websocket_command(

@@ -1,6 +1,7 @@
 import { css, html, nothing } from "lit";
 import { state } from "lit/decorators.js";
 import { describeWeekdays } from "../lib/chores.ts";
+import { isOpenMeteo, pickWeather } from "../lib/weather.ts";
 import {
   applyProposals,
   calendarRole,
@@ -170,6 +171,53 @@ export class SettingsView extends StoreElement {
     </li>`;
   }
 
+  private weatherSection() {
+    const { store, t } = this;
+    const states = store.hass?.states ?? {};
+    const weather = Object.values(states)
+      .filter((s) => s.entity_id.startsWith("weather."))
+      .sort((a, b) => a.entity_id.localeCompare(b.entity_id));
+    const chosen = store.data?.family.weather ?? null;
+    const shown = pickWeather(states, chosen);
+    const label = (s: (typeof weather)[number]) => {
+      const name = String(s.attributes.friendly_name ?? s.entity_id);
+      return isOpenMeteo(s) ? `${name} (Open-Meteo)` : name;
+    };
+    const auto = weather.find((s) => s.entity_id === pickWeather(states, null));
+    return html`<section class="settings-section" aria-labelledby="settings-weather">
+      <h2 id="settings-weather">🌤️ ${t("settings.weather")}</h2>
+      <p class="help-text">${t("settings.weather_help")}</p>
+      ${weather.length === 0
+        ? html`<p class="help-text">${t("settings.weather_none")}</p>`
+        : html`<ul class="assign-items">
+            <li class="assign-item">
+              <div class="assign-item__name">
+                <span>${t("settings.weather_start")}</span>
+                ${shown && !weather.some((s) => s.entity_id === shown && isOpenMeteo(s))
+                  ? html`<span class="help-text">${t("settings.weather_not_open_meteo")}</span>`
+                  : nothing}
+                ${this.problem?.entity === "weather" ? html`<span class="error-text" role="alert">${this.problem.text}</span>` : nothing}
+              </div>
+              <select
+                class="role-select"
+                aria-label=${t("settings.weather_start")}
+                ?disabled=${this.saving === "weather"}
+                @change=${(ev: Event) => {
+                  const value = (ev.target as HTMLSelectElement).value;
+                  this.run("weather", async () => {
+                    await store.setWeather(value || null);
+                    return undefined;
+                  });
+                }}
+              >
+                <option value="" ?selected=${!chosen}>${t("settings.weather_auto", { name: auto ? label(auto) : "–" })}</option>
+                ${weather.map((s) => html`<option value=${s.entity_id} ?selected=${chosen === s.entity_id}>${label(s)}</option>`)}
+              </select>
+            </li>
+          </ul>`}
+    </section>`;
+  }
+
   render() {
     const { store, t } = this;
     if (!store.canManage) return html`<p class="notice">${t("settings.adults_only")}</p>`;
@@ -248,6 +296,8 @@ export class SettingsView extends StoreElement {
                 )}
           ${this.targets?.error ? html`<p class="error-text" role="alert">${t("settings.shopping_failed", { error: this.targets.error })}</p>` : nothing}
         </section>
+
+        ${this.weatherSection()}
 
         <section class="settings-section" aria-labelledby="settings-kita">
           <h2 id="settings-kita">🏫 ${t("settings.kita")}</h2>
